@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-label="Modos Claro, Oscuro y AMOLED, y colores Automatico, Lavanda, Oceano, Menta, Coral y Ambar">
+  <defs>
+    <linearGradient id="gAuto" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3a1d8"/><stop offset="1" stop-color="#675d7b"/></linearGradient>
+    <linearGradient id="gLav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3a2db"/><stop offset="1" stop-color="#655c79"/></linearGradient>
+    <linearGradient id="gOce" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#90aad6"/><stop offset="1" stop-color="#53637a"/></linearGradient>
+    <linearGradient id="gMen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#75b98d"/><stop offset="1" stop-color="#4a6954"/></linearGradient>
+    <linearGradient id="gCor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#db9a8f"/><stop offset="1" stop-color="#7f5851"/></linearGradient>
+    <linearGradient id="gAmb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6a55f"/><stop offset="1" stop-color="#70603e"/></linearGradient>
+    <clipPath id="r"><rect width="900" height="400" rx="32"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)" font-family="Outfit,'Google Sans','Product Sans','Segoe UI',Helvetica,Arial,sans-serif">
+    <rect width="900" height="400" fill="#141218"/>
+
+    <text x="40" y="52" font-size="17" font-weight="600" fill="#d0bcff">Modo</text>
+    <!-- Claro -->
+    <rect x="40" y="68" width="256" height="118" rx="24" fill="#2b2930"/>
+    <rect x="140" y="82" width="56" height="56" rx="16" fill="#f5f4f8" stroke="#ffffff" stroke-opacity=".15"/>
+    <rect x="152" y="96" width="32" height="5" rx="2.5" fill="#5b5a60"/><rect x="152" y="107" width="20" height="5" rx="2.5" fill="#9a99a1"/>
+    <text x="168" y="170" text-anchor="middle" font-size="18" fill="#e6e0e9">Claro</text>
+    <!-- Oscuro (seleccionado) -->
+    <rect x="322" y="68" width="256" height="118" rx="24" fill="#4f378b"/>
+    <rect x="422" y="82" width="56" height="56" rx="16" fill="#1d1b20" stroke="#d0bcff" stroke-width="2.5"/>
+    <rect x="434" y="96" width="32" height="5" rx="2.5" fill="#b5b3bb"/><rect x="434" y="107" width="20" height="5" rx="2.5" fill="#79777f"/>
+    <path d="M440 124l6 6 13-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="450" y="170" text-anchor="middle" font-size="18" fill="#e6e0e9">Oscuro</text>
+    <!-- AMOLED -->
+    <rect x="604" y="68" width="256" height="118" rx="24" fill="#2b2930"/>
+    <rect x="704" y="82" width="56" height="56" rx="16" fill="#000" stroke="#ffffff" stroke-opacity=".18"/>
+    <rect x="716" y="96" width="32" height="5" rx="2.5" fill="#cfcdd4"/><rect x="716" y="107" width="20" height="5" rx="2.5" fill="#8a888f"/>
+    <text x="732" y="170" text-anchor="middle" font-size="18" fill="#e6e0e9">AMOLED</text>
+
+    <text x="40" y="238" font-size="17" font-weight="600" fill="#d0bcff">Color</text>
+    <g text-anchor="middle" font-size="16" fill="#cac4d0">
+      <circle cx="100" cy="298" r="34" fill="url(#gAuto)" stroke="#ffffff" stroke-opacity=".2" stroke-width="2"/>
+      <text x="100" y="364">Automático</text>
+
+      <circle cx="245" cy="298" r="34" fill="url(#gLav)" stroke="#e6e0e9" stroke-width="4"/>
+      <path d="M230 298l10 10 20-20" fill="none" stroke="#2e2250" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="245" y="364" fill="#e6e0e9">Lavanda</text>
+
+      <circle cx="390" cy="298" r="34" fill="url(#gOce)" stroke="#ffffff" stroke-opacity=".2" stroke-width="2"/>
+      <text x="390" y="364">Océano</text>
+
+      <circle cx="535" cy="298" r="34" fill="url(#gMen)" stroke="#ffffff" stroke-opacity=".2" stroke-width="2"/>
+      <text x="535" y="364">Menta</text>
+
+      <circle cx="680" cy="298" r="34" fill="url(#gCor)" stroke="#ffffff" stroke-opacity=".2" stroke-width="2"/>
+      <text x="680" y="364">Coral</text>
+
+      <circle cx="825" cy="298" r="34" fill="url(#gAmb)" stroke="#ffffff" stroke-opacity=".2" stroke-width="2"/>
+      <text x="825" y="364">Ámbar</text>
+    </g>
+  </g>
+  <rect x="0.75" y="0.75" width="898.5" height="398.5" rx="31.5" fill="none" stroke="#d0bcff" stroke-opacity=".25" stroke-width="1.5"/>
+</svg>

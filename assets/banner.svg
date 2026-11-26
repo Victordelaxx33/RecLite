@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="RecLite - Graba tu pantalla sin lag">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a1c5c"/>
+      <stop offset="0.55" stop-color="#0d0a1c"/>
+      <stop offset="1" stop-color="#050309"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.18" cy="0.1" r="0.6">
+      <stop offset="0" stop-color="#7a5ce0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7a5ce0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.9" cy="0.9" r="0.5">
+      <stop offset="0" stop-color="#b49dff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#b49dff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c3b3f5"/>
+      <stop offset="1" stop-color="#5a3f96"/>
+    </linearGradient>
+    <linearGradient id="txt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8defd"/>
+      <stop offset="0.5" stop-color="#a98dff"/>
+      <stop offset="1" stop-color="#e8defd"/>
+    </linearGradient>
+    <linearGradient id="btn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b49dff"/>
+      <stop offset="0.55" stop-color="#7a5ce0"/>
+      <stop offset="1" stop-color="#4b34a0"/>
+    </linearGradient>
+    <radialGradient id="rec" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ff8a84"/>
+      <stop offset="1" stop-color="#ff5048"/>
+    </radialGradient>
+    <linearGradient id="scr" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#2a1d5c"/>
+      <stop offset="1" stop-color="#0b0818"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="22"/></filter>
+    <clipPath id="round"><rect width="1200" height="420" rx="36"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <rect width="1200" height="420" fill="url(#bg)"/>
+    <rect width="1200" height="420" fill="url(#glow1)"/>
+    <rect width="1200" height="420" fill="url(#glow2)"/>
+
+    <!-- particulas -->
+    <g fill="#bea5ff">
+      <circle cx="90" cy="70" r="2" opacity=".5"/><circle cx="210" cy="340" r="1.6" opacity=".4"/>
+      <circle cx="430" cy="48" r="1.8" opacity=".45"/><circle cx="520" cy="380" r="2.2" opacity=".35"/>
+      <circle cx="640" cy="120" r="1.5" opacity=".5"/><circle cx="740" cy="300" r="2" opacity=".3"/>
+      <circle cx="860" cy="60" r="1.8" opacity=".45"/><circle cx="1130" cy="90" r="2.2" opacity=".4"/>
+      <circle cx="1100" cy="360" r="1.6" opacity=".4"/><circle cx="330" cy="200" r="1.4" opacity=".35"/>
+    </g>
+
+    <!-- orbitas -->
+    <circle cx="930" cy="210" r="190" fill="none" stroke="#bea9ff" stroke-opacity=".22" stroke-dasharray="5 7"/>
+    <circle cx="930" cy="210" r="250" fill="none" stroke="#bea9ff" stroke-opacity=".12" stroke-dasharray="5 9"/>
+    <circle cx="930" cy="210" r="140" fill="#9a7cf2" opacity=".5" filter="url(#blur)"/>
+
+    <!-- Logo -->
+    <g transform="translate(70 62) scale(0.17)">
+      <rect width="768" height="768" rx="190" fill="url(#lg)"/>
+      <rect x="251" y="151" width="266" height="466" rx="36" fill="none" stroke="#e8defd" stroke-width="42"/>
+      <circle cx="384" cy="383" r="100" fill="none" stroke="#fff" stroke-width="12"/>
+      <circle cx="384" cy="383" r="74" fill="#ff5048"/>
+    </g>
+    <text x="218" y="138" font-family="Outfit,'Google Sans','Product Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="30" font-weight="800" fill="#f3effc" letter-spacing=".3">RecLite</text>
+
+    <!-- Titulo -->
+    <text x="70" y="250" font-family="Outfit,'Google Sans','Product Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="68" font-weight="900" fill="#f3effc" letter-spacing="-2">Graba tu pantalla</text>
+    <text x="70" y="326" font-family="Outfit,'Google Sans','Product Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="68" font-weight="900" fill="url(#txt)" letter-spacing="-2">sin lag</text>
+    <text x="70" y="372" font-family="Outfit,'Google Sans','Product Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#a79fc4">Ligera, fluida y con Material You para Android</text>
+
+    <!-- chips -->
+    <g font-family="Outfit,'Google Sans','Product Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700">
+      <rect x="360" y="84" width="104" height="34" rx="17" fill="url(#btn)"/>
+      <text x="412" y="106" text-anchor="middle" fill="#fff">1080p</text>
+      <rect x="474" y="84" width="104" height="34" rx="17" fill="none" stroke="#bea9ff" stroke-opacity=".35"/>
+      <text x="526" y="106" text-anchor="middle" fill="#c3b3f5">60 fps</text>
+      <rect x="588" y="84" width="124" height="34" rx="17" fill="none" stroke="#bea9ff" stroke-opacity=".35"/>
+      <text x="650" y="106" text-anchor="middle" fill="#c3b3f5">AMOLED</text>
+    </g>
+
+    <!-- Telefono -->
+    <g transform="translate(822 36) rotate(-6 108 174)">
+      <rect x="0" y="0" width="216" height="348" rx="38" fill="#1a1238" stroke="#d2c3ff" stroke-opacity=".4" stroke-width="2"/>
+      <rect x="9" y="9" width="198" height="330" rx="30" fill="url(#scr)"/>
+      <circle cx="108" cy="24" r="5" fill="#000"/>
+      <text x="24" y="52" font-family="Outfit,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#a79fc4">9:41</text>
+      <text x="192" y="52" text-anchor="end" font-family="Outfit,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#a79fc4">100%</text>
+      <rect x="24" y="68" width="22" height="22" rx="6" fill="url(#lg)"/>
+      <text x="54" y="84" font-family="Outfit,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="800" fill="#f3effc">RecLite</text>
+      <rect x="146" y="70" width="48" height="18" rx="9" fill="#ff5048" fill-opacity=".18"/>
+      <circle cx="157" cy="79" r="3.5" fill="#ff5048"/>
+      <text x="165" y="83" font-family="Outfit,'Segoe UI',Helvetica,Arial,sans-serif" font-size="9.5" font-weight="700" fill="#ffb3af">REC</text>
+      <text x="108" y="140" text-anchor="middle" font-family="Outfit,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="900" fill="#e8defd">00:42</text>
+      <text x="108" y="158" text-anchor="middle" font-family="Outfit,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#a79fc4">Grabando pantalla</text>
+      <circle cx="108" cy="222" r="52" fill="none" stroke="#bea9ff" stroke-opacity=".35" stroke-width="2"/>
+      <circle cx="108" cy="222" r="38" fill="url(#rec)" stroke="#fff" stroke-width="5"/>
+      <rect x="96" y="210" width="24" height="24" rx="7" fill="#fff"/>
+      <g fill="#b49dff">
+        <rect x="52" y="280" width="5" height="10" rx="2.5"/><rect x="62" y="270" width="5" height="26" rx="2.5"/>
+        <rect x="72" y="276" width="5" height="14" rx="2.5"/><rect x="82" y="266" width="5" height="30" rx="2.5"/>
+        <rect x="92" y="274" width="5" height="18" rx="2.5"/><rect x="102" y="262" width="5" height="34" rx="2.5"/>
+        <rect x="112" y="272" width="5" height="22" rx="2.5"/><rect x="122" y="268" width="5" height="28" rx="2.5"/>
+        <rect x="132" y="277" width="5" height="12" rx="2.5"/><rect x="142" y="271" width="5" height="22" rx="2.5"/>
+        <rect x="152" y="279" width="5" height="10" rx="2.5"/>
+      </g>
+      <rect x="24" y="304" width="168" height="22" rx="11" fill="#9a7cf2" fill-opacity=".18"/>
+    </g>
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="418.5" rx="35.5" fill="none" stroke="#bea9ff" stroke-opacity=".25" stroke-width="1.5"/>
+</svg>

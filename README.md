@@ -1,10 +1,8 @@
 <div align="center">
 
-<img src="icon.png" alt="Icono de RecLite" width="120" height="120">
+<img src="assets/banner.svg" alt="RecLite - Graba tu pantalla sin lag" width="100%">
 
-# RecLite
-
-### Graba la pantalla de tu Android: simple, ligera y bonita
+<br>
 
 ![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 ![Material You](https://img.shields.io/badge/Material%20You-D0BCFF?style=for-the-badge&logoColor=black)
@@ -12,72 +10,131 @@
 [![Descargas](https://img.shields.io/github/downloads/Victordelaxx33/RecLite/total?style=for-the-badge&logo=github&label=Descargas&color=D0BCFF&labelColor=4F378B)](https://github.com/Victordelaxx33/RecLite/releases)
 [![Última versión](https://img.shields.io/github/v/release/Victordelaxx33/RecLite?style=for-the-badge&label=Versi%C3%B3n&color=D0BCFF&labelColor=4F378B)](https://github.com/Victordelaxx33/RecLite/releases/latest)
 
-[**⬇️ Descargar APK**](https://github.com/Victordelaxx33/RecLite/releases/latest) · [**📲 Instalación**](#-instalación) · [**📸 Capturas**](#-capturas-de-pantalla)
+<br>
+
+[**⬇️ Descargar APK**](https://github.com/Victordelaxx33/RecLite/releases/latest) &nbsp;·&nbsp; [**🌟 Características**](#-características) &nbsp;·&nbsp; [**🎨 Tu estilo**](#-tu-estilo) &nbsp;·&nbsp; [**📲 Instalación**](#-instalación) &nbsp;·&nbsp; [**📸 Capturas**](#-capturas-de-pantalla)
 
 </div>
 
----
+<br>
 
 ## 📱 ¿Qué es RecLite?
+
+<img align="right" src="icon.png" alt="Icono de RecLite" width="110" height="110">
 
 **RecLite** (también conocida como **GrabaPantalla**) es una grabadora de pantalla para Android pensada para que la uses desde el primer minuto: pocos botones, perfiles de calidad ya configurados y una interfaz moderna con animaciones.
 
 Sin cuentas, sin anuncios, sin complicaciones. Eliges la calidad, eliges el audio y grabas.
 
 | | |
-|---|---|
+|:--|:--|
 | 📦 **Paquete** | `com.leo.grabapantalla` |
 | 🛠️ **Hecha con** | CodeAssist, directamente desde el teléfono |
-| 👤 **Autor** | [Victor](https://github.com/Victordelaxx33) |
+| 🤖 **Android** | 7.0 o superior |
+| 👤 **Autor** | [Victor](https://github.com/Victordelaxx33) · [TikTok @victor.delaxx33](https://www.tiktok.com/@victor.delaxx33) |
 
----
+<br>
 
 ## 🌟 Características
 
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### ⚡ Ligera y rápida
+Consume muy pocos recursos y evita el lag mientras juegas o usas otras apps.
+
+</td>
+<td width="50%" valign="top">
+
+### 🎬 Perfiles de calidad
+Resolución, fluidez y bitrate ya ajustados. Tú solo eliges el que mejor te sirva.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🔊 Audio a tu medida
+Sin audio, solo micrófono, sonido del teléfono, o ambos a la vez.
+
+</td>
+<td width="50%" valign="top">
+
+### 🎨 Material You y AMOLED
+Se adapta a tu teléfono con temas de color y negro puro para ahorrar batería.
+
+</td>
+</tr>
+</table>
+
+<br>
+
 ### 🔐 Permisos claros desde el inicio
+
 La primera vez que abres la app, te explica para qué sirve cada permiso y puedes aceptarlos todos de una vez con **Permitir todo**. Son necesarios para poder grabar.
 
 | Permiso | ¿Para qué sirve? |
-|---|---|
-| 🎙️ Micrófono | Grabar tu voz |
-| 🔔 Notificaciones | Pausar o detener la grabación desde la barra |
-| 🪟 Mostrar sobre otras apps | Ver la cuenta atrás encima de cualquier app |
+|:--|:--|
+| 🎙️ **Micrófono** | Grabar tu voz |
+| 🔔 **Notificaciones** | Pausar o detener la grabación desde la barra |
+| 🪟 **Mostrar sobre otras apps** | Ver la cuenta atrás encima de cualquier app |
 
-### ⚡ 5 perfiles de calidad
-Cada perfil ajusta por ti la resolución, la fluidez (fps) y el bitrate (Mbps). Tú solo eliges el que mejor te sirva y puedes cambiarlo cuando quieras.
+<br>
+
+### ⚡ Perfiles de calidad
+
+Cada perfil ajusta por ti la resolución, la fluidez (fps) y el bitrate (Mbps). Puedes cambiarlo cuando quieras.
 
 | Perfil | Ideal para | Resolución | FPS | Bitrate |
-|---|---|---|---|---|
-| ⭐ Máxima calidad | Todo el detalle, perfecto para editar | Nativa | 60 | 40 Mbps |
-| ⚖️ Equilibrado | Recomendado para casi todo | 1080p | 30 | 12 Mbps |
-| 🎮 Juegos | Máxima fluidez en gameplay | Nativa | 60 | 32 Mbps |
-| 🍃 Ahorro | Archivos livianos y tutoriales | 720p | 30 | 6 Mbps |
+|:--|:--|:--:|:--:|:--:|
+| ⭐ **Máxima calidad** | Todo el detalle, perfecto para editar | Nativa | 60 | 40 Mbps |
+| ⚖️ **Equilibrado** | Recomendado para casi todo | 1080p | 30 | 12 Mbps |
+| 🎮 **Juegos** | Máxima fluidez en gameplay | Nativa | 60 | 32 Mbps |
+| 🍃 **Ahorro** | Archivos livianos y tutoriales | 720p | 30 | 6 Mbps |
 
 > 📜 En la app encontrarás un quinto perfil más abajo en la lista.
 
+<br>
+
 ### 🔊 Elige el audio
+
 Decide qué se escucha en tus videos y cámbialo cuando quieras desde la pantalla principal o los Ajustes.
 
-- 🔇 **Sin audio:** video mudo, el más liviano.
-- 🎙️ **Solo micrófono:** graba tu voz, ideal para tutoriales o para comentar mientras juegas.
-- 🔊 **Sonido del teléfono:** graba lo que suena en el teléfono (juegos, música, videos). Requiere Android 10 o superior.
-- 🎧 **Teléfono + micrófono:** el sonido del teléfono y tu voz juntos, ideal para gameplay con comentarios.
+| | Opción | Qué graba |
+|:--:|:--|:--|
+| 🔇 | **Sin audio** | Video mudo, el más liviano |
+| 🎙️ | **Solo micrófono** | Tu voz, ideal para tutoriales o comentar mientras juegas |
+| 🔊 | **Sonido del teléfono** | Lo que suena en el teléfono (juegos, música, videos). Requiere Android 10 o superior |
+| 🎧 | **Teléfono + micrófono** | Ambos juntos, ideal para gameplay con comentarios |
 
 > ℹ️ Con el sonido del teléfono, algunas apps (como las llamadas o ciertas apps de video) bloquean la captura y esa parte queda en silencio.
 
-### 🎨 Tu estilo
-La app cambia al instante y después puedes ajustarla en Ajustes.
-
-- 🌗 **Modo:** Claro, Oscuro o **AMOLED** (negro puro para ahorrar batería en pantallas OLED).
-- 🌈 **Color:** Automático (**Material You**), Lavanda, Océano, Menta, Coral, Ámbar y más.
+<br>
 
 ### 🎬 Y además
+
 - ✨ Interfaz animada y fácil de entender
 - 🧭 Mini tutorial de bienvenida
 - ⏱️ Cuenta atrás antes de empezar a grabar
 - 🔔 Control desde la barra de notificaciones
 
----
+<br>
+
+## 🎨 Tu estilo
+
+La app cambia al instante y después puedes ajustarla en **Ajustes**.
+
+<div align="center">
+
+<img src="assets/colores.svg" alt="Modos Claro, Oscuro y AMOLED, y colores Automático, Lavanda, Océano, Menta, Coral y Ámbar" width="720">
+
+</div>
+
+- 🌗 **Modo:** Claro, Oscuro o **AMOLED** (negro puro para ahorrar batería en pantallas OLED).
+- 🌈 **Color:** Automático (**Material You**, toma los colores de tu teléfono), Lavanda, Océano, Menta, Coral y Ámbar.
+
+<br>
 
 ## 📲 Instalación
 
@@ -90,7 +147,7 @@ Descarga RecLite directamente desde GitHub:
 
 > 🔄 Para actualizar, descarga el APK de la versión nueva e instálalo encima: no pierdes tus ajustes.
 
----
+<br>
 
 ## 📸 Capturas de pantalla
 
@@ -106,7 +163,7 @@ Descarga RecLite directamente desde GitHub:
 
 </div>
 
----
+<br>
 
 ## 🔨 Compilación
 
@@ -116,16 +173,20 @@ El proyecto está hecho para abrirse y compilarse en **CodeAssist** en un dispos
 2. Compila el proyecto (**Build / Assemble**) para generar el APK.
 3. Firma el APK y súbelo como archivo adjunto en un nuevo [Release](https://github.com/Victordelaxx33/RecLite/releases/new).
 
----
+<br>
 
 ## 🚧 Estado del proyecto
 
 🟢 **En desarrollo activo.** Se sigue mejorando la interfaz, el tutorial, los permisos y los temas.
 
----
+<br>
 
 <div align="center">
 
-Hecho con 💜 por **Victor**
+<img src="icon.png" alt="RecLite" width="56" height="56">
+
+**Hecho con 💜 por [Victor](https://github.com/Victordelaxx33)**
+
+[GitHub](https://github.com/Victordelaxx33) &nbsp;·&nbsp; [TikTok](https://www.tiktok.com/@victor.delaxx33) &nbsp;·&nbsp; [Descargar](https://github.com/Victordelaxx33/RecLite/releases/latest)
 
 </div>
