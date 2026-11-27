@@ -22,7 +22,7 @@
 
 <img align="right" src="icon.png" alt="Icono de RecLite" width="110" height="110">
 
-**RecLite** (también conocida como **GrabaPantalla**) es una grabadora de pantalla para Android pensada para que la uses desde el primer minuto: pocos botones, perfiles de calidad ya configurados y una interfaz moderna con animaciones.
+**RecLite** (también conocida como **GrabaPantalla**) es una grabadora de pantalla para Android pensada para usarla desde el primer minuto: pocos botones, perfiles de calidad ya configurados y una interfaz moderna con animaciones.
 
 Sin cuentas, sin anuncios, sin complicaciones. Eliges la calidad, eliges el audio y grabas.
 
@@ -37,52 +37,34 @@ Sin cuentas, sin anuncios, sin complicaciones. Eliges la calidad, eliges el audi
 
 ## 🌟 Características
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### ⚡ Ligera y rápida
-Consume muy pocos recursos y evita el lag mientras juegas o usas otras apps.
-
-</td>
-<td width="50%" valign="top">
-
-### 🎬 Perfiles de calidad
-Resolución, fluidez y bitrate ya ajustados. Tú solo eliges el que mejor te sirva.
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 🔊 Audio a tu medida
-Sin audio, solo micrófono, sonido del teléfono, o ambos a la vez.
-
-</td>
-<td width="50%" valign="top">
-
-### 🎨 Material You y AMOLED
-Se adapta a tu teléfono con temas de color y negro puro para ahorrar batería.
-
-</td>
-</tr>
-</table>
-
-<br>
-
-### 🔐 Permisos claros desde el inicio
-
-La primera vez que abres la app, te explica para qué sirve cada permiso y puedes aceptarlos todos de una vez con **Permitir todo**. Son necesarios para poder grabar.
-
-| Permiso | ¿Para qué sirve? |
+| ⚡ Ligera y rápida | 🎬 Perfiles de calidad |
 |:--|:--|
-| 🎙️ **Micrófono** | Grabar tu voz |
-| 🔔 **Notificaciones** | Pausar o detener la grabación desde la barra |
-| 🪟 **Mostrar sobre otras apps** | Ver la cuenta atrás encima de cualquier app |
+| Consume pocos recursos y evita el lag mientras juegas o usas otras apps. | Resolución, fluidez y bitrate ya ajustados. Tú solo eliges el que mejor te sirva. |
+| **🔊 Audio a tu medida** | **🎨 Material You y AMOLED** |
+| Sin audio, solo micrófono, sonido del teléfono, o ambos a la vez. | Se adapta a tu teléfono con temas de color y negro puro para ahorrar batería. |
+
+Además: ✨ interfaz animada · 🧭 mini tutorial de bienvenida · ⏱️ cuenta atrás antes de grabar · 🔔 control desde la barra de notificaciones.
 
 <br>
 
-### ⚡ Perfiles de calidad
+## 🎨 Tu estilo
+
+La app cambia al instante y después puedes ajustarla en **Ajustes**.
+
+<div align="center">
+
+<img src="assets/colores.svg" alt="Material You: modos Claro, Oscuro y AMOLED, y colores Automático, Lavanda, Océano, Menta, Coral y Ámbar" width="100%">
+
+</div>
+
+| | Opción | Detalle |
+|:--:|:--|:--|
+| 🌗 | **Modo** | Claro, Oscuro o **AMOLED** (negro puro para ahorrar batería en pantallas OLED) |
+| 🌈 | **Color** | **Automático** (Material You, toma los colores de tu teléfono), Lavanda, Océano, Menta, Coral y Ámbar |
+
+<br>
+
+## ⚡ Perfiles de calidad
 
 Cada perfil ajusta por ti la resolución, la fluidez (fps) y el bitrate (Mbps). Puedes cambiarlo cuando quieras.
 
@@ -93,11 +75,12 @@ Cada perfil ajusta por ti la resolución, la fluidez (fps) y el bitrate (Mbps). 
 | 🎮 **Juegos** | Máxima fluidez en gameplay | Nativa | 60 | 32 Mbps |
 | 🍃 **Ahorro** | Archivos livianos y tutoriales | 720p | 30 | 6 Mbps |
 
-> 📜 En la app encontrarás un quinto perfil más abajo en la lista.
+> [!NOTE]
+> En la app encontrarás un quinto perfil más abajo en la lista.
 
 <br>
 
-### 🔊 Elige el audio
+## 🔊 Elige el audio
 
 Decide qué se escucha en tus videos y cámbialo cuando quieras desde la pantalla principal o los Ajustes.
 
@@ -108,44 +91,32 @@ Decide qué se escucha en tus videos y cámbialo cuando quieras desde la pantall
 | 🔊 | **Sonido del teléfono** | Lo que suena en el teléfono (juegos, música, videos). Requiere Android 10 o superior |
 | 🎧 | **Teléfono + micrófono** | Ambos juntos, ideal para gameplay con comentarios |
 
-> ℹ️ Con el sonido del teléfono, algunas apps (como las llamadas o ciertas apps de video) bloquean la captura y esa parte queda en silencio.
+> [!WARNING]
+> Con el sonido del teléfono, algunas apps (como las llamadas o ciertas apps de video) bloquean la captura y esa parte queda en silencio.
 
 <br>
 
-### 🎬 Y además
+## 🔐 Permisos claros desde el inicio
 
-- ✨ Interfaz animada y fácil de entender
-- 🧭 Mini tutorial de bienvenida
-- ⏱️ Cuenta atrás antes de empezar a grabar
-- 🔔 Control desde la barra de notificaciones
+La primera vez que abres la app te explica para qué sirve cada permiso y puedes aceptarlos todos de una vez con **Permitir todo**. Son necesarios para poder grabar.
 
-<br>
-
-## 🎨 Tu estilo
-
-La app cambia al instante y después puedes ajustarla en **Ajustes**.
-
-<div align="center">
-
-<img src="assets/colores.svg" alt="Modos Claro, Oscuro y AMOLED, y colores Automático, Lavanda, Océano, Menta, Coral y Ámbar" width="720">
-
-</div>
-
-- 🌗 **Modo:** Claro, Oscuro o **AMOLED** (negro puro para ahorrar batería en pantallas OLED).
-- 🌈 **Color:** Automático (**Material You**, toma los colores de tu teléfono), Lavanda, Océano, Menta, Coral y Ámbar.
+| Permiso | ¿Para qué sirve? |
+|:--|:--|
+| 🎙️ **Micrófono** | Grabar tu voz |
+| 🔔 **Notificaciones** | Pausar o detener la grabación desde la barra |
+| 🪟 **Mostrar sobre otras apps** | Ver la cuenta atrás encima de cualquier app |
 
 <br>
 
 ## 📲 Instalación
-
-Descarga RecLite directamente desde GitHub:
 
 1. Ve a [**Releases**](https://github.com/Victordelaxx33/RecLite/releases/latest).
 2. Descarga el archivo `.apk` de la última versión.
 3. Ábrelo y, si Android lo pide, permite instalar apps de esta fuente.
 4. Abre RecLite y acepta los permisos para empezar a grabar.
 
-> 🔄 Para actualizar, descarga el APK de la versión nueva e instálalo encima: no pierdes tus ajustes.
+> [!TIP]
+> Para actualizar, descarga el APK de la versión nueva e instálalo encima: no pierdes tus ajustes.
 
 <br>
 
@@ -167,11 +138,18 @@ Descarga RecLite directamente desde GitHub:
 
 ## 🔨 Compilación
 
+<details>
+<summary><b>Ver cómo compilar el proyecto</b></summary>
+
+<br>
+
 El proyecto está hecho para abrirse y compilarse en **CodeAssist** en un dispositivo Android.
 
 1. Abre el proyecto en CodeAssist.
 2. Compila el proyecto (**Build / Assemble**) para generar el APK.
 3. Firma el APK y súbelo como archivo adjunto en un nuevo [Release](https://github.com/Victordelaxx33/RecLite/releases/new).
+
+</details>
 
 <br>
 

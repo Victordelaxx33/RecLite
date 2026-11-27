@@ -1,114 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="RecLite - Graba tu pantalla sin lag">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="RecLite - Graba tu pantalla sin lag" xmlns:c2pa="http://c2pa.org/manifest">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2a1c5c"/>
-      <stop offset="0.55" stop-color="#0d0a1c"/>
-      <stop offset="1" stop-color="#050309"/>
-    </linearGradient>
-    <radialGradient id="glow1" cx="0.18" cy="0.1" r="0.6">
-      <stop offset="0" stop-color="#7a5ce0" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#7a5ce0" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2" cx="0.9" cy="0.9" r="0.5">
-      <stop offset="0" stop-color="#b49dff" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#b49dff" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#c3b3f5"/>
-      <stop offset="1" stop-color="#5a3f96"/>
-    </linearGradient>
-    <linearGradient id="txt" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#e8defd"/>
-      <stop offset="0.5" stop-color="#a98dff"/>
-      <stop offset="1" stop-color="#e8defd"/>
-    </linearGradient>
-    <linearGradient id="btn" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#b49dff"/>
-      <stop offset="0.55" stop-color="#7a5ce0"/>
-      <stop offset="1" stop-color="#4b34a0"/>
-    </linearGradient>
-    <radialGradient id="rec" cx="0.35" cy="0.3" r="0.8">
-      <stop offset="0" stop-color="#ff8a84"/>
-      <stop offset="1" stop-color="#ff5048"/>
-    </radialGradient>
-    <linearGradient id="scr" x1="0.5" y1="0" x2="0.5" y2="1">
-      <stop offset="0" stop-color="#2a1d5c"/>
-      <stop offset="1" stop-color="#0b0818"/>
-    </linearGradient>
-    <filter id="blur"><feGaussianBlur stdDeviation="22"/></filter>
-    <clipPath id="round"><rect width="1200" height="420" rx="36"/></clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1c5c"/><stop offset=".55" stop-color="#0d0a1c"/><stop offset="1" stop-color="#050309"/></linearGradient>
+    <radialGradient id="g1" cx=".15" cy=".1" r=".6"><stop offset="0" stop-color="#7a5ce0" stop-opacity=".55"/><stop offset="1" stop-color="#7a5ce0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx=".88" cy=".9" r=".5"><stop offset="0" stop-color="#b49dff" stop-opacity=".35"/><stop offset="1" stop-color="#b49dff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3b3f5"/><stop offset="1" stop-color="#5a3f96"/></linearGradient>
+    <linearGradient id="tx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3effc"/><stop offset=".6" stop-color="#b49dff"/><stop offset="1" stop-color="#d0bcff"/></linearGradient>
+    <linearGradient id="scr" x1=".5" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#2a1d5c"/><stop offset="1" stop-color="#0b0818"/></linearGradient>
+    <radialGradient id="rec" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff8a84"/><stop offset="1" stop-color="#ff5048"/></radialGradient>
+    <clipPath id="rd"><rect width="1200" height="420" rx="36"/></clipPath>
   </defs>
-
-  <g clip-path="url(#round)">
-    <rect width="1200" height="420" fill="url(#bg)"/>
-    <rect width="1200" height="420" fill="url(#glow1)"/>
-    <rect width="1200" height="420" fill="url(#glow2)"/>
-
-    <!-- particulas -->
+  <g clip-path="url(#rd)" font-family="Outfit,'Google Sans','Product Sans','Segoe UI',Helvetica,Arial,sans-serif">
+    <rect width="1200" height="420" fill="url(#bg)"/><rect width="1200" height="420" fill="url(#g1)"/><rect width="1200" height="420" fill="url(#g2)"/>
     <g fill="#bea5ff">
-      <circle cx="90" cy="70" r="2" opacity=".5"/><circle cx="210" cy="340" r="1.6" opacity=".4"/>
-      <circle cx="430" cy="48" r="1.8" opacity=".45"/><circle cx="520" cy="380" r="2.2" opacity=".35"/>
-      <circle cx="640" cy="120" r="1.5" opacity=".5"/><circle cx="740" cy="300" r="2" opacity=".3"/>
-      <circle cx="860" cy="60" r="1.8" opacity=".45"/><circle cx="1130" cy="90" r="2.2" opacity=".4"/>
-      <circle cx="1100" cy="360" r="1.6" opacity=".4"/><circle cx="330" cy="200" r="1.4" opacity=".35"/>
+      <circle cx="90" cy="70" r="2" opacity=".5"><animate attributeName="cy" values="70;40;70" dur="7s" repeatCount="indefinite"/></circle>
+      <circle cx="520" cy="372" r="2.2" opacity=".35"><animate attributeName="cy" values="372;344;372" dur="9s" repeatCount="indefinite"/></circle>
+      <circle cx="700" cy="60" r="1.8" opacity=".45"><animate attributeName="cy" values="60;86;60" dur="8s" repeatCount="indefinite"/></circle>
+      <circle cx="1120" cy="90" r="2" opacity=".4"><animate attributeName="cy" values="90;62;90" dur="10s" repeatCount="indefinite"/></circle>
+      <circle cx="260" cy="392" r="1.6" opacity=".4"/><circle cx="960" cy="380" r="1.8" opacity=".3"/>
     </g>
 
-    <!-- orbitas -->
-    <circle cx="930" cy="210" r="190" fill="none" stroke="#bea9ff" stroke-opacity=".22" stroke-dasharray="5 7"/>
-    <circle cx="930" cy="210" r="250" fill="none" stroke="#bea9ff" stroke-opacity=".12" stroke-dasharray="5 9"/>
-    <circle cx="930" cy="210" r="140" fill="#9a7cf2" opacity=".5" filter="url(#blur)"/>
-
-    <!-- Logo -->
-    <g transform="translate(70 62) scale(0.17)">
-      <rect width="768" height="768" rx="190" fill="url(#lg)"/>
-      <rect x="251" y="151" width="266" height="466" rx="36" fill="none" stroke="#e8defd" stroke-width="42"/>
-      <circle cx="384" cy="383" r="100" fill="none" stroke="#fff" stroke-width="12"/>
-      <circle cx="384" cy="383" r="74" fill="#ff5048"/>
-    </g>
-    <text x="218" y="138" font-family="Outfit,'Google Sans','Product Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="30" font-weight="800" fill="#f3effc" letter-spacing=".3">RecLite</text>
-
-    <!-- Titulo -->
-    <text x="70" y="250" font-family="Outfit,'Google Sans','Product Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="68" font-weight="900" fill="#f3effc" letter-spacing="-2">Graba tu pantalla</text>
-    <text x="70" y="326" font-family="Outfit,'Google Sans','Product Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="68" font-weight="900" fill="url(#txt)" letter-spacing="-2">sin lag</text>
-    <text x="70" y="372" font-family="Outfit,'Google Sans','Product Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#a79fc4">Ligera, fluida y con Material You para Android</text>
-
+    <!-- icono -->
+    <rect x="80" y="86" width="104" height="104" rx="28" fill="url(#lg)"/>
+    <rect x="113" y="104" width="38" height="68" rx="7" fill="none" stroke="#e8defd" stroke-width="7"/>
+    <circle cx="132" cy="138" r="10" fill="url(#rec)"><animate attributeName="r" values="10;12;10" dur="1.6s" repeatCount="indefinite"/></circle>
+    <!-- titulo -->
+    <text x="206" y="168" font-size="92" font-weight="800" fill="url(#tx)" letter-spacing="-2">RecLite</text>
+    <text x="84" y="248" font-size="34" font-weight="600" fill="#f3effc">Graba tu pantalla sin lag</text>
+    <text x="84" y="286" font-size="21" fill="#a79fc4">Ligera, sin cuentas y sin anuncios. Para Android 7.0+</text>
     <!-- chips -->
-    <g font-family="Outfit,'Google Sans','Product Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700">
-      <rect x="360" y="84" width="104" height="34" rx="17" fill="url(#btn)"/>
-      <text x="412" y="106" text-anchor="middle" fill="#fff">1080p</text>
-      <rect x="474" y="84" width="104" height="34" rx="17" fill="none" stroke="#bea9ff" stroke-opacity=".35"/>
-      <text x="526" y="106" text-anchor="middle" fill="#c3b3f5">60 fps</text>
-      <rect x="588" y="84" width="124" height="34" rx="17" fill="none" stroke="#bea9ff" stroke-opacity=".35"/>
-      <text x="650" y="106" text-anchor="middle" fill="#c3b3f5">AMOLED</text>
+    <g font-size="17" font-weight="600" text-anchor="middle" fill="#e8defd">
+      <rect x="84" y="318" width="150" height="40" rx="20" fill="#4f378b" fill-opacity=".75" stroke="#d0bcff" stroke-opacity=".35"/><text x="159" y="344">Material You</text>
+      <rect x="246" y="318" width="112" height="40" rx="20" fill="#4f378b" fill-opacity=".75" stroke="#d0bcff" stroke-opacity=".35"/><text x="302" y="344">AMOLED</text>
+      <rect x="370" y="318" width="150" height="40" rx="20" fill="#4f378b" fill-opacity=".75" stroke="#d0bcff" stroke-opacity=".35"/><text x="445" y="344">Audio interno</text>
     </g>
 
-    <!-- Telefono -->
-    <g transform="translate(822 36) rotate(-6 108 174)">
-      <rect x="0" y="0" width="216" height="348" rx="38" fill="#1a1238" stroke="#d2c3ff" stroke-opacity=".4" stroke-width="2"/>
-      <rect x="9" y="9" width="198" height="330" rx="30" fill="url(#scr)"/>
-      <circle cx="108" cy="24" r="5" fill="#000"/>
-      <text x="24" y="52" font-family="Outfit,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#a79fc4">9:41</text>
-      <text x="192" y="52" text-anchor="end" font-family="Outfit,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#a79fc4">100%</text>
-      <rect x="24" y="68" width="22" height="22" rx="6" fill="url(#lg)"/>
-      <text x="54" y="84" font-family="Outfit,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="800" fill="#f3effc">RecLite</text>
-      <rect x="146" y="70" width="48" height="18" rx="9" fill="#ff5048" fill-opacity=".18"/>
-      <circle cx="157" cy="79" r="3.5" fill="#ff5048"/>
-      <text x="165" y="83" font-family="Outfit,'Segoe UI',Helvetica,Arial,sans-serif" font-size="9.5" font-weight="700" fill="#ffb3af">REC</text>
-      <text x="108" y="140" text-anchor="middle" font-family="Outfit,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="900" fill="#e8defd">00:42</text>
-      <text x="108" y="158" text-anchor="middle" font-family="Outfit,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#a79fc4">Grabando pantalla</text>
-      <circle cx="108" cy="222" r="52" fill="none" stroke="#bea9ff" stroke-opacity=".35" stroke-width="2"/>
-      <circle cx="108" cy="222" r="38" fill="url(#rec)" stroke="#fff" stroke-width="5"/>
-      <rect x="96" y="210" width="24" height="24" rx="7" fill="#fff"/>
-      <g fill="#b49dff">
-        <rect x="52" y="280" width="5" height="10" rx="2.5"/><rect x="62" y="270" width="5" height="26" rx="2.5"/>
-        <rect x="72" y="276" width="5" height="14" rx="2.5"/><rect x="82" y="266" width="5" height="30" rx="2.5"/>
-        <rect x="92" y="274" width="5" height="18" rx="2.5"/><rect x="102" y="262" width="5" height="34" rx="2.5"/>
-        <rect x="112" y="272" width="5" height="22" rx="2.5"/><rect x="122" y="268" width="5" height="28" rx="2.5"/>
-        <rect x="132" y="277" width="5" height="12" rx="2.5"/><rect x="142" y="271" width="5" height="22" rx="2.5"/>
-        <rect x="152" y="279" width="5" height="10" rx="2.5"/>
-      </g>
-      <rect x="24" y="304" width="168" height="22" rx="11" fill="#9a7cf2" fill-opacity=".18"/>
+    <!-- telefono -->
+    <g transform="translate(850 30) rotate(6 150 190)">
+      <rect x="20" y="0" width="250" height="400" rx="40" fill="#141218" stroke="#d0bcff" stroke-opacity=".5" stroke-width="3"/>
+      <rect x="32" y="14" width="226" height="372" rx="30" fill="url(#scr)"/>
+      <rect x="112" y="24" width="66" height="12" rx="6" fill="#050309"/>
+      <rect x="52" y="64" width="110" height="34" rx="17" fill="#ff5048" fill-opacity=".18" stroke="#ff5048" stroke-opacity=".6"/>
+      <circle cx="74" cy="81" r="6" fill="#ff5048"><animate attributeName="opacity" values="1;.25;1" dur="1.2s" repeatCount="indefinite"/></circle>
+      <text x="90" y="87" font-size="17" font-weight="700" fill="#ffd9d6">REC 00:24</text>
+      <g fill="#b49dff"><rect x="62" y="210" width="12" height="40" rx="6"><animate attributeName="height" values="40;90;40" dur="1.1s" repeatCount="indefinite"/><animate attributeName="y" values="210;185;210" dur="1.1s" repeatCount="indefinite"/></rect>
+      <rect x="92" y="190" width="12" height="80" rx="6"><animate attributeName="height" values="80;30;80" dur="1.3s" repeatCount="indefinite"/><animate attributeName="y" values="190;215;190" dur="1.3s" repeatCount="indefinite"/></rect>
+      <rect x="122" y="200" width="12" height="60" rx="6"><animate attributeName="height" values="60;100;60" dur="1s" repeatCount="indefinite"/><animate attributeName="y" values="200;180;200" dur="1s" repeatCount="indefinite"/></rect>
+      <rect x="152" y="195" width="12" height="70" rx="6"><animate attributeName="height" values="70;34;70" dur="1.4s" repeatCount="indefinite"/><animate attributeName="y" values="195;213;195" dur="1.4s" repeatCount="indefinite"/></rect>
+      <rect x="182" y="205" width="12" height="50" rx="6"><animate attributeName="height" values="50;96;50" dur="1.2s" repeatCount="indefinite"/><animate attributeName="y" values="205;182;205" dur="1.2s" repeatCount="indefinite"/></rect>
+      <rect x="212" y="212" width="12" height="36" rx="6"><animate attributeName="height" values="36;70;36" dur="1.5s" repeatCount="indefinite"/><animate attributeName="y" values="212;195;212" dur="1.5s" repeatCount="indefinite"/></rect></g>
+      <circle cx="145" cy="326" r="34" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="4"/>
+      <circle cx="145" cy="326" r="25" fill="url(#rec)"><animate attributeName="r" values="25;22;25" dur="1.6s" repeatCount="indefinite"/></circle>
     </g>
   </g>
-  <rect x="0.75" y="0.75" width="1198.5" height="418.5" rx="35.5" fill="none" stroke="#bea9ff" stroke-opacity=".25" stroke-width="1.5"/>
-</svg>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxNmM5ZjZkZS0wYzhjLTRlNzctYjg0Yi1lMDExYzQ5NTA1NDgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaC5I/o7CKiRQ91SWUk0BGJYAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0YzNiMTY4Zi02ZmRjLTRhNzItYWY1NC01NWM0NDI0YjUyM2NscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNooIaehikkoFlgXVYEWNUyLQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggVQECbcfHwYlk2bPYp3puHIs2pIcI+y4Y5QcpqVVE7zKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaD6hzD/yUH7MTaBF2wyYWNMAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBcxwIbqrOavYzkixnrteoamkDsiVPLH+KA1+NBd3J/2ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRhxZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjE2YzlmNmRlLTBjOGMtNGU3Ny1iODRiLWUwMTFjNDk1MDU0OC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmM5NTQxMDQ1LTViNTktNDhmOC04ZDJhLTU1NzBiZTFiOGJiZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBVAQJtx8fBiWTZs9inem4cizakhwj7LhjlBympVUTvMqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggX7IDcXKQwGyYmVToyOlWObggPQyDEATuEkix019vw2OiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggUUxgEo44HiCpykm0/WgUneHI5C/b7LSr78K1vqDz0yt0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQAzjYNTrkvbHa0ubOsqjTZh5HIqCmXlbIYjCBE8/A2vNv41SqqAflQixsBqUSMZD/+Az/tfHsHEyFoAiDf0yxYs=</c2pa:manifest></metadata></svg>
