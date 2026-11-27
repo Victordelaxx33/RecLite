@@ -446,7 +446,8 @@ html.idle *,html.idle *::before,html.idle *::after{animation-play-state:paused!i
 <script>
 /* ===== CONFIGURACION ===== */
 const OWNER = "Victordelaxx33", REPO = "RecLite";
-const APK_URL = "https://github.com/Victordelaxx33/RecLite/releases/download/V2.9/RecLite_2.9.apk";
+/* Respaldo: se usa solo si GitHub no responde. Normalmente se reemplaza solo por el APK del ultimo release */
+let APK_URL = "https://github.com/Victordelaxx33/RecLite/releases/download/V2.9/RecLite_2.9.apk", APK_NAME = "RecLite_2.9.apk";
 const TIKTOK_URL = "https://www.tiktok.com/@victor.delaxx33?_r=1&_t=ZS-9Bjn4GC6kcA";
 const GITHUB_URL = "https://github.com/Victordelaxx33";
 const REPO_URL = "https://github.com/" + OWNER + "/" + REPO;
@@ -455,7 +456,8 @@ const REPO_URL = "https://github.com/" + OWNER + "/" + REPO;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 $$(".tt-link").forEach(a => a.href = TIKTOK_URL);
 $$(".gh-link").forEach(a => a.href = GITHUB_URL);
-$$(".dl").forEach(a => { a.href = APK_URL; a.setAttribute("download", "RecLite_2.9.apk"); });
+const setApk = () => $$(".dl").forEach(a => { a.href = APK_URL; a.setAttribute("download", APK_NAME); });
+setApk();
 $("#yr").textContent = new Date().getFullYear();
 
 /* Boton de descarga: la descarga inicia el propio enlace; aqui solo la animacion */
@@ -645,7 +647,9 @@ async function gj(u, mode) {
 
   gj(API + "/releases").then(rs => {
     if (!rs.length) return fail("#p-rel", "Aun no hay versiones publicadas.");
-    const v = (rs[0].tag_name || "").replace(/^v/i, ""); if (v) $$(".ver").forEach(e => e.textContent = v);
+    const last = rs.find(x => !x.draft && !x.prerelease && (x.assets || []).some(a => /\.apk$/i.test(a.name))) || rs.find(x => !x.draft && (x.assets || []).some(a => /\.apk$/i.test(a.name)));
+    if (last) { const a = last.assets.find(a => /\.apk$/i.test(a.name)); APK_URL = a.browser_download_url; APK_NAME = a.name; setApk(); }
+    const v = ((last || rs[0]).tag_name || "").replace(/^v/i, ""); if (v) $$(".ver").forEach(e => e.textContent = v);
     $("#p-rel").innerHTML = rs.map((x, i) => '<div class="rel"><h4>' + esc(x.name || x.tag_name) + (i === 0 ? '<em>Ultima</em>' : '') + '<time>' + fmtDate(x.published_at) + '</time></h4>' +
       (x.body ? '<div class="body md">' + md(x.body, "r" + i + "-") + '</div>' : '') +
       (x.assets || []).map(a => '<a class="asset" href="' + esc(a.browser_download_url) + '" download>' + ico("dl") + esc(a.name) + ' (' + fmtSize(a.size) + ')</a>').join("") + '</div>').join("");
