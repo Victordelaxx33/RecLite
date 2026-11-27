@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://victordelaxx33.github.io/RecLite/sitemap.xml
