@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07050f">
+<title>RecLite - Grabador de pantalla para Android</title>
+<meta name="description" content="RecLite: grabador de pantalla ligero para Android. Descarga gratis la version 2.9.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 768 768'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c3b3f5'/%3E%3Cstop offset='1' stop-color='%235a3f96'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='768' height='768' rx='190' fill='url(%23g)'/%3E%3Crect x='251' y='151' width='266' height='466' rx='36' fill='none' stroke='%23e8defd' stroke-width='42'/%3E%3Ccircle cx='384' cy='383' r='100' fill='none' stroke='white' stroke-width='12'/%3E%3Ccircle cx='384' cy='383' r='74' fill='%23ff5048'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://raw.githubusercontent.com">
+<link rel="preconnect" href="https://api.github.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font:"Google Sans","Product Sans",Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bg:#07050f; --bg2:#0d0a1c; --p1:#c3b3f5; --p2:#9a7cf2; --p3:#6a4fc7; --p4:#3b2a78;
+  --lav:#e8defd; --red:#ff5048; --text:#f3effc; --muted:#a79fc4; --line:rgba(190,170,255,.16);
+  --card:rgba(150,120,255,.07);
+  --grad:linear-gradient(135deg,#b49dff,#7a5ce0 55%,#4b34a0);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);line-height:1.55;overflow-x:hidden;
+  background:radial-gradient(1200px 700px at 15% -10%,#3a2a78 0%,transparent 60%),radial-gradient(900px 600px at 100% 30%,#2a1c5c 0%,transparent 60%),linear-gradient(180deg,#0b0818,#050309 70%)}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(100px);opacity:.4;animation:drift 20s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:420px;height:420px;background:#7a5ce0;top:-120px;left:-90px}
+.aurora i:nth-child(2){width:360px;height:360px;background:#4b34a0;bottom:-100px;right:-60px;animation-delay:-7s}
+.aurora i:nth-child(3){width:260px;height:260px;background:#b49dff;top:48%;left:58%;opacity:.14;animation-delay:-12s}
+@keyframes drift{to{transform:translate(70px,90px) scale(1.25)}}
+.glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(154,124,242,.22),transparent 65%);transform:translate(-999px,-999px);left:0;top:0;will-change:transform;transition:opacity .3s}
+header,main,footer{position:relative;z-index:1}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.125em}
+
+/* nav */
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;position:sticky;top:0;z-index:20}
+nav::before{content:"";position:absolute;inset:0 -100vw;background:rgba(7,5,15,.55);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:-1}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.2rem;letter-spacing:.2px}
+.brand svg{width:38px;height:38px;filter:drop-shadow(0 4px 12px rgba(122,92,224,.6))}
+.links{display:flex;gap:8px}
+.links a{display:inline-flex;align-items:center;gap:7px;font-size:.84rem;color:var(--text);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);transition:.25s}
+.links a:hover{border-color:var(--p2);transform:translateY(-2px);background:rgba(154,124,242,.18)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center;padding:40px 0 70px;min-height:80vh}
+.tag{display:inline-flex;align-items:center;gap:9px;font-size:.78rem;color:var(--muted);padding:6px 13px;border:1px solid var(--line);border-radius:99px;background:var(--card);margin-bottom:20px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25;transform:scale(.6)}}
+h1{font-size:clamp(2.5rem,7.4vw,4.4rem);line-height:1.03;font-weight:900;letter-spacing:-1.5px}
+h1 span{background:linear-gradient(110deg,#e8defd,#9a7cf2,#e8defd);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.lead{color:var(--muted);font-size:1.06rem;margin:20px 0 30px;max-width:470px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+.dl{position:relative;display:inline-flex;align-items:center;gap:12px;padding:17px 30px;border-radius:18px;border:0;cursor:pointer;color:#fff;font-weight:800;font-size:1.05rem;text-decoration:none;background:var(--grad);overflow:hidden;isolation:isolate;
+  box-shadow:0 12px 36px -8px rgba(122,92,224,.9),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .3s}
+.dl:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 48px -8px rgba(154,124,242,.95),inset 0 1px 0 rgba(255,255,255,.4)}
+.dl:active{transform:scale(.97)}
+.dl::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 3.2s infinite;z-index:-1}
+@keyframes sweep{60%,100%{transform:translateX(120%)}}
+.dl svg{font-size:22px;transition:transform .3s}
+.dl:hover svg{transform:translateY(3px)}
+.dl .bar{position:absolute;left:0;bottom:0;height:5px;width:0;background:#fff;z-index:1;border-radius:0 3px 3px 0}
+.dl.busy{pointer-events:none}.dl.busy .bar{animation:fill 1.8s ease-out forwards}
+@keyframes fill{to{width:100%}}
+.dl.done{background:linear-gradient(135deg,#34d399,#0ea5a0)}
+.dl small{font-weight:600;opacity:.8;font-size:.72rem;display:block;margin-top:-2px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 22px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700;text-decoration:none;transition:.25s;backdrop-filter:blur(8px)}
+.btn svg{font-size:20px}
+.btn:hover{transform:translateY(-3px);border-color:var(--p2);background:rgba(154,124,242,.16);box-shadow:0 14px 30px -12px rgba(154,124,242,.6)}
+.btn.tt:hover{border-color:#25f4ee;box-shadow:-3px 3px 0 #25f4ee,3px -3px 0 #fe2c55}
+.meta{font-size:.8rem;color:var(--muted);margin-top:16px;display:flex;gap:14px;flex-wrap:wrap}
+.meta b{color:var(--p1);font-weight:700}
+
+/* PHONE */
+.stage{position:relative;display:flex;justify-content:center;align-items:center;height:560px;perspective:1100px}
+.halo{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(154,124,242,.55),transparent 65%);filter:blur(30px);animation:halo 5s ease-in-out infinite}
+@keyframes halo{50%{transform:scale(1.25);opacity:.7}}
+.orbit{position:absolute;width:420px;height:420px;border-radius:50%;border:1px dashed rgba(190,170,255,.22);animation:spin 40s linear infinite}
+.orbit.two{width:520px;height:520px;animation-duration:70s;animation-direction:reverse;border-color:rgba(190,170,255,.12)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.phone-tilt{position:relative;transform-style:preserve-3d;transition:transform .15s ease-out}
+.phone{position:relative;width:260px;height:530px;border-radius:44px;padding:9px;background:linear-gradient(150deg,#4a3a8c,#1a1238 40%,#0a0716);
+  box-shadow:0 50px 90px -25px rgba(0,0,0,.9),0 0 80px -10px rgba(154,124,242,.55),inset 0 0 0 1.5px rgba(210,195,255,.35),inset 0 0 18px rgba(154,124,242,.2);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-18px)}}
+.phone::before,.phone::after{content:"";position:absolute;width:4px;border-radius:3px;background:#3b2d78;right:-3px}
+.phone::before{top:120px;height:56px}.phone::after{top:195px;height:34px}
+.screen{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:radial-gradient(circle at 50% 28%,#2a1d5c,#0b0818 70%);display:flex;flex-direction:column;align-items:center;padding:16px 16px 14px}
+.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.1),transparent 30%,transparent 70%,rgba(154,124,242,.08));pointer-events:none}
+.hole{width:11px;height:11px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #1a1238;margin-bottom:6px}
+.status{width:100%;display:flex;justify-content:space-between;font-size:.6rem;color:var(--muted);padding:0 8px}
+.apphead{display:flex;align-items:center;gap:8px;width:100%;margin-top:14px;font-weight:800;font-size:.9rem}
+.apphead svg.logo{width:26px;height:26px}
+.apphead .rec{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:.62rem;font-weight:700;color:#ffb3af;background:rgba(255,80,72,.15);padding:3px 8px;border-radius:99px}
+.apphead .rec i{width:6px;height:6px;border-radius:50%;background:var(--red);animation:blink 1s infinite}
+.timer{font-variant-numeric:tabular-nums;font-size:2.5rem;font-weight:900;letter-spacing:1px;margin-top:18px;background:linear-gradient(#fff,#cdbfff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:.68rem;color:var(--muted)}
+.recbtn{position:relative;margin:auto;width:118px;height:118px;display:grid;place-items:center}
+.recbtn .ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(190,170,255,.7);animation:ping 2.4s infinite}
+.recbtn .ring:nth-child(2){animation-delay:.8s}.recbtn .ring:nth-child(3){animation-delay:1.6s}
+@keyframes ping{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.55);opacity:0}}
+.recbtn .core{width:80px;height:80px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a84,var(--red));display:grid;place-items:center;border:5px solid #fff;box-shadow:0 0 36px rgba(255,80,72,.65)}
+.recbtn .core b{width:24px;height:24px;border-radius:6px;background:#fff;animation:morph 2s infinite}
+@keyframes morph{50%{transform:scale(.78);border-radius:50%}}
+.wave{display:flex;gap:4px;align-items:flex-end;height:34px;margin-bottom:12px}
+.wave span{width:5px;border-radius:3px;background:linear-gradient(#e8defd,#7a5ce0);animation:eq 1s ease-in-out infinite}
+.wave span:nth-child(2n){animation-duration:.75s}.wave span:nth-child(3n){animation-duration:1.3s}.wave span:nth-child(5n){animation-duration:.9s}
+@keyframes eq{0%,100%{height:5px}50%{height:32px}}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.chips em{font-style:normal;font-size:.62rem;padding:4px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.chips em.on{background:var(--grad);color:#fff;border-color:transparent}
+.dock{display:flex;justify-content:space-around;width:100%;padding:9px 6px;border-radius:20px;background:rgba(154,124,242,.12);border:1px solid var(--line)}
+.dock i{width:20px;height:20px;border-radius:7px;background:rgba(190,170,255,.3)}.dock i:nth-child(2){background:var(--p2)}
+.float-card{position:absolute;display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:16px;font-size:.78rem;font-weight:700;background:rgba(20,14,46,.72);border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:0 14px 34px -10px rgba(0,0,0,.7);transform:translateZ(60px);animation:bob 5s ease-in-out infinite}
+.float-card .dot{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--grad);font-size:15px}
+.float-card small{display:block;font-weight:500;color:var(--muted);font-size:.65rem}
+.fc1{top:70px;left:-40px}.fc2{top:250px;right:-60px;animation-delay:-1.6s}.fc3{bottom:60px;left:-30px;animation-delay:-3s}
+@keyframes bob{50%{margin-top:-14px}}
+
+/* sections */
+section{padding:46px 0}
+.title{text-align:center;margin-bottom:28px}
+.title .kicker{display:inline-block;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--p2);font-weight:800;margin-bottom:10px}
+.title h2{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;letter-spacing:-.8px}
+.title p{color:var(--muted);margin-top:8px}
+
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cell{position:relative;padding:24px;border-radius:24px;background:var(--card);border:1px solid var(--line);overflow:hidden;backdrop-filter:blur(10px);transition:transform .3s,border-color .3s}
+.cell::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(154,124,242,.22),transparent 60%);opacity:0;transition:opacity .3s}
+.cell:hover{transform:translateY(-5px);border-color:rgba(154,124,242,.55)}.cell:hover::before{opacity:1}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}
+.ico{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:var(--grad);margin-bottom:14px;font-size:24px;box-shadow:0 8px 20px -6px rgba(122,92,224,.8)}
+.cell h3{font-size:1.08rem;margin-bottom:6px}.cell p{color:var(--muted);font-size:.9rem}
+.big{font-size:3rem;font-weight:900;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bars{display:flex;gap:6px;align-items:flex-end;height:60px;margin-top:14px}
+.bars span{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(var(--p1),var(--p3));animation:bar 2.4s ease-in-out infinite}
+.bars span:nth-child(1){height:30%}.bars span:nth-child(2){height:60%;animation-delay:.2s}.bars span:nth-child(3){height:45%;animation-delay:.4s}.bars span:nth-child(4){height:85%;animation-delay:.6s}.bars span:nth-child(5){height:55%;animation-delay:.8s}.bars span:nth-child(6){height:100%;animation-delay:1s}
+@keyframes bar{50%{transform:scaleY(.65);transform-origin:bottom}}
+.swatches{display:flex;gap:8px;margin-top:14px}
+.swatches i{width:34px;height:34px;border-radius:50%;animation:pop 3s ease-in-out infinite}
+.swatches i:nth-child(1){background:#9a7cf2}.swatches i:nth-child(2){background:#60a5fa;animation-delay:.3s}.swatches i:nth-child(3){background:#34d399;animation-delay:.6s}.swatches i:nth-child(4){background:#f472b6;animation-delay:.9s}.swatches i:nth-child(5){background:#111;border:1px solid var(--line);animation-delay:1.2s}
+@keyframes pop{50%{transform:scale(1.18)}}
+
+/* ===== Tu estilo (selector estilo Material You, igual que la app) ===== */
+.style-sec{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;padding:28px 34px;border-radius:30px;background:linear-gradient(150deg,rgba(154,124,242,.14),rgba(20,14,46,.55));border:1px solid var(--line);backdrop-filter:blur(12px);overflow:hidden;position:relative}
+.style-sec::before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(208,188,255,.22),transparent 65%);left:-120px;top:-140px;pointer-events:none}
+.style-sec>*{position:relative;min-width:0}
+.style-sec .kicker{display:inline-block;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--p2);font-weight:800;margin-bottom:10px}
+.style-sec h2{font-size:clamp(1.8rem,4.2vw,2.6rem);font-weight:900;letter-spacing:-.8px;line-height:1.08}
+.style-sec .txt p{color:var(--muted);margin:12px 0 0;max-width:430px}
+
+/* GitHub panel */
+.gh{border-radius:28px;background:linear-gradient(160deg,rgba(154,124,242,.12),rgba(20,14,46,.5));border:1px solid var(--line);overflow:hidden;backdrop-filter:blur(12px)}
+.ghhead{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:22px 24px;border-bottom:1px solid var(--line)}
+.ghhead .gi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#0b0818;border:1px solid var(--line);font-size:26px}
+.ghhead h3{font-size:1.15rem}.ghhead p{color:var(--muted);font-size:.85rem}
+.ghhead .btn{margin-left:auto;padding:12px 18px;border-radius:14px;font-size:.9rem}
+.stats{display:flex;flex-wrap:wrap;gap:10px;padding:16px 24px}
+.stat{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;background:rgba(154,124,242,.1);border:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+.stat b{color:var(--text)}
+.tabs{display:flex;gap:6px;padding:0 24px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{background:none;border:0;color:var(--muted);font:inherit;font-weight:700;font-size:.88rem;padding:12px 14px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:.2s}
+.tab:hover{color:var(--text)}.tab.on{color:var(--p1);border-color:var(--p2)}
+.pane{display:none;padding:22px 24px;max-height:460px;overflow:auto;animation:fadeup .4s ease}
+.pane.on{display:block}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}}
+.pane::-webkit-scrollbar{width:8px}.pane::-webkit-scrollbar-thumb{background:rgba(154,124,242,.35);border-radius:8px}
+.files a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:var(--text);text-decoration:none;font-size:.9rem;transition:.2s;border:1px solid transparent}
+.files a:hover{background:rgba(154,124,242,.14);border-color:var(--line);transform:translateX(4px)}
+.files a svg{color:var(--p2);font-size:18px}.files a span{margin-left:auto;color:var(--muted);font-size:.75rem}
+.rel{padding:16px;border-radius:16px;border:1px solid var(--line);background:rgba(154,124,242,.07);margin-bottom:12px}
+.rel h4{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:1rem}
+.rel h4 em{font-style:normal;font-size:.68rem;padding:2px 9px;border-radius:99px;background:var(--grad);color:#fff}
+.rel time{color:var(--muted);font-size:.78rem;font-weight:500}
+.rel .body{color:var(--muted);font-size:.86rem;margin-top:8px;white-space:pre-wrap}
+.rel a.asset{display:inline-flex;align-items:center;gap:8px;margin-top:10px;margin-right:8px;font-size:.8rem;color:var(--p1);text-decoration:none;padding:6px 12px;border-radius:10px;border:1px solid var(--line)}
+.rel a.asset:hover{background:rgba(154,124,242,.18)}
+.md{font-size:.92rem;color:#dcd4f5}
+.md h1,.md h2,.md h3{margin:16px 0 8px;color:#fff;line-height:1.2}.md h1{font-size:1.4rem}.md h2{font-size:1.15rem}.md h3{font-size:1rem}
+.md p{margin:8px 0}.md ul{margin:8px 0 8px 20px}.md li{margin:3px 0}
+.md code{background:rgba(154,124,242,.18);padding:2px 6px;border-radius:6px;font-size:.85em}
+.md pre{background:#07050f;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto;margin:10px 0}.md pre code{background:none;padding:0}
+.md a{color:var(--p1)}.md img{max-width:100%;border-radius:12px}
+.msg{color:var(--muted);text-align:center;padding:20px;font-size:.9rem}
+.skel{height:44px;border-radius:12px;margin-bottom:8px;background:linear-gradient(90deg,rgba(154,124,242,.08),rgba(154,124,242,.2),rgba(154,124,242,.08));background-size:200% 100%;animation:sk 1.4s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+
+.steps{display:grid;gap:14px;max-width:660px;margin:0 auto}
+.step{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line);transition:.3s}
+.step:hover{border-color:var(--p2);transform:translateX(6px)}
+.step .n{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--grad);box-shadow:0 8px 18px -6px rgba(122,92,224,.9)}
+.step b{display:block;margin-bottom:2px}.step p{color:var(--muted);font-size:.92rem}
+
+.final{position:relative;text-align:center;padding:56px 24px;border-radius:32px;background:linear-gradient(135deg,rgba(154,124,242,.25),rgba(20,14,46,.7));border:1px solid var(--line);overflow:hidden}
+.final::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(154,124,242,.4),transparent 65%);top:-200px;left:50%;transform:translateX(-50%);animation:halo 6s ease-in-out infinite}
+.final>*{position:relative}
+.final svg.logo{width:84px;height:84px;margin-bottom:14px;filter:drop-shadow(0 10px 24px rgba(122,92,224,.8));animation:float 5s ease-in-out infinite}
+.final h2{font-size:clamp(1.7rem,4.6vw,2.4rem);font-weight:900;margin-bottom:10px}.final p{color:var(--muted);margin-bottom:26px}
+.final .cta{justify-content:center}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:36px 20px 60px}
+footer a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--p2)}
+
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:10px}
+  .lead{margin-left:auto;margin-right:auto}.cta,.meta{justify-content:center}
+  .stage{height:520px}.phone{width:230px;height:470px}
+  .fc1{left:-6px}.fc2{right:-10px}.fc3{left:-4px}
+  .orbit{width:340px;height:340px}.orbit.two{width:420px;height:420px}
+  .bento{grid-template-columns:repeat(2,1fr)}.c2,.c3,.c4{grid-column:span 2}
+  .links a span{display:none}.links a{padding:9px 12px}
+  .ghhead .btn{margin-left:0}
+  .style-sec{grid-template-columns:minmax(0,1fr);padding:22px 16px 20px;text-align:center;gap:10px}
+  .style-sec .txt p{margin-left:auto;margin-right:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ===== Material You (mini GIF animado) ===== */
+.style-sec{--acc:#d0bcff;transition:border-color .4s}
+@supports (color:color-mix(in srgb,red,blue)){
+.style-sec{border-color:color-mix(in srgb,var(--acc) 32%,transparent)}
+.style-sec::before{background:radial-gradient(circle,color-mix(in srgb,var(--acc) 28%,transparent),transparent 65%)}
+}
+.gifmini{display:block;width:250px;max-width:100%;height:auto;filter:drop-shadow(0 18px 28px rgba(0,0,0,.5))}
+.style-sec .txt p{margin-bottom:0}
+@media(max-width:860px){
+  .gifmini{width:min(250px,72vw);margin:0 auto}
+  section{padding:28px 0}
+  .title{margin-bottom:20px}
+  .bento{gap:10px}
+  .cell{padding:15px 18px;border-radius:20px;display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:center}
+  .cell .ico{grid-row:span 2;width:44px;height:44px;margin:0;font-size:22px;border-radius:14px}
+  .cell h3{margin:0 0 2px;font-size:1rem}
+  .cell p{font-size:.86rem;line-height:1.45}
+  .cell .bars{grid-column:1/-1;height:42px;margin-top:12px}
+  .cell .big{grid-column:1/-1;font-size:2.1rem;margin-top:8px!important}
+  .steps{gap:10px}
+  .final{padding:40px 20px}
+}
+
+
+/* ===== README estilo GitHub ===== */
+.md{line-height:1.65;overflow-wrap:anywhere}
+.md>:first-child{margin-top:0}
+.md h1,.md h2{padding-bottom:.3em;border-bottom:1px solid var(--line)}
+.md h1{font-size:1.5rem}.md h2{font-size:1.25rem}.md h3{font-size:1.08rem}.md h4{font-size:1rem;margin:14px 0 6px;color:#fff}
+.md [align=center]{text-align:center}.md [align=right]{text-align:right}
+.md img[align=right]{float:right;margin:0 0 10px 16px}
+.md img{max-width:100%;height:auto;vertical-align:middle}
+.md table{border-collapse:collapse;margin:12px 0;max-width:100%}
+.md div[align=center] table{margin-inline:auto}
+.md th,.md td{border:1px solid var(--line);padding:8px 12px;vertical-align:top;text-align:left}
+.md td[align=center],.md th[align=center]{text-align:center}.md td[align=right],.md th[align=right]{text-align:right}
+.md th{background:rgba(154,124,242,.14);color:#fff}
+.md tr:nth-child(2n) td{background:rgba(154,124,242,.04)}
+.md blockquote{margin:12px 0;padding:6px 16px;border-left:4px solid var(--p3);background:rgba(154,124,242,.07);border-radius:0 12px 12px 0;color:var(--muted)}
+.md blockquote>:first-child{margin-top:0}.md blockquote>:last-child{margin-bottom:0}
+.md blockquote.al{--c:var(--p2);border-left-color:var(--c)}
+.md .al.tip{--c:#34d399}.md .al.important{--c:#c084fc}.md .al.warning{--c:#fbbf24}.md .al.caution{--c:#f87171}
+.md .alt{color:var(--c);font-weight:800;margin:4px 0}
+.md hr{border:0;height:1px;background:var(--line);margin:18px 0}
+.md ol{margin:8px 0 8px 22px}.md li>ul,.md li>ol{margin:4px 0 4px 18px}.md li>input{margin-right:6px}
+.md details{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:rgba(154,124,242,.05)}
+.md summary{cursor:pointer;font-weight:700;color:#fff}
+.md kbd{font-size:.8em;padding:2px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px}
+.md code,.md pre code{font-family:ui-monospace,Menlo,Consolas,monospace}.md pre code{white-space:pre}
+.md a{text-decoration:none}.md a:hover{text-decoration:underline}
+.rel .body.md{white-space:normal}.rel .md h1,.rel .md h2,.rel .md h3{font-size:1rem;border:0;padding:0}
+
+/* README: mas separacion entre banner, insignias y enlaces */
+.md div[align=center]{margin:8px 0 14px}
+.md div[align=center]>img{display:block;margin:0 auto 20px;max-width:100%}
+.md img.bd{height:24px;width:auto;margin:6px 5px;border-radius:6px}
+.md div[align=center] p{margin:14px 0;line-height:2.2}
+.md div[align=center] p a{display:inline-block;white-space:nowrap;margin:0 3px}
+.md div[align=center]>br{display:none}
+.md div[align=center]>img+p,.md div[align=center]>p+p{margin-top:18px}
+
+
+/* ===== rendimiento (sin cambios visuales) ===== */
+.aurora i{will-change:transform}
+.pane{contain:content}
+html.idle *,html.idle *::before,html.idle *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<canvas id="fx"></canvas>
+<div class="aurora"><i></i><i></i><i></i></div>
+<div class="glow" id="glow"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3b3f5"/><stop offset="1" stop-color="#5a3f96"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 768 768">
+      <rect width="768" height="768" rx="190" fill="url(#lg)"/>
+      <rect x="251" y="151" width="266" height="466" rx="36" fill="none" stroke="#e8defd" stroke-width="42"/>
+      <circle cx="384" cy="383" r="100" fill="none" stroke="#fff" stroke-width="12"/>
+      <circle cx="384" cy="383" r="74" fill="#ff5048"/>
+    </symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 3c.3 2.4 1.7 3.9 4 4.1v3.1c-1.4.1-2.7-.4-4-1.2v6.2c0 3.9-3.2 6.3-6.5 5.6-2.7-.6-4.5-3.2-4.1-6 .4-2.9 3-4.9 5.9-4.5v3.2c-1.4-.4-2.9.6-3 2.1-.1 1.4 1 2.6 2.4 2.6 1.4 0 2.4-1 2.4-2.5V3h2.9z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v4"/></symbol>
+    <symbol id="i-pal2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10.5" r="1.1" fill="currentColor"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/><circle cx="15.5" cy="10.5" r="1.1" fill="currentColor"/><circle cx="12" cy="14.6" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-pal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.4.6-5.6 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.6 9.5 9 8.9z"/></symbol>
+    <symbol id="i-fork" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 7.5v2a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-2M12 12.5v4"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  </defs>
+</svg>
+
+<header class="wrap">
+  <nav>
+    <div class="brand"><svg><use href="#logo"/></svg>RecLite</div>
+    <div class="links">
+      <a href="#proyecto"><svg class="i"><use href="#i-folder"/></svg><span>Proyecto</span></a>
+      <a class="gh-link" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-gh"/></svg><span>GitHub</span></a>
+      <a class="tt-link" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-tt"/></svg><span>TikTok</span></a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="rv">
+      <div class="tag"><i></i> Version <span class="ver">2.9</span> disponible para Android</div>
+      <h1>Graba tu pantalla <span>sin lag</span></h1>
+      <p class="lead">RecLite es un grabador de pantalla ligero, fluido y con una interfaz limpia. Calidad ajustable, audio interno y muy poco consumo de recursos.</p>
+      <div class="cta">
+        <a class="dl" href="#" download>
+          <svg class="i"><use href="#i-dl"/></svg>
+          <span><span class="lbl">Descargar APK</span><small>RecLite <span class="ver">2.9</span></small></span>
+          <span class="bar"></span>
+        </a>
+        <a class="btn gh-link" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-gh"/></svg>Ver en GitHub</a>
+        <a class="btn tt tt-link" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-tt"/></svg>Seguir</a>
+      </div>
+      <div class="meta"><span>Gratis</span><span>Android 7.0 o superior</span><span>Autor: <b>@victor.delaxx33</b></span></div>
+    </div>
+
+    <div class="stage rv">
+      <div class="halo"></div><div class="orbit"></div><div class="orbit two"></div>
+      <div class="phone-tilt" id="tilt">
+        <div class="float-card fc1"><div class="dot"><svg class="i"><use href="#i-film"/></svg></div><div>1080p 60 fps<small>Calidad alta</small></div></div>
+        <div class="float-card fc2"><div class="dot"><svg class="i"><use href="#i-mic"/></svg></div><div>Audio interno<small>Activado</small></div></div>
+        <div class="float-card fc3"><div class="dot"><svg class="i"><use href="#i-bolt"/></svg></div><div>Sin lag<small>Motor optimizado</small></div></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="hole"></div>
+            <div class="status"><span>9:41</span><span>5G  100%</span></div>
+            <div class="apphead"><svg class="logo"><use href="#logo"/></svg>RecLite<div class="rec"><i></i>REC</div></div>
+            <div class="timer" id="timer">00:00</div>
+            <div class="sub">Grabando pantalla</div>
+            <div class="recbtn"><span class="ring"></span><span class="ring"></span><span class="ring"></span><div class="core"><b></b></div></div>
+            <div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="chips"><em>720p</em><em class="on">1080p</em><em>60 fps</em><em class="on">Audio</em></div>
+            <div class="dock"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="funciones">
+    <div class="title rv"><span class="kicker">Funciones</span><h2>Hecho para grabar mejor</h2><p>Simple por fuera, potente por dentro.</p></div>
+    <div class="bento">
+      <div class="cell c3 rv"><div class="ico"><svg class="i"><use href="#i-bolt"/></svg></div><h3>Ligero y rapido</h3><p>Optimizado para consumir pocos recursos y evitar el lag mientras juegas o usas otras apps.</p><div class="bars"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="cell c3 rv"><div class="ico"><svg class="i"><use href="#i-film"/></svg></div><h3>Perfiles de calidad</h3><p>Varias resoluciones y tasas de fotogramas para que elijas segun tu equipo.</p><div class="big" style="margin-top:14px">1080p</div></div>
+      <div class="cell c3 rv"><div class="ico"><svg class="i"><use href="#i-mic"/></svg></div><h3>Audio interno y microfono</h3><p>Graba el sonido del sistema, tu voz, o ambos.</p></div>
+      <div class="cell c3 rv"><div class="ico"><svg class="i"><use href="#i-shield"/></svg></div><h3>Permisos claros</h3><p>Te guia al iniciar y trae un mini tutorial.</p></div>
+    </div>
+  </section>
+
+  <section id="estilo">
+    <div class="style-sec rv" id="ssec">
+      <div class="txt">
+        <span class="kicker">Material You</span>
+        <h2>Tu estilo,<br>tus colores</h2>
+        <p>RecLite cambia al instante: elige Claro, Oscuro o AMOLED (negro puro) y un color como Lavanda, Oceano, Menta, Coral o Ambar. Con Automatico toma los colores de tu telefono.</p>
+      </div>
+      <img class="gifmini" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgNDE4IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjQxOCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJSZWNMaXRlIGNhbWJpYSBlbnRyZSBtb2RvIENsYXJvLCBPc2N1cm8geSBBTU9MRUQgeSB2YXJpb3MgY29sb3JlcyI+CjxkZWZzPgo8cmFkaWFsR3JhZGllbnQgaWQ9ImdsIiBjeD0iLjUiIGN5PSIuNSIgcj0iLjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2QwYmNmZiIgc3RvcC1vcGFjaXR5PSIuNSI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ic3RvcC1jb2xvciIgZHVyPSIxMy4ycyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIGtleVRpbWVzPSIwLjAwMDA7MC4xMzY3OzAuMTY2NzswLjMwMzM7MC4zMzMzOzAuNDcwMDswLjUwMDA7MC42MzY3OzAuNjY2NzswLjgwMzM7MC44MzMzOzAuOTcwMDsxLjAwMDAiIHZhbHVlcz0iI2QwYmNmZjsjZDBiY2ZmOyNhOGM4ZmY7I2E4YzhmZjsjODZkOWEwOyM4NmQ5YTA7I2ZmYjRhODsjZmZiNGE4OyNmMmMzNWE7I2YyYzM1YTsjZDBiY2ZmOyNkMGJjZmY7I2QwYmNmZiIvPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkMGJjZmYiIHN0b3Atb3BhY2l0eT0iMCI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ic3RvcC1jb2xvciIgZHVyPSIxMy4ycyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIGtleVRpbWVzPSIwLjAwMDA7MC4xMzY3OzAuMTY2NzswLjMwMzM7MC4zMzMzOzAuNDcwMDswLjUwMDA7MC42MzY3OzAuNjY2NzswLjgwMzM7MC44MzMzOzAuOTcwMDsxLjAwMDAiIHZhbHVlcz0iI2QwYmNmZjsjZDBiY2ZmOyNhOGM4ZmY7I2E4YzhmZjsjODZkOWEwOyM4NmQ5YTA7I2ZmYjRhODsjZmZiNGE4OyNmMmMzNWE7I2YyYzM1YTsjZDBiY2ZmOyNkMGJjZmY7I2QwYmNmZiIvPjwvc3RvcD48L3JhZGlhbEdyYWRpZW50Pgo8cmFkaWFsR3JhZGllbnQgaWQ9InJjIiBjeD0iLjM1IiBjeT0iLjMiIHI9Ii44Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjhhODQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjUwNDgiLz48L3JhZGlhbEdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImQwIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZDBiY2ZmIi8+PHN0b3Agb2Zmc2V0PSIuMyIgc3RvcC1jb2xvcj0iI2E4YzhmZiIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjODZkOWEwIi8+PHN0b3Agb2Zmc2V0PSIuOCIgc3RvcC1jb2xvcj0iI2YyYzM1YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYjRhOCIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iZDEiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNiM2EyZGIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2NTVjNzkiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImQyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOTBhYWQ2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTM2MzdhIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJkMyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzc1Yjk4ZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhNjk1NCIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iZDQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNkYjlhOGYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3ZjU4NTEiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImQ1IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYzZhNTVmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzA2MDNlIi8+PC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8ZyBmb250LWZhbWlseT0iT3V0Zml0LCdHb29nbGUgU2FucycsJ1Byb2R1Y3QgU2FucycsJ1NlZ29lIFVJJyxIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiI+CjxjaXJjbGUgY3g9IjE1MCIgY3k9IjE2NSIgcj0iMTUwIiBmaWxsPSJ1cmwoI2dsKSIvPgo8cmVjdCB4PSI2MCIgeT0iOCIgd2lkdGg9IjE4MCIgaGVpZ2h0PSIzMDAiIHJ4PSIzMCIgZmlsbD0iIzE0MTIxOCIgc3Ryb2tlPSIjZDBiY2ZmIiBzdHJva2Utb3BhY2l0eT0iLjU1IiBzdHJva2Utd2lkdGg9IjIiPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImZpbGwiIGR1cj0iMTMuMnMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIiBrZXlUaW1lcz0iMC4wMDAwOzAuMTM2NzswLjE2Njc7MC4zMDMzOzAuMzMzMzswLjQ3MDA7MC41MDAwOzAuNjM2NzswLjY2Njc7MC44MDMzOzAuODMzMzswLjk3MDA7MS4wMDAwIiB2YWx1ZXM9IiNmZWY3ZmY7I2ZlZjdmZjsjMTQxMjE4OyMxNDEyMTg7IzAwMDAwMDsjMDAwMDAwOyNmZWY3ZmY7I2ZlZjdmZjsjMTQxMjE4OyMxNDEyMTg7IzAwMDAwMDsjMDAwMDAwOyNmZWY3ZmYiLz48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJzdHJva2UiIGR1cj0iMTMuMnMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIiBrZXlUaW1lcz0iMC4wMDAwOzAuMTM2NzswLjE2Njc7MC4zMDMzOzAuMzMzMzswLjQ3MDA7MC41MDAwOzAuNjM2NzswLjY2Njc7MC44MDMzOzAuODMzMzswLjk3MDA7MS4wMDAwIiB2YWx1ZXM9IiNkMGJjZmY7I2QwYmNmZjsjYThjOGZmOyNhOGM4ZmY7Izg2ZDlhMDsjODZkOWEwOyNmZmI0YTg7I2ZmYjRhODsjZjJjMzVhOyNmMmMzNWE7I2QwYmNmZjsjZDBiY2ZmOyNkMGJjZmYiLz48L3JlY3Q+CjxjaXJjbGUgY3g9IjE1MCIgY3k9IjIyIiByPSI0IiBmaWxsPSIjMDAwIi8+Cjx0ZXh0IHg9IjgwIiB5PSI0MyIgZm9udC1zaXplPSI4IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjYTlhM2IzIj45OjQxPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iZmlsbCIgZHVyPSIxMy4ycyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIGtleVRpbWVzPSIwLjAwMDA7MC4xMzY3OzAuMTY2NzswLjMwMzM7MC4zMzMzOzAuNDcwMDswLjUwMDA7MC42MzY3OzAuNjY2NzswLjgwMzM7MC44MzMzOzAuOTcwMDsxLjAwMDAiIHZhbHVlcz0iIzZiNjU3NTsjNmI2NTc1OyNhOWEzYjM7I2E5YTNiMzsjYTlhM2IzOyNhOWEzYjM7IzZiNjU3NTsjNmI2NTc1OyNhOWEzYjM7I2E5YTNiMzsjYTlhM2IzOyNhOWEzYjM7IzZiNjU3NSIvPjwvdGV4dD4KPHRleHQgeD0iMjIwIiB5PSI0MyIgZm9udC1zaXplPSI4IiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBmaWxsPSIjYTlhM2IzIj4xMDAlPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iZmlsbCIgZHVyPSIxMy4ycyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIGtleVRpbWVzPSIwLjAwMDA7MC4xMzY3OzAuMTY2NzswLjMwMzM7MC4zMzMzOzAuNDcwMDswLjUwMDA7MC42MzY3OzAuNjY2NzswLjgwMzM7MC44MzMzOzAuOTcwMDsxLjAwMDAiIHZhbHVlcz0iIzZiNjU3NTsjNmI2NTc1OyNhOWEzYjM7I2E5YTNiMzsjYTlhM2IzOyNhOWEzYjM7IzZiNjU3NTsjNmI2NTc1OyNhOWEzYjM7I2E5YTNiMzsjYTlhM2IzOyNhOWEzYjM7IzZiNjU3NSIvPjwvdGV4dD4KPHJlY3QgeD0iNzgiIHk9IjUyIiB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHJ4PSI2IiBmaWxsPSIjZDBiY2ZmIj48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJmaWxsIiBkdXI9IjEzLjJzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIga2V5VGltZXM9IjAuMDAwMDswLjEzNjc7MC4xNjY3OzAuMzAzMzswLjMzMzM7MC40NzAwOzAuNTAwMDswLjYzNjc7MC42NjY3OzAuODAzMzswLjgzMzM7MC45NzAwOzEuMDAwMCIgdmFsdWVzPSIjNjc1MGE0OyM2NzUwYTQ7I2E4YzhmZjsjYThjOGZmOyM4NmQ5YTA7Izg2ZDlhMDsjYTI0MDJmOyNhMjQwMmY7I2YyYzM1YTsjZjJjMzVhOyNkMGJjZmY7I2QwYmNmZjsjNjc1MGE0Ii8+PC9yZWN0Pgo8cmVjdCB4PSI4NCIgeT0iNTYiIHdpZHRoPSI2IiBoZWlnaHQ9IjEwIiByeD0iMS42IiBmaWxsPSJub25lIiBzdHJva2U9IiMzODFlNzIiIHN0cm9rZS13aWR0aD0iMS40Ij48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJzdHJva2UiIGR1cj0iMTMuMnMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIiBrZXlUaW1lcz0iMC4wMDAwOzAuMTM2NzswLjE2Njc7MC4zMDMzOzAuMzMzMzswLjQ3MDA7MC41MDAwOzAuNjM2NzswLjY2Njc7MC44MDMzOzAuODMzMzswLjk3MDA7MS4wMDAwIiB2YWx1ZXM9IiNmZmZmZmY7I2ZmZmZmZjsjMDAzMTVjOyMwMDMxNWM7IzAwMzkxOTsjMDAzOTE5OyNmZmZmZmY7I2ZmZmZmZjsjM2UyZTAwOyMzZTJlMDA7IzM4MWU3MjsjMzgxZTcyOyNmZmZmZmYiLz48L3JlY3Q+PGNpcmNsZSBjeD0iODciIGN5PSI2MSIgcj0iMS43IiBmaWxsPSIjZmY1MDQ4Ii8+Cjx0ZXh0IHg9IjEwMiIgeT0iNjUiIGZvbnQtc2l6ZT0iMTEuNSIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI2U2ZTBlOSI+UmVjTGl0ZTxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImZpbGwiIGR1cj0iMTMuMnMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIiBrZXlUaW1lcz0iMC4wMDAwOzAuMTM2NzswLjE2Njc7MC4zMDMzOzAuMzMzMzswLjQ3MDA7MC41MDAwOzAuNjM2NzswLjY2Njc7MC44MDMzOzAuODMzMzswLjk3MDA7MS4wMDAwIiB2YWx1ZXM9IiMxZDFiMjA7IzFkMWIyMDsjZTZlMGU5OyNlNmUwZTk7I2U2ZTBlOTsjZTZlMGU5OyMxZDFiMjA7IzFkMWIyMDsjZTZlMGU5OyNlNmUwZTk7I2U2ZTBlOTsjZTZlMGU5OyMxZDFiMjAiLz48L3RleHQ+CjxyZWN0IHg9IjE5MCIgeT0iNTQiIHdpZHRoPSIzOCIgaGVpZ2h0PSIxNSIgcng9IjcuNSIgZmlsbD0iI2ZmNTA0OCIgZmlsbC1vcGFjaXR5PSIuMTYiLz4KPGNpcmNsZSBjeD0iMTk5IiBjeT0iNjEuNSIgcj0iMi42IiBmaWxsPSIjZmY1MDQ4Ij48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJvcGFjaXR5IiB2YWx1ZXM9IjE7LjI7MSIgZHVyPSIxLjJzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvY2lyY2xlPgo8dGV4dCB4PSIyMDYiIHk9IjY1LjMiIGZvbnQtc2l6ZT0iOCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI2ZmOGE4NCIgbGV0dGVyLXNwYWNpbmc9Ii42Ij5SRUM8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJmaWxsIiBkdXI9IjEzLjJzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIga2V5VGltZXM9IjAuMDAwMDswLjEzNjc7MC4xNjY3OzAuMzAzMzswLjMzMzM7MC40NzAwOzAuNTAwMDswLjYzNjc7MC42NjY3OzAuODAzMzswLjgzMzM7MC45NzAwOzEuMDAwMCIgdmFsdWVzPSIjYzYyODI4OyNjNjI4Mjg7I2ZmOGE4NDsjZmY4YTg0OyNmZjhhODQ7I2ZmOGE4NDsjYzYyODI4OyNjNjI4Mjg7I2ZmOGE4NDsjZmY4YTg0OyNmZjhhODQ7I2ZmOGE4NDsjYzYyODI4Ii8+PC90ZXh0Pgo8dGV4dCB4PSIxNTAiIHk9IjExOCIgZm9udC1zaXplPSIzMyIgZm9udC13ZWlnaHQ9IjgwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2U2ZTBlOSIgbGV0dGVyLXNwYWNpbmc9IjEiPjAwOjI0PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iZmlsbCIgZHVyPSIxMy4ycyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIGtleVRpbWVzPSIwLjAwMDA7MC4xMzY3OzAuMTY2NzswLjMwMzM7MC4zMzMzOzAuNDcwMDswLjUwMDA7MC42MzY3OzAuNjY2NzswLjgwMzM7MC44MzMzOzAuOTcwMDsxLjAwMDAiIHZhbHVlcz0iIzFkMWIyMDsjMWQxYjIwOyNlNmUwZTk7I2U2ZTBlOTsjZTZlMGU5OyNlNmUwZTk7IzFkMWIyMDsjMWQxYjIwOyNlNmUwZTk7I2U2ZTBlOTsjZTZlMGU5OyNlNmUwZTk7IzFkMWIyMCIvPjwvdGV4dD4KPHRleHQgeD0iMTUwIiB5PSIxMzQiIGZvbnQtc2l6ZT0iOC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjYTlhM2IzIj5HcmFiYW5kbyBwYW50YWxsYTxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImZpbGwiIGR1cj0iMTMuMnMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIiBrZXlUaW1lcz0iMC4wMDAwOzAuMTM2NzswLjE2Njc7MC4zMDMzOzAuMzMzMzswLjQ3MDA7MC41MDAwOzAuNjM2NzswLjY2Njc7MC44MDMzOzAuODMzMzswLjk3MDA7MS4wMDAwIiB2YWx1ZXM9IiM2YjY1NzU7IzZiNjU3NTsjYTlhM2IzOyNhOWEzYjM7I2E5YTNiMzsjYTlhM2IzOyM2YjY1NzU7IzZiNjU3NTsjYTlhM2IzOyNhOWEzYjM7I2E5YTNiMzsjYTlhM2IzOyM2YjY1NzUiLz48L3RleHQ+CjxjaXJjbGUgY3g9IjE1MCIgY3k9IjE4NSIgcj0iMzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2QwYmNmZiIgc3Ryb2tlLXdpZHRoPSIxLjYiIG9wYWNpdHk9IjAiPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9InN0cm9rZSIgZHVyPSIxMy4ycyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIGtleVRpbWVzPSIwLjAwMDA7MC4xMzY3OzAuMTY2NzswLjMwMzM7MC4zMzMzOzAuNDcwMDswLjUwMDA7MC42MzY3OzAuNjY2NzswLjgwMzM7MC44MzMzOzAuOTcwMDsxLjAwMDAiIHZhbHVlcz0iIzY3NTBhNDsjNjc1MGE0OyNhOGM4ZmY7I2E4YzhmZjsjODZkOWEwOyM4NmQ5YTA7I2EyNDAyZjsjYTI0MDJmOyNmMmMzNWE7I2YyYzM1YTsjZDBiY2ZmOyNkMGJjZmY7IzY3NTBhNCIvPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9InIiIHZhbHVlcz0iMzA7NTAiIGR1cj0iMi40cyIgYmVnaW49IjBzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9Im9wYWNpdHkiIHZhbHVlcz0iLjg7MCIgZHVyPSIyLjRzIiBiZWdpbj0iMHMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjE1MCIgY3k9IjE4NSIgcj0iMzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2QwYmNmZiIgc3Ryb2tlLXdpZHRoPSIxLjYiIG9wYWNpdHk9IjAiPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9InN0cm9rZSIgZHVyPSIxMy4ycyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIGtleVRpbWVzPSIwLjAwMDA7MC4xMzY3OzAuMTY2NzswLjMwMzM7MC4zMzMzOzAuNDcwMDswLjUwMDA7MC42MzY3OzAuNjY2NzswLjgwMzM7MC44MzMzOzAuOTcwMDsxLjAwMDAiIHZhbHVlcz0iIzY3NTBhNDsjNjc1MGE0OyNhOGM4ZmY7I2E4YzhmZjsjODZkOWEwOyM4NmQ5YTA7I2EyNDAyZjsjYTI0MDJmOyNmMmMzNWE7I2YyYzM1YTsjZDBiY2ZmOyNkMGJjZmY7IzY3NTBhNCIvPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9InIiIHZhbHVlcz0iMzA7NTAiIGR1cj0iMi40cyIgYmVnaW49IjEuMnMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ib3BhY2l0eSIgdmFsdWVzPSIuODswIiBkdXI9IjIuNHMiIGJlZ2luPSIxLjJzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSIxNTAiIGN5PSIxODUiIHI9IjMwIiBmaWxsPSJ1cmwoI3JjKSIgc3Ryb2tlPSIjZTZlMGU5IiBzdHJva2Utd2lkdGg9IjMuNSI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ic3Ryb2tlIiBkdXI9IjEzLjJzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIga2V5VGltZXM9IjAuMDAwMDswLjEzNjc7MC4xNjY3OzAuMzAzMzswLjMzMzM7MC40NzAwOzAuNTAwMDswLjYzNjc7MC42NjY3OzAuODAzMzswLjgzMzM7MC45NzAwOzEuMDAwMCIgdmFsdWVzPSIjMWQxYjIwOyMxZDFiMjA7I2U2ZTBlOTsjZTZlMGU5OyNlNmUwZTk7I2U2ZTBlOTsjMWQxYjIwOyMxZDFiMjA7I2U2ZTBlOTsjZTZlMGU5OyNlNmUwZTk7I2U2ZTBlOTsjMWQxYjIwIi8+PC9jaXJjbGU+CjxyZWN0IHg9IjE0MSIgeT0iMTc2IiB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHJ4PSI1IiBmaWxsPSIjZmZmIj48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJyeCIgdmFsdWVzPSI1Ozk7NSIgZHVyPSIycyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz48L3JlY3Q+CjxyZWN0IHg9IjEwNy41IiB5PSIyNDIuNSIgd2lkdGg9IjUiIGhlaWdodD0iNyIgcng9IjIuNSIgZmlsbD0iI2QwYmNmZiI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iZmlsbCIgZHVyPSIxMy4ycyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIGtleVRpbWVzPSIwLjAwMDA7MC4xMzY3OzAuMTY2NzswLjMwMzM7MC4zMzMzOzAuNDcwMDswLjUwMDA7MC42MzY3OzAuNjY2NzswLjgwMzM7MC44MzMzOzAuOTcwMDsxLjAwMDAiIHZhbHVlcz0iIzY3NTBhNDsjNjc1MGE0OyNhOGM4ZmY7I2E4YzhmZjsjODZkOWEwOyM4NmQ5YTA7I2EyNDAyZjsjYTI0MDJmOyNmMmMzNWE7I2YyYzM1YTsjZDBiY2ZmOyNkMGJjZmY7IzY3NTBhNCIvPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImhlaWdodCIgdmFsdWVzPSI3OzIyOzciIGR1cj0iMS4xcyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJ5IiB2YWx1ZXM9IjI0Mi41OzIzNS4wOzI0Mi41IiBkdXI9IjEuMXMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+PC9yZWN0Pgo8cmVjdCB4PSIxMTcuNSIgeT0iMjQxLjAiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjZDBiY2ZmIj48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJmaWxsIiBkdXI9IjEzLjJzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIga2V5VGltZXM9IjAuMDAwMDswLjEzNjc7MC4xNjY3OzAuMzAzMzswLjMzMzM7MC40NzAwOzAuNTAwMDswLjYzNjc7MC42NjY3OzAuODAzMzswLjgzMzM7MC45NzAwOzEuMDAwMCIgdmFsdWVzPSIjNjc1MGE0OyM2NzUwYTQ7I2E4YzhmZjsjYThjOGZmOyM4NmQ5YTA7Izg2ZDlhMDsjYTI0MDJmOyNhMjQwMmY7I2YyYzM1YTsjZjJjMzVhOyNkMGJjZmY7I2QwYmNmZjsjNjc1MGE0Ii8+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iaGVpZ2h0IiB2YWx1ZXM9IjEwOzMwOzEwIiBkdXI9IjEuM3MiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ieSIgdmFsdWVzPSIyNDEuMDsyMzEuMDsyNDEuMCIgZHVyPSIxLjNzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvcmVjdD4KPHJlY3QgeD0iMTI3LjUiIHk9IjI0Mi4wIiB3aWR0aD0iNSIgaGVpZ2h0PSI4IiByeD0iMi41IiBmaWxsPSIjZDBiY2ZmIj48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJmaWxsIiBkdXI9IjEzLjJzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIga2V5VGltZXM9IjAuMDAwMDswLjEzNjc7MC4xNjY3OzAuMzAzMzswLjMzMzM7MC40NzAwOzAuNTAwMDswLjYzNjc7MC42NjY3OzAuODAzMzswLjgzMzM7MC45NzAwOzEuMDAwMCIgdmFsdWVzPSIjNjc1MGE0OyM2NzUwYTQ7I2E4YzhmZjsjYThjOGZmOyM4NmQ5YTA7Izg2ZDlhMDsjYTI0MDJmOyNhMjQwMmY7I2YyYzM1YTsjZjJjMzVhOyNkMGJjZmY7I2QwYmNmZjsjNjc1MGE0Ii8+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iaGVpZ2h0IiB2YWx1ZXM9Ijg7MzY7OCIgZHVyPSIxLjBzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9InkiIHZhbHVlcz0iMjQyLjA7MjI4LjA7MjQyLjAiIGR1cj0iMS4wcyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz48L3JlY3Q+CjxyZWN0IHg9IjEzNy41IiB5PSIyNDAuMCIgd2lkdGg9IjUiIGhlaWdodD0iMTIiIHJ4PSIyLjUiIGZpbGw9IiNkMGJjZmYiPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImZpbGwiIGR1cj0iMTMuMnMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIiBrZXlUaW1lcz0iMC4wMDAwOzAuMTM2NzswLjE2Njc7MC4zMDMzOzAuMzMzMzswLjQ3MDA7MC41MDAwOzAuNjM2NzswLjY2Njc7MC44MDMzOzAuODMzMzswLjk3MDA7MS4wMDAwIiB2YWx1ZXM9IiM2NzUwYTQ7IzY3NTBhNDsjYThjOGZmOyNhOGM4ZmY7Izg2ZDlhMDsjODZkOWEwOyNhMjQwMmY7I2EyNDAyZjsjZjJjMzVhOyNmMmMzNWE7I2QwYmNmZjsjZDBiY2ZmOyM2NzUwYTQiLz48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJoZWlnaHQiIHZhbHVlcz0iMTI7MjY7MTIiIGR1cj0iMS40cyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJ5IiB2YWx1ZXM9IjI0MC4wOzIzMy4wOzI0MC4wIiBkdXI9IjEuNHMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+PC9yZWN0Pgo8cmVjdCB4PSIxNDcuNSIgeT0iMjQxLjUiIHdpZHRoPSI1IiBoZWlnaHQ9IjkiIHJ4PSIyLjUiIGZpbGw9IiNkMGJjZmYiPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImZpbGwiIGR1cj0iMTMuMnMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIiBrZXlUaW1lcz0iMC4wMDAwOzAuMTM2NzswLjE2Njc7MC4zMDMzOzAuMzMzMzswLjQ3MDA7MC41MDAwOzAuNjM2NzswLjY2Njc7MC44MDMzOzAuODMzMzswLjk3MDA7MS4wMDAwIiB2YWx1ZXM9IiM2NzUwYTQ7IzY3NTBhNDsjYThjOGZmOyNhOGM4ZmY7Izg2ZDlhMDsjODZkOWEwOyNhMjQwMmY7I2EyNDAyZjsjZjJjMzVhOyNmMmMzNWE7I2QwYmNmZjsjZDBiY2ZmOyM2NzUwYTQiLz48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJoZWlnaHQiIHZhbHVlcz0iOTszNDs5IiBkdXI9IjEuMnMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ieSIgdmFsdWVzPSIyNDEuNTsyMjkuMDsyNDEuNSIgZHVyPSIxLjJzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvcmVjdD4KPHJlY3QgeD0iMTU3LjUiIHk9IjI0MC4wIiB3aWR0aD0iNSIgaGVpZ2h0PSIxMiIgcng9IjIuNSIgZmlsbD0iI2QwYmNmZiI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iZmlsbCIgZHVyPSIxMy4ycyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIGtleVRpbWVzPSIwLjAwMDA7MC4xMzY3OzAuMTY2NzswLjMwMzM7MC4zMzMzOzAuNDcwMDswLjUwMDA7MC42MzY3OzAuNjY2NzswLjgwMzM7MC44MzMzOzAuOTcwMDsxLjAwMDAiIHZhbHVlcz0iIzY3NTBhNDsjNjc1MGE0OyNhOGM4ZmY7I2E4YzhmZjsjODZkOWEwOyM4NmQ5YTA7I2EyNDAyZjsjYTI0MDJmOyNmMmMzNWE7I2YyYzM1YTsjZDBiY2ZmOyNkMGJjZmY7IzY3NTBhNCIvPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImhlaWdodCIgdmFsdWVzPSIxMjsyNDsxMiIgZHVyPSIwLjlzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9InkiIHZhbHVlcz0iMjQwLjA7MjM0LjA7MjQwLjAiIGR1cj0iMC45cyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz48L3JlY3Q+CjxyZWN0IHg9IjE2Ny41IiB5PSIyNDIuMCIgd2lkdGg9IjUiIGhlaWdodD0iOCIgcng9IjIuNSIgZmlsbD0iI2QwYmNmZiI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iZmlsbCIgZHVyPSIxMy4ycyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIGtleVRpbWVzPSIwLjAwMDA7MC4xMzY3OzAuMTY2NzswLjMwMzM7MC4zMzMzOzAuNDcwMDswLjUwMDA7MC42MzY3OzAuNjY2NzswLjgwMzM7MC44MzMzOzAuOTcwMDsxLjAwMDAiIHZhbHVlcz0iIzY3NTBhNDsjNjc1MGE0OyNhOGM4ZmY7I2E4YzhmZjsjODZkOWEwOyM4NmQ5YTA7I2EyNDAyZjsjYTI0MDJmOyNmMmMzNWE7I2YyYzM1YTsjZDBiY2ZmOyNkMGJjZmY7IzY3NTBhNCIvPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImhlaWdodCIgdmFsdWVzPSI4OzMyOzgiIGR1cj0iMS4zcyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJ5IiB2YWx1ZXM9IjI0Mi4wOzIzMC4wOzI0Mi4wIiBkdXI9IjEuM3MiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+PC9yZWN0Pgo8cmVjdCB4PSIxNzcuNSIgeT0iMjQxLjAiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjZDBiY2ZmIj48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJmaWxsIiBkdXI9IjEzLjJzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIga2V5VGltZXM9IjAuMDAwMDswLjEzNjc7MC4xNjY3OzAuMzAzMzswLjMzMzM7MC40NzAwOzAuNTAwMDswLjYzNjc7MC42NjY3OzAuODAzMzswLjgzMzM7MC45NzAwOzEuMDAwMCIgdmFsdWVzPSIjNjc1MGE0OyM2NzUwYTQ7I2E4YzhmZjsjYThjOGZmOyM4NmQ5YTA7Izg2ZDlhMDsjYTI0MDJmOyNhMjQwMmY7I2YyYzM1YTsjZjJjMzVhOyNkMGJjZmY7I2QwYmNmZjsjNjc1MGE0Ii8+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iaGVpZ2h0IiB2YWx1ZXM9IjEwOzIyOzEwIiBkdXI9IjEuMXMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ieSIgdmFsdWVzPSIyNDEuMDsyMzUuMDsyNDEuMCIgZHVyPSIxLjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvcmVjdD4KPHJlY3QgeD0iMTg3LjUiIHk9IjI0My4wIiB3aWR0aD0iNSIgaGVpZ2h0PSI2IiByeD0iMi41IiBmaWxsPSIjZDBiY2ZmIj48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJmaWxsIiBkdXI9IjEzLjJzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIga2V5VGltZXM9IjAuMDAwMDswLjEzNjc7MC4xNjY3OzAuMzAzMzswLjMzMzM7MC40NzAwOzAuNTAwMDswLjYzNjc7MC42NjY3OzAuODAzMzswLjgzMzM7MC45NzAwOzEuMDAwMCIgdmFsdWVzPSIjNjc1MGE0OyM2NzUwYTQ7I2E4YzhmZjsjYThjOGZmOyM4NmQ5YTA7Izg2ZDlhMDsjYTI0MDJmOyNhMjQwMmY7I2YyYzM1YTsjZjJjMzVhOyNkMGJjZmY7I2QwYmNmZjsjNjc1MGE0Ii8+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iaGVpZ2h0IiB2YWx1ZXM9IjY7MTg7NiIgZHVyPSIxLjVzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9InkiIHZhbHVlcz0iMjQzLjA7MjM3LjA7MjQzLjAiIGR1cj0iMS41cyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz48L3JlY3Q+CjxyZWN0IHg9Ijc0IiB5PSIyNjYiIHdpZHRoPSI0NCIgaGVpZ2h0PSIxOCIgcng9IjkiIGZpbGw9IiMyYjI5MzAiPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImZpbGwiIGR1cj0iMTMuMnMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIiBrZXlUaW1lcz0iMC4wMDAwOzAuMTM2NzswLjE2Njc7MC4zMDMzOzAuMzMzMzswLjQ3MDA7MC41MDAwOzAuNjM2NzswLjY2Njc7MC44MDMzOzAuODMzMzswLjk3MDA7MS4wMDAwIiB2YWx1ZXM9IiNlOWUyZWY7I2U5ZTJlZjsjMmIyOTMwOyMyYjI5MzA7IzFjMWIxZjsjMWMxYjFmOyNlOWUyZWY7I2U5ZTJlZjsjMmIyOTMwOyMyYjI5MzA7IzFjMWIxZjsjMWMxYjFmOyNlOWUyZWYiLz48L3JlY3Q+PHRleHQgeD0iOTYuMCIgeT0iMjc4LjIiIGZvbnQtc2l6ZT0iOC41IiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjYTlhM2IzIj43MjBwPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iZmlsbCIgZHVyPSIxMy4ycyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIGtleVRpbWVzPSIwLjAwMDA7MC4xMzY3OzAuMTY2NzswLjMwMzM7MC4zMzMzOzAuNDcwMDswLjUwMDA7MC42MzY3OzAuNjY2NzswLjgwMzM7MC44MzMzOzAuOTcwMDsxLjAwMDAiIHZhbHVlcz0iIzZiNjU3NTsjNmI2NTc1OyNhOWEzYjM7I2E5YTNiMzsjYTlhM2IzOyNhOWEzYjM7IzZiNjU3NTsjNmI2NTc1OyNhOWEzYjM7I2E5YTNiMzsjYTlhM2IzOyNhOWEzYjM7IzZiNjU3NSIvPjwvdGV4dD4KPHJlY3QgeD0iMTI0IiB5PSIyNjYiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxOCIgcng9IjkiIGZpbGw9IiNkMGJjZmYiPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImZpbGwiIGR1cj0iMTMuMnMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIiBrZXlUaW1lcz0iMC4wMDAwOzAuMTM2NzswLjE2Njc7MC4zMDMzOzAuMzMzMzswLjQ3MDA7MC41MDAwOzAuNjM2NzswLjY2Njc7MC44MDMzOzAuODMzMzswLjk3MDA7MS4wMDAwIiB2YWx1ZXM9IiM2NzUwYTQ7IzY3NTBhNDsjYThjOGZmOyNhOGM4ZmY7Izg2ZDlhMDsjODZkOWEwOyNhMjQwMmY7I2EyNDAyZjsjZjJjMzVhOyNmMmMzNWE7I2QwYmNmZjsjZDBiY2ZmOyM2NzUwYTQiLz48L3JlY3Q+PHRleHQgeD0iMTQ4LjAiIHk9IjI3OC4yIiBmb250LXNpemU9IjguNSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzM4MWU3MiI+MTA4MHA8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJmaWxsIiBkdXI9IjEzLjJzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIga2V5VGltZXM9IjAuMDAwMDswLjEzNjc7MC4xNjY3OzAuMzAzMzswLjMzMzM7MC40NzAwOzAuNTAwMDswLjYzNjc7MC42NjY3OzAuODAzMzswLjgzMzM7MC45NzAwOzEuMDAwMCIgdmFsdWVzPSIjZmZmZmZmOyNmZmZmZmY7IzAwMzE1YzsjMDAzMTVjOyMwMDM5MTk7IzAwMzkxOTsjZmZmZmZmOyNmZmZmZmY7IzNlMmUwMDsjM2UyZTAwOyMzODFlNzI7IzM4MWU3MjsjZmZmZmZmIi8+PC90ZXh0Pgo8cmVjdCB4PSIxNzgiIHk9IjI2NiIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjE4IiByeD0iOSIgZmlsbD0iIzJiMjkzMCI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iZmlsbCIgZHVyPSIxMy4ycyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIGtleVRpbWVzPSIwLjAwMDA7MC4xMzY3OzAuMTY2NzswLjMwMzM7MC4zMzMzOzAuNDcwMDswLjUwMDA7MC42MzY3OzAuNjY2NzswLjgwMzM7MC44MzMzOzAuOTcwMDsxLjAwMDAiIHZhbHVlcz0iI2U5ZTJlZjsjZTllMmVmOyMyYjI5MzA7IzJiMjkzMDsjMWMxYjFmOyMxYzFiMWY7I2U5ZTJlZjsjZTllMmVmOyMyYjI5MzA7IzJiMjkzMDsjMWMxYjFmOyMxYzFiMWY7I2U5ZTJlZiIvPjwvcmVjdD48dGV4dCB4PSIyMDIuMCIgeT0iMjc4LjIiIGZvbnQtc2l6ZT0iOC41IiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjYTlhM2IzIj42MCBmcHM8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJmaWxsIiBkdXI9IjEzLjJzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIga2V5VGltZXM9IjAuMDAwMDswLjEzNjc7MC4xNjY3OzAuMzAzMzswLjMzMzM7MC40NzAwOzAuNTAwMDswLjYzNjc7MC42NjY3OzAuODAzMzswLjgzMzM7MC45NzAwOzEuMDAwMCIgdmFsdWVzPSIjNmI2NTc1OyM2YjY1NzU7I2E5YTNiMzsjYTlhM2IzOyNhOWEzYjM7I2E5YTNiMzsjNmI2NTc1OyM2YjY1NzU7I2E5YTNiMzsjYTlhM2IzOyNhOWEzYjM7I2E5YTNiMzsjNmI2NTc1Ii8+PC90ZXh0Pgo8cmVjdCB4PSIxMjgiIHk9IjI5NiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjYTlhM2IzIiBvcGFjaXR5PSIuNSI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iZmlsbCIgZHVyPSIxMy4ycyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIGtleVRpbWVzPSIwLjAwMDA7MC4xMzY3OzAuMTY2NzswLjMwMzM7MC4zMzMzOzAuNDcwMDswLjUwMDA7MC42MzY3OzAuNjY2NzswLjgwMzM7MC44MzMzOzAuOTcwMDsxLjAwMDAiIHZhbHVlcz0iIzZiNjU3NTsjNmI2NTc1OyNhOWEzYjM7I2E5YTNiMzsjYTlhM2IzOyNhOWEzYjM7IzZiNjU3NTsjNmI2NTc1OyNhOWEzYjM7I2E5YTNiMzsjYTlhM2IzOyNhOWEzYjM7IzZiNjU3NSIvPjwvcmVjdD4KPHJlY3QgeD0iMjgiIHk9IjMyMiIgd2lkdGg9IjI0NCIgaGVpZ2h0PSI5MCIgcng9IjIyIiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9Ii4wNSIgc3Ryb2tlPSIjYmVhYWZmIiBzdHJva2Utb3BhY2l0eT0iLjIyIi8+CjxyZWN0IHg9IjUyIiB5PSIzMzIiIHdpZHRoPSI2MiIgaGVpZ2h0PSIyMiIgcng9IjExIiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9Ii4wNyIvPgo8cmVjdCB4PSIxMTkiIHk9IjMzMiIgd2lkdGg9IjYyIiBoZWlnaHQ9IjIyIiByeD0iMTEiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iLjA3Ii8+CjxyZWN0IHg9IjE4NiIgeT0iMzMyIiB3aWR0aD0iNjIiIGhlaWdodD0iMjIiIHJ4PSIxMSIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIuMDciLz4KPHJlY3QgeD0iNTIiIHk9IjMzMiIgd2lkdGg9IjYyIiBoZWlnaHQ9IjIyIiByeD0iMTEiIGZpbGw9IiNkMGJjZmYiPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImZpbGwiIGR1cj0iMTMuMnMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIiBrZXlUaW1lcz0iMC4wMDAwOzAuMTM2NzswLjE2Njc7MC4zMDMzOzAuMzMzMzswLjQ3MDA7MC41MDAwOzAuNjM2NzswLjY2Njc7MC44MDMzOzAuODMzMzswLjk3MDA7MS4wMDAwIiB2YWx1ZXM9IiM2NzUwYTQ7IzY3NTBhNDsjYThjOGZmOyNhOGM4ZmY7Izg2ZDlhMDsjODZkOWEwOyNhMjQwMmY7I2EyNDAyZjsjZjJjMzVhOyNmMmMzNWE7I2QwYmNmZjsjZDBiY2ZmOyM2NzUwYTQiLz48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJ4IiBkdXI9IjEzLjJzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIga2V5VGltZXM9IjAuMDAwMDswLjEzNjc7MC4xNjY3OzAuMzAzMzswLjMzMzM7MC40NzAwOzAuNTAwMDswLjYzNjc7MC42NjY3OzAuODAzMzswLjgzMzM7MC45NzAwOzEuMDAwMCIgdmFsdWVzPSI1Mjs1MjsxMTk7MTE5OzE4NjsxODY7NTI7NTI7MTE5OzExOTsxODY7MTg2OzUyIi8+PC9yZWN0Pgo8dGV4dCB4PSI4MyIgeT0iMzQ2LjgiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2NkYzdkOCI+Q2xhcm88YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJmaWxsIiBkdXI9IjEzLjJzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIga2V5VGltZXM9IjAuMDAwMDswLjEzNjc7MC4xNjY3OzAuMzAzMzswLjMzMzM7MC40NzAwOzAuNTAwMDswLjYzNjc7MC42NjY3OzAuODAzMzswLjgzMzM7MC45NzAwOzEuMDAwMCIgdmFsdWVzPSIjZmZmZmZmOyNmZmZmZmY7I2NkYzdkODsjY2RjN2Q4OyNjZGM3ZDg7I2NkYzdkODsjZmZmZmZmOyNmZmZmZmY7I2NkYzdkODsjY2RjN2Q4OyNjZGM3ZDg7I2NkYzdkODsjZmZmZmZmIi8+PC90ZXh0Pgo8dGV4dCB4PSIxNTAiIHk9IjM0Ni44IiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjZGM3ZDgiPk9zY3VybzxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImZpbGwiIGR1cj0iMTMuMnMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIiBrZXlUaW1lcz0iMC4wMDAwOzAuMTM2NzswLjE2Njc7MC4zMDMzOzAuMzMzMzswLjQ3MDA7MC41MDAwOzAuNjM2NzswLjY2Njc7MC44MDMzOzAuODMzMzswLjk3MDA7MS4wMDAwIiB2YWx1ZXM9IiNjZGM3ZDg7I2NkYzdkODsjMDAzMTVjOyMwMDMxNWM7I2NkYzdkODsjY2RjN2Q4OyNjZGM3ZDg7I2NkYzdkODsjM2UyZTAwOyMzZTJlMDA7I2NkYzdkODsjY2RjN2Q4OyNjZGM3ZDgiLz48L3RleHQ+Cjx0ZXh0IHg9IjIxNyIgeT0iMzQ2LjgiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2NkYzdkOCI+QU1PTEVEPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iZmlsbCIgZHVyPSIxMy4ycyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIGtleVRpbWVzPSIwLjAwMDA7MC4xMzY3OzAuMTY2NzswLjMwMzM7MC4zMzMzOzAuNDcwMDswLjUwMDA7MC42MzY3OzAuNjY2NzswLjgwMzM7MC44MzMzOzAuOTcwMDsxLjAwMDAiIHZhbHVlcz0iI2NkYzdkODsjY2RjN2Q4OyNjZGM3ZDg7I2NkYzdkODsjMDAzOTE5OyMwMDM5MTk7I2NkYzdkODsjY2RjN2Q4OyNjZGM3ZDg7I2NkYzdkODsjMzgxZTcyOyMzODFlNzI7I2NkYzdkOCIvPjwvdGV4dD4KPGNpcmNsZSBjeD0iNjIuNSIgY3k9IjM3NiIgcj0iOS41IiBmaWxsPSJ1cmwoI2QwKSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjIyIi8+CjxjaXJjbGUgY3g9Ijk3LjUiIGN5PSIzNzYiIHI9IjkuNSIgZmlsbD0idXJsKCNkMSkiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4yMiIvPgo8Y2lyY2xlIGN4PSIxMzIuNSIgY3k9IjM3NiIgcj0iOS41IiBmaWxsPSJ1cmwoI2QyKSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjIyIi8+CjxjaXJjbGUgY3g9IjE2Ny41IiBjeT0iMzc2IiByPSI5LjUiIGZpbGw9InVybCgjZDMpIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMjIiLz4KPGNpcmNsZSBjeD0iMjAyLjUiIGN5PSIzNzYiIHI9IjkuNSIgZmlsbD0idXJsKCNkNCkiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4yMiIvPgo8Y2lyY2xlIGN4PSIyMzcuNSIgY3k9IjM3NiIgcj0iOS41IiBmaWxsPSJ1cmwoI2Q1KSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjIyIi8+CjxjaXJjbGUgY3g9IjYyLjUiIGN5PSIzNzYiIHI9IjEzLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2ZTBlOSIgc3Ryb2tlLXdpZHRoPSIyLjIiPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImN4IiBkdXI9IjEzLjJzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIga2V5VGltZXM9IjAuMDAwMDswLjEzNjc7MC4xNjY3OzAuMzAzMzswLjMzMzM7MC40NzAwOzAuNTAwMDswLjYzNjc7MC42NjY3OzAuODAzMzswLjgzMzM7MC45NzAwOzEuMDAwMCIgdmFsdWVzPSI5Ny41Ozk3LjU7MTMyLjU7MTMyLjU7MTY3LjU7MTY3LjU7MjAyLjU7MjAyLjU7MjM3LjU7MjM3LjU7NjIuNTs2Mi41Ozk3LjUiLz48L2NpcmNsZT4KPHRleHQgeD0iMTUwIiB5PSI0MDQuNSIgZm9udC1zaXplPSI5LjUiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjZmM4ZTgiIG9wYWNpdHk9IjAiIGxldHRlci1zcGFjaW5nPSIuNCI+Q2xhcm8gwrcgTGF2YW5kYTxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9Im9wYWNpdHkiIGR1cj0iMTMuMnMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIiBrZXlUaW1lcz0iMC4wMDAwOzAuMTM2NzswLjE2Njc7MC4zMDMzOzAuMzMzMzswLjQ3MDA7MC41MDAwOzAuNjM2NzswLjY2Njc7MC44MDMzOzAuODMzMzswLjk3MDA7MS4wMDAwIiB2YWx1ZXM9IjE7MTswOzA7MDswOzA7MDswOzA7MDswOzEiLz48L3RleHQ+Cjx0ZXh0IHg9IjE1MCIgeT0iNDA0LjUiIGZvbnQtc2l6ZT0iOS41IiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjY2ZjOGU4IiBvcGFjaXR5PSIwIiBsZXR0ZXItc3BhY2luZz0iLjQiPk9zY3VybyDCtyBPY8OpYW5vPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ib3BhY2l0eSIgZHVyPSIxMy4ycyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIGtleVRpbWVzPSIwLjAwMDA7MC4xMzY3OzAuMTY2NzswLjMwMzM7MC4zMzMzOzAuNDcwMDswLjUwMDA7MC42MzY3OzAuNjY2NzswLjgwMzM7MC44MzMzOzAuOTcwMDsxLjAwMDAiIHZhbHVlcz0iMDswOzE7MTswOzA7MDswOzA7MDswOzA7MCIvPjwvdGV4dD4KPHRleHQgeD0iMTUwIiB5PSI0MDQuNSIgZm9udC1zaXplPSI5LjUiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjZmM4ZTgiIG9wYWNpdHk9IjAiIGxldHRlci1zcGFjaW5nPSIuNCI+QU1PTEVEIMK3IE1lbnRhPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ib3BhY2l0eSIgZHVyPSIxMy4ycyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIGtleVRpbWVzPSIwLjAwMDA7MC4xMzY3OzAuMTY2NzswLjMwMzM7MC4zMzMzOzAuNDcwMDswLjUwMDA7MC42MzY3OzAuNjY2NzswLjgwMzM7MC44MzMzOzAuOTcwMDsxLjAwMDAiIHZhbHVlcz0iMDswOzA7MDsxOzE7MDswOzA7MDswOzA7MCIvPjwvdGV4dD4KPHRleHQgeD0iMTUwIiB5PSI0MDQuNSIgZm9udC1zaXplPSI5LjUiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjZmM4ZTgiIG9wYWNpdHk9IjAiIGxldHRlci1zcGFjaW5nPSIuNCI+Q2xhcm8gwrcgQ29yYWw8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJvcGFjaXR5IiBkdXI9IjEzLjJzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIga2V5VGltZXM9IjAuMDAwMDswLjEzNjc7MC4xNjY3OzAuMzAzMzswLjMzMzM7MC40NzAwOzAuNTAwMDswLjYzNjc7MC42NjY3OzAuODAzMzswLjgzMzM7MC45NzAwOzEuMDAwMCIgdmFsdWVzPSIwOzA7MDswOzA7MDsxOzE7MDswOzA7MDswIi8+PC90ZXh0Pgo8dGV4dCB4PSIxNTAiIHk9IjQwNC41IiBmb250LXNpemU9IjkuNSIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2NmYzhlOCIgb3BhY2l0eT0iMCIgbGV0dGVyLXNwYWNpbmc9Ii40Ij5Pc2N1cm8gwrcgw4FtYmFyPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ib3BhY2l0eSIgZHVyPSIxMy4ycyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIGtleVRpbWVzPSIwLjAwMDA7MC4xMzY3OzAuMTY2NzswLjMwMzM7MC4zMzMzOzAuNDcwMDswLjUwMDA7MC42MzY3OzAuNjY2NzswLjgwMzM7MC44MzMzOzAuOTcwMDsxLjAwMDAiIHZhbHVlcz0iMDswOzA7MDswOzA7MDswOzE7MTswOzA7MCIvPjwvdGV4dD4KPHRleHQgeD0iMTUwIiB5PSI0MDQuNSIgZm9udC1zaXplPSI5LjUiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjZmM4ZTgiIG9wYWNpdHk9IjAiIGxldHRlci1zcGFjaW5nPSIuNCI+QU1PTEVEIMK3IEF1dG9tw6F0aWNvPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ib3BhY2l0eSIgZHVyPSIxMy4ycyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIGtleVRpbWVzPSIwLjAwMDA7MC4xMzY3OzAuMTY2NzswLjMwMzM7MC4zMzMzOzAuNDcwMDswLjUwMDA7MC42MzY3OzAuNjY2NzswLjgwMzM7MC44MzMzOzAuOTcwMDsxLjAwMDAiIHZhbHVlcz0iMDswOzA7MDswOzA7MDswOzA7MDsxOzE7MCIvPjwvdGV4dD4KPC9nPjwvc3ZnPg==" width="300" height="418" alt="Material You: modos Claro, Oscuro y AMOLED, y colores Automatico, Lavanda, Oceano, Menta, Coral y Ambar" decoding="async">
+    </div>
+  </section>
+
+  <section id="proyecto">
+    <div class="title rv"><span class="kicker">Codigo abierto</span><h2>El proyecto, en vivo</h2><p>Esta seccion se lee directo desde GitHub: archivos, versiones y descripcion.</p></div>
+    <div class="gh rv">
+      <div class="ghhead">
+        <div class="gi"><svg class="i"><use href="#i-gh"/></svg></div>
+        <div><h3 id="repoName">Victordelaxx33 / RecLite</h3><p id="repoDesc">Cargando informacion del repositorio...</p></div>
+        <a class="btn gh-link" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>Visitar mi GitHub</a>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="tabs">
+        <button class="tab on" data-p="p-files">Archivos</button>
+        <button class="tab" data-p="p-rel">Versiones</button>
+        <button class="tab" data-p="p-read">README</button>
+      </div>
+      <div class="pane on files" id="p-files"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+      <div class="pane" id="p-rel"><div class="skel"></div><div class="skel"></div></div>
+      <div class="pane md" id="p-read"><div class="skel"></div><div class="skel"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="title rv"><span class="kicker">Instalacion</span><h2>Listo en menos de un minuto</h2></div>
+    <div class="steps">
+      <div class="step rv"><div class="n">1</div><div><b>Descarga el APK</b><p>Pulsa el boton Descargar. El archivo empieza a bajar automaticamente.</p></div></div>
+      <div class="step rv"><div class="n">2</div><div><b>Permite la instalacion</b><p>Si Android lo pide, activa instalar apps desde esta fuente en los ajustes.</p></div></div>
+      <div class="step rv"><div class="n">3</div><div><b>Abre e instala</b><p>Abre el archivo descargado, pulsa Instalar y empieza a grabar.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="final rv">
+      <svg class="logo"><use href="#logo"/></svg>
+      <h2>Empieza a grabar hoy</h2>
+      <p>Descarga RecLite gratis y sigue al autor en TikTok para enterarte de cada actualizacion.</p>
+      <div class="cta">
+        <a class="dl" href="#" download><svg class="i"><use href="#i-dl"/></svg><span><span class="lbl">Descargar APK</span><small>RecLite <span class="ver">2.9</span></small></span><span class="bar"></span></a>
+        <a class="btn tt tt-link" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-tt"/></svg>Seguir en TikTok</a>
+        <a class="btn gh-link" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-gh"/></svg>GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>RecLite &copy; <span id="yr"></span>. Hecho por <a class="tt-link" href="#" target="_blank" rel="noopener">@victor.delaxx33</a></footer>
+
+<script>
+/* ===== CONFIGURACION ===== */
+const OWNER = "Victordelaxx33", REPO = "RecLite";
+const APK_URL = "https://github.com/Victordelaxx33/RecLite/releases/download/V2.9/RecLite_2.9.apk";
+const TIKTOK_URL = "https://www.tiktok.com/@victor.delaxx33?_r=1&_t=ZS-9Bjn4GC6kcA";
+const GITHUB_URL = "https://github.com/Victordelaxx33";
+const REPO_URL = "https://github.com/" + OWNER + "/" + REPO;
+/* ========================= */
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+$$(".tt-link").forEach(a => a.href = TIKTOK_URL);
+$$(".gh-link").forEach(a => a.href = GITHUB_URL);
+$$(".dl").forEach(a => { a.href = APK_URL; a.setAttribute("download", "RecLite_2.9.apk"); });
+$("#yr").textContent = new Date().getFullYear();
+
+/* Boton de descarga: la descarga inicia el propio enlace; aqui solo la animacion */
+/* Descarga sin salir de la pagina: animacion de carga y luego se suelta el APK en un iframe oculto */
+function startDownload() {
+  const f = document.createElement("iframe");
+  f.style.display = "none"; f.src = APK_URL;
+  document.body.appendChild(f);
+  setTimeout(() => f.remove(), 60000);
+}
+$$(".dl").forEach(btn => btn.addEventListener("click", e => {
+  e.preventDefault();
+  if (btn.classList.contains("busy")) return;
+  const l = $(".lbl", btn), old = l.textContent;
+  btn.classList.add("busy"); l.textContent = "Cargando...";
+  setTimeout(() => { startDownload(); btn.classList.remove("busy"); btn.classList.add("done"); l.textContent = "Descarga iniciada"; }, 1800);
+  setTimeout(() => { btn.classList.remove("done"); l.textContent = old; }, 5000);
+}));
+
+/* Cronometro */
+let sec = 0; const tm = $("#timer");
+setInterval(() => { if (document.hidden) return; sec++; tm.textContent = String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0"); }, 1000);
+
+/* Inclinacion 3D del telefono con mouse o dedo */
+const tilt = $("#tilt"), stage = $(".stage");
+function aim(x, y) {
+  const r = stage.getBoundingClientRect();
+  const dx = (x - r.left) / r.width - .5, dy = (y - r.top) / r.height - .5;
+  tilt.style.transform = "rotateY(" + (dx * 28 - 8) + "deg) rotateX(" + (-dy * 20 + 3) + "deg)";
+}
+tilt.style.transform = "rotateY(-8deg) rotateX(3deg)";
+stage.addEventListener("mousemove", e => aim(e.clientX, e.clientY));
+stage.addEventListener("touchmove", e => aim(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+stage.addEventListener("mouseleave", () => tilt.style.transform = "rotateY(-8deg) rotateX(3deg)");
+
+/* Luz que sigue el cursor y brillo en tarjetas */
+const glow = $("#glow");
+let mx = 0, my = 0, mt = null, tick = 0;
+addEventListener("mousemove", e => {
+  mx = e.clientX; my = e.clientY; mt = e.target;
+  if (!tick) tick = requestAnimationFrame(() => {
+    tick = 0; glow.style.transform = "translate(" + mx + "px," + my + "px) translate(-50%,-50%)";
+    const c = mt.closest && mt.closest(".cell");
+    if (c) { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (mx - r.left) + "px"); c.style.setProperty("--my", (my - r.top) + "px"); }
+  });
+}, { passive: true });
+
+/* Aparecer al hacer scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+$$(".rv").forEach((el, i) => { if (el.classList.contains("cell") || el.classList.contains("step")) el.style.transitionDelay = ((i % 3) * 90) + "ms"; io.observe(el); });
+
+/* Pestanas */
+$$(".tab").forEach(t => t.addEventListener("click", () => {
+  $$(".tab").forEach(x => x.classList.toggle("on", x === t));
+  $$(".pane").forEach(p => p.classList.toggle("on", p.id === t.dataset.p));
+}));
+
+/* ===== Proyecto en vivo desde GitHub ===== */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ico = n => '<svg class="i"><use href="#i-' + n + '"/></svg>';
+const API = "https://api.github.com/repos/" + OWNER + "/" + REPO;
+const fmtDate = d => new Date(d).toLocaleDateString("es", { year: "numeric", month: "short", day: "numeric" });
+const fmtSize = b => b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+const fail = (id, txt) => { $(id).innerHTML = '<div class="msg">' + txt + ' <a href="' + REPO_URL + '" target="_blank" rel="noopener" style="color:var(--p1)">Abrir en GitHub</a></div>'; };
+
+/* ===== README estilo GitHub: markdown + HTML saneado ===== */
+const RAW = "https://raw.githubusercontent.com/" + OWNER + "/" + REPO + "/HEAD/", BLOB = REPO_URL + "/blob/HEAD/";
+const AL = { NOTE: "Nota", TIP: "Consejo", IMPORTANT: "Importante", WARNING: "Advertencia", CAUTION: "Precaucion" };
+const slug = t => t.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-");
+const LI = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/, HR = /^\s*([-*_])(\s*\1){2,}\s*$/, SEP = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
+const RAWL = l => /^\s*<\/?[a-zA-Z!]/.test(l) && (!l.replace(/<[^>]*>/g, "").trim() || /^\s*<\/?(details|summary|table|thead|tbody|tr|td|th|div|center|p)\b/i.test(l));
+const cells = r => r.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, "|"));
+function inl(s) {
+  const code = [], tg = [];
+  s = s.replace(/`([^`]+)`/g, (_, c) => { code.push(esc(c)); return "\u0001" + (code.length - 1) + "\u0001"; })
+    .replace(/<(?![a-zA-Z\/!])/g, "&lt;")
+    .replace(/!\[([^\]]*)\]\(\s*([^)\s]+)(?:\s+"[^"]*")?\s*\)/g, (_, a, u) => '<img alt="' + esc(a) + '" src="' + esc(u) + '">')
+    .replace(/\[((?:[^\[\]]|\[[^\]]*\])*)\]\(\s*([^)\s]+)(?:\s+"[^"]*")?\s*\)/g, (_, t, u) => '<a href="' + esc(u) + '">' + t + "</a>")
+    .replace(/<\/?[a-zA-Z!][^>]*>/g, m => { tg.push(m); return "\u0002" + (tg.length - 1) + "\u0002"; })
+    .replace(/\*\*(.+?)\*\*|__(.+?)__/g, (_, a, b) => "<b>" + (a || b) + "</b>")
+    .replace(/(^|[^\w*])\*([^*\s][^*]*?)\*(?![\w*])/g, "$1<i>$2</i>")
+    .replace(/~~(.+?)~~/g, "<del>$1</del>")
+    .replace(/(^|[\s(])(https?:\/\/[^\s<)\u0001\u0002]+)/g, '$1<a href="$2">$2</a>');
+  return s.replace(/\u0002(\d+)\u0002/g, (_, i) => tg[i]).replace(/\u0001(\d+)\u0001/g, (_, i) => "<code>" + code[i] + "</code>");
+}
+function blocks(src) {
+  const L = src.replace(/\r/g, "").split("\n"), o = []; let i = 0, m;
+  const special = l => /^\s*(#{1,6}\s|```|>)/.test(l) || LI.test(l) || RAWL(l) || HR.test(l);
+  while (i < L.length) {
+    const l = L[i];
+    if (!l.trim()) { i++; continue; }
+    if (/^\s*```/.test(l)) { const b = []; i++; while (i < L.length && !/^\s*```/.test(L[i])) b.push(L[i++]); i++; o.push("<pre><code>" + esc(b.join("\n")) + "</code></pre>"); continue; }
+    if (RAWL(l)) { o.push(inl(l)); i++; continue; }
+    if ((m = /^(#{1,6})\s+(.*?)\s*#*\s*$/.exec(l))) { o.push("<h" + m[1].length + ">" + inl(m[2]) + "</h" + m[1].length + ">"); i++; continue; }
+    if (HR.test(l)) { o.push("<hr>"); i++; continue; }
+    if (/^\s*>/.test(l)) {
+      const b = []; while (i < L.length && /^\s*>/.test(L[i])) b.push(L[i++].replace(/^\s*> ?/, ""));
+      const a = /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$/i.exec(b[0]);
+      if (a) { b.shift(); o.push('<blockquote class="al ' + a[1].toLowerCase() + '"><p class="alt">' + AL[a[1].toUpperCase()] + "</p>" + blocks(b.join("\n")) + "</blockquote>"); }
+      else o.push("<blockquote>" + blocks(b.join("\n")) + "</blockquote>");
+      continue;
+    }
+    if (l.includes("|") && i + 1 < L.length && SEP.test(L[i + 1])) {
+      const h = cells(l), al = cells(L[i + 1]).map(c => /^:-+:$/.test(c) ? "center" : /-:$/.test(c) ? "right" : /^:/.test(c) ? "left" : "");
+      const td = (t, c, k) => "<" + t + (al[k] ? ' align="' + al[k] + '"' : "") + ">" + inl(c) + "</" + t + ">", rows = [];
+      i += 2; while (i < L.length && L[i].trim() && L[i].includes("|")) rows.push(cells(L[i++]));
+      o.push("<table>" + (h.some(Boolean) ? "<thead><tr>" + h.map((c, k) => td("th", c, k)).join("") + "</tr></thead>" : "") + "<tbody>" + rows.map(r => "<tr>" + r.map((c, k) => td("td", c, k)).join("") + "</tr>").join("") + "</tbody></table>");
+      continue;
+    }
+    if ((m = LI.exec(l))) {
+      const ord = /\d/.test(m[2][0]), base = m[1].length, items = [];
+      while (i < L.length) {
+        const x = LI.exec(L[i]), nx = i + 1 < L.length ? LI.exec(L[i + 1]) : null;
+        if (x && x[1].length <= base) { items.push({ t: x[3], b: [] }); i++; }
+        else if (items.length && L[i].trim() && /^\s/.test(L[i])) { items[items.length - 1].b.push(L[i].slice(Math.min(L[i].match(/^\s*/)[0].length, base + 2))); i++; }
+        else if (items.length && !L[i].trim() && ((nx && nx[1].length <= base) || /^\s{2,}\S/.test(L[i + 1] || ""))) i++;
+        else break;
+      }
+      o.push((ord ? "<ol>" : "<ul>") + items.map(it => { let t = it.t, cb = ""; const k = /^\[([ xX])\]\s+/.exec(t); if (k) { t = t.slice(k[0].length); cb = '<input type="checkbox" disabled' + (k[1] !== " " ? " checked" : "") + "> "; } return "<li>" + cb + inl(t) + (it.b.length ? blocks(it.b.join("\n")) : "") + "</li>"; }).join("") + (ord ? "</ol>" : "</ul>"));
+      continue;
+    }
+    const p = []; while (i < L.length && L[i].trim() && (!p.length || !special(L[i]))) p.push(L[i++]);
+    o.push("<p>" + inl(p.map(x => x.replace(/(\s{2,}|\\)$/, "<br>").trim()).join(" ")) + "</p>");
+  }
+  return o.join("\n");
+}
+const OKT = new Set("a b i em strong del s code pre kbd sub sup br hr p div span img picture table thead tbody tfoot tr td th ul ol li h1 h2 h3 h4 h5 h6 blockquote details summary center input".split(" "));
+const OKA = new Set("href src alt title align valign width height colspan rowspan type checked disabled open class".split(" "));
+const fx = (u, img) => { u = (u || "").trim(); if (/^(https?:|mailto:)/i.test(u)) return u; if (!u || u[0] === "#" || /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(u)) return null; return (img ? RAW : BLOB) + u.replace(/^\.?\//, ""); };
+function clean(html, pf) {
+  const t = document.createElement("template"), seen = {}; t.innerHTML = html;
+  (function walk(n) {
+    for (const c of [...n.children]) {
+      const g = c.tagName.toLowerCase();
+      if (!OKT.has(g)) { if (/^(script|style|iframe|object|embed|svg|form|link|meta|base|math|textarea|select)$/.test(g)) c.remove(); else { walk(c); c.replaceWith(...c.childNodes); } continue; }
+      for (const a of [...c.attributes]) if (!OKA.has(a.name)) c.removeAttribute(a.name);
+      const cl = c.getAttribute("class"); if (cl && !/^(al \w+|alt)$/.test(cl)) c.removeAttribute("class");
+      if (g === "input" && c.getAttribute("type") !== "checkbox") { c.remove(); continue; }
+      if (g === "a") {
+        const h = c.getAttribute("href") || "";
+        if (h[0] === "#") { let f = h.slice(1); try { f = decodeURIComponent(f); } catch (e) {} c.setAttribute("href", "#" + pf + slug(f)); }
+        else { const u = fx(h, 0); if (u) { c.setAttribute("href", u); c.target = "_blank"; c.rel = "noopener noreferrer"; } else c.removeAttribute("href"); }
+      }
+      if (g === "img") { const u = fx(c.getAttribute("src"), 1); if (!u) { c.remove(); continue; } c.setAttribute("src", u); c.loading = "lazy"; c.decoding = "async"; if (/shields\.io|badge/i.test(u)) c.className = "bd"; }
+      if (/^h[1-6]$/.test(g)) { const k = pf + slug(c.textContent); seen[k] = (seen[k] || 0) + 1; c.id = seen[k] > 1 ? k + "-" + (seen[k] - 1) : k; }
+      walk(c);
+    }
+  })(t.content);
+  return t.innerHTML;
+}
+const md = (src, pf) => clean(blocks(src), pf || "rm-");
+$("#p-read").addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]'), p = $("#p-read"), t = a && document.getElementById(a.getAttribute("href").slice(1));
+  if (!t) return; e.preventDefault();
+  p.scrollTo({ top: p.scrollTop + t.getBoundingClientRect().top - p.getBoundingClientRect().top - 12, behavior: "smooth" });
+});
+
+/* Peticiones con cache de 15 min (evita el limite de la API de GitHub); si falla, usa la copia guardada */
+async function gj(u, mode) {
+  const k = "rl:" + u + (mode || ""); let c = null;
+  try { c = JSON.parse(localStorage.getItem(k)); } catch (e) {}
+  if (c && Date.now() - c.t < 9e5) return c.v;
+  try {
+    const r = await fetch(u, mode === "raw" ? { headers: { Accept: "application/vnd.github.raw" } } : {});
+    if (!r.ok) throw new Error(r.status);
+    const v = mode ? await r.text() : await r.json();
+    try { localStorage.setItem(k, JSON.stringify({ t: Date.now(), v })); } catch (e) {}
+    return v;
+  } catch (e) { if (c) return c.v; throw e; }
+}
+
+(() => {
+  gj(API).then(r => {
+    $("#repoName").textContent = r.full_name;
+    $("#repoDesc").textContent = r.description || "Grabador de pantalla ligero para Android.";
+    $("#stats").innerHTML =
+      '<div class="stat">' + ico("star") + '<b>' + r.stargazers_count + '</b> estrellas</div>' +
+      '<div class="stat">' + ico("fork") + '<b>' + r.forks_count + '</b> forks</div>' +
+      '<div class="stat">' + ico("clock") + 'Actualizado <b>' + fmtDate(r.pushed_at) + '</b></div>' +
+      (r.language ? '<div class="stat">' + ico("file") + '<b>' + esc(r.language) + '</b></div>' : "");
+  }).catch(() => { $("#repoDesc").textContent = "Repositorio de RecLite en GitHub."; });
+
+  gj(API + "/contents").then(f => {
+    f.sort((a, b) => (a.type === b.type ? a.name.localeCompare(b.name) : a.type === "dir" ? -1 : 1));
+    $("#p-files").innerHTML = f.map(x => '<a href="' + esc(x.html_url) + '" target="_blank" rel="noopener">' + ico(x.type === "dir" ? "folder" : "file") + esc(x.name) + '<span>' + (x.type === "dir" ? "carpeta" : fmtSize(x.size)) + '</span></a>').join("") || '<div class="msg">Sin archivos.</div>';
+  }).catch(() => fail("#p-files", "No se pudo leer la lista de archivos (el repositorio puede ser privado)."));
+
+  gj(API + "/releases").then(rs => {
+    if (!rs.length) return fail("#p-rel", "Aun no hay versiones publicadas.");
+    const v = (rs[0].tag_name || "").replace(/^v/i, ""); if (v) $$(".ver").forEach(e => e.textContent = v);
+    $("#p-rel").innerHTML = rs.map((x, i) => '<div class="rel"><h4>' + esc(x.name || x.tag_name) + (i === 0 ? '<em>Ultima</em>' : '') + '<time>' + fmtDate(x.published_at) + '</time></h4>' +
+      (x.body ? '<div class="body md">' + md(x.body, "r" + i + "-") + '</div>' : '') +
+      (x.assets || []).map(a => '<a class="asset" href="' + esc(a.browser_download_url) + '" download>' + ico("dl") + esc(a.name) + ' (' + fmtSize(a.size) + ')</a>').join("") + '</div>').join("");
+  }).catch(() => fail("#p-rel", "No se pudieron leer las versiones."));
+
+  gj(RAW + "README.md", "txt").catch(() => gj(API + "/readme", "raw")).then(t => { $("#p-read").innerHTML = md(t, "rm-"); })
+    .catch(() => fail("#p-read", "Este repositorio no tiene README visible."));
+})();
+
+/* Particulas */
+const cv = $("#fx"), cx = cv.getContext("2d"); let W, H; const P = [];
+const fit = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; }; fit(); let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fit, 150); });
+for (let i = 0; i < 60; i++) P.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 2 + .5, vx: (Math.random() - .5) * .25, vy: -Math.random() * .45 - .08, a: Math.random() * .5 + .15 });
+let raf = 0;
+function loop() {
+  raf = requestAnimationFrame(loop);
+  cx.clearRect(0, 0, W, H);
+  for (const p of P) {
+    p.x += p.vx; p.y += p.vy;
+    if (p.y < -5) { p.y = H + 5; p.x = Math.random() * W; }
+    if (p.x < -5) p.x = W + 5; else if (p.x > W + 5) p.x = -5;
+    cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fillStyle = "rgba(190,165,255," + p.a + ")"; cx.fill();
+  }
+}
+loop();
+document.addEventListener("visibilitychange", () => { cancelAnimationFrame(raf); document.documentElement.classList.toggle("idle", document.hidden); if (!document.hidden) loop(); });
+</script>
+</body>
+</html>
