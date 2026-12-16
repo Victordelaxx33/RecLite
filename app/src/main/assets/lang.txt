@@ -1,0 +1,610 @@
+# es<TAB>en<TAB>pt  (\n = salto de línea). Para agregar un idioma: añade una columna y registra su código en L.java
+Resolución	Resolution	Resolução
+Fotogramas por segundo	Frames per second	Quadros por segundo
+Calidad de imagen	Image quality	Qualidade de imagem
+Códec de video	Video codec	Codec de vídeo
+Audio	Audio	Áudio
+Cuenta atrás	Countdown	Contagem regressiva
+Límite de tiempo	Time limit	Limite de tempo
+Copiar a la galería	Copy to gallery	Copiar para a galeria
+Tema de color	Color theme	Tema de cor
+Fondo AMOLED	AMOLED background	Fundo AMOLED
+Orientación del video	Video orientation	Orientação do vídeo
+Bitrate manual	Manual bitrate	Bitrate manual
+Límite de tamaño	Size limit	Limite de tamanho
+Protección térmica	Thermal protection	Proteção térmica
+Modo claro / oscuro	Light / dark mode	Modo claro / escuro
+Nativa conserva todo el detalle de tu pantalla. Menos resolución = archivo más liviano.	Native keeps every detail of your screen. Lower resolution = lighter file.	Nativa mantém todo o detalhe da sua tela. Menos resolução = arquivo mais leve.
+60 se ve más fluido (juegos). 30 basta para tutoriales y pesa casi la mitad. 120, 90 y 45 dependen de tu pantalla y de tu codificador: si no los soporta, baja solo al siguiente nivel.	60 looks smoother (games). 30 is enough for tutorials and weighs about half. 120, 90 and 45 depend on your screen and encoder: if unsupported, it drops to the next level by itself.	60 fica mais fluido (jogos). 30 basta para tutoriais e pesa quase metade. 120, 90 e 45 dependem da sua tela e do seu codificador: se não suportar, desce sozinho ao próximo nível.
+Datos que usa el codificador por segundo. Máxima = sin pérdida visible.	Data the encoder uses per second. Maximum = no visible loss.	Dados que o codificador usa por segundo. Máxima = sem perda visível.
+HEVC (H.265) da la misma calidad con ~35 % menos peso. H.264 abre en cualquier equipo. Auto usa HEVC solo si tu teléfono lo codifica por hardware; si no, H.264.	HEVC (H.265) gives the same quality with ~35% less size. H.264 opens on any device. Auto uses HEVC only if your phone encodes it in hardware; otherwise H.264.	HEVC (H.265) dá a mesma qualidade com ~35% menos tamanho. H.264 abre em qualquer aparelho. Auto usa HEVC só se o celular codificar por hardware; senão, H.264.
+Sin audio: video mudo. Micrófono: tu voz. Sonido interno: lo que suena en el teléfono (Android 10+; algunas apps lo bloquean). Interno + mic: los dos mezclados. La sincronía con la imagen es automática.	No audio: silent video. Microphone: your voice. Internal sound: what plays on the phone (Android 10+; some apps block it). Internal + mic: both mixed. Sync with the image is automatic.	Sem áudio: vídeo mudo. Microfone: sua voz. Som interno: o que toca no celular (Android 10+; alguns apps bloqueiam). Interno + mic: os dois misturados. A sincronia com a imagem é automática.
+Segundos de espera con animación sobre la pantalla (usa el permiso «Mostrar sobre otras apps»).	Seconds to wait with an animation over the screen (uses the “Display over other apps” permission).	Segundos de espera com animação sobre a tela (usa a permissão «Exibir sobre outros apps»).
+Detiene la grabación sola al llegar al tiempo.	Stops the recording by itself when the time is reached.	Para a gravação sozinho ao atingir o tempo.
+Guarda una copia en Movies/GrabaPantalla al terminar, visible en la galería.	Saves a copy in Movies/GrabaPantalla when finished, visible in the gallery.	Salva uma cópia em Movies/GrabaPantalla ao terminar, visível na galeria.
+Material You es automático: toma los colores de tu fondo de pantalla y sigue el modo claro / oscuro del sistema.	Material You is automatic: it takes the colors of your wallpaper and follows the system light / dark mode.	Material You é automático: usa as cores do seu papel de parede e segue o modo claro / escuro do sistema.
+Negro puro con bordes sutiles: ahorra batería en pantallas AMOLED. Fuerza el modo oscuro.	Pure black with subtle borders: saves battery on AMOLED screens. Forces dark mode.	Preto puro com bordas sutis: economiza bateria em telas AMOLED. Força o modo escuro.
+Automática usa la orientación que tenga la pantalla cuando termina la cuenta atrás (gira el teléfono o abre tu juego antes). Horizontal es lo ideal para juegos: si no, el video queda con bandas negras.	Automatic uses the screen orientation when the countdown ends (rotate the phone or open your game first). Landscape is ideal for games: otherwise the video gets black bars.	Automática usa a orientação da tela quando a contagem termina (gire o celular ou abra o jogo antes). Horizontal é o ideal para jogos: senão o vídeo fica com barras pretas.
+Automático calcula el bitrate según resolución, fps y calidad. Manual lo fija en Mbps: más alto = más nitidez y más peso. Si tu codificador no lo admite, se ajusta a su límite.	Automatic computes the bitrate from resolution, fps and quality. Manual sets it in Mbps: higher = sharper and heavier. If your encoder doesn't support it, it adjusts to its limit.	Automático calcula o bitrate conforme resolução, fps e qualidade. Manual fixa em Mbps: mais alto = mais nitidez e mais peso. Se o codificador não aceitar, ajusta ao limite dele.
+Detiene y guarda la grabación al llegar a ese tamaño, para que el archivo nunca quede dañado ni pase el límite de tu almacenamiento.	Stops and saves the recording at that size, so the file is never damaged and never exceeds your storage.	Para e salva a gravação ao chegar nesse tamanho, para que o arquivo nunca fique danificado nem passe do seu armazenamento.
+Vigila la temperatura de la batería: avisa cuando el teléfono se calienta y guarda la grabación antes de que se apague o se congele.	Watches the battery temperature: warns when the phone heats up and saves the recording before it shuts down or freezes.	Vigia a temperatura da bateria: avisa quando o celular esquenta e salva a gravação antes que desligue ou trave.
+Automático sigue el modo del sistema (solo con Material You). Claro es fondo blanco, Oscuro es fondo negro. AMOLED fuerza el oscuro.	Automatic follows the system mode (Material You only). Light is a white background, Dark is black. AMOLED forces dark.	Automático segue o modo do sistema (só com Material You). Claro é fundo branco, Escuro é fundo preto. AMOLED força o escuro.
+Nativa	Native	Nativa
+Máxima	Maximum	Máxima
+Normal	Normal	Normal
+Baja	Low	Baixa
+Mínima	Minimum	Mínima
+Auto (recomendado)	Auto (recommended)	Auto (recomendado)
+H.264 (compatible)	H.264 (compatible)	H.264 (compatível)
+HEVC (más liviano)	HEVC (lighter)	HEVC (mais leve)
+Sin audio	No audio	Sem áudio
+Micrófono	Microphone	Microfone
+Sonido interno	Internal sound	Som interno
+Interno + mic	Internal + mic	Interno + mic
+Sin cuenta	No countdown	Sem contagem
+Sin límite	No limit	Sem limite
+No	No	Não
+Sí	Yes	Sim
+Automática	Automatic	Automática
+Vertical	Portrait	Vertical
+Horizontal	Landscape	Horizontal
+Automático	Automatic	Automático
+Claro	Light	Claro
+Oscuro	Dark	Escuro
+Solo micrófono	Microphone only	Só microfone
+Sonido del teléfono	Phone sound	Som do celular
+Teléfono + micrófono	Phone + microphone	Celular + microfone
+Video mudo. Lo más liviano.	Silent video. The lightest.	Vídeo mudo. O mais leve.
+Graba tu voz. Ideal para tutoriales o comentar mientras juegas.	Records your voice. Ideal for tutorials or commenting while you play.	Grava sua voz. Ideal para tutoriais ou comentar enquanto joga.
+Graba lo que suena en el teléfono: juego, música, videos. Requiere Android 10 o más.	Records what plays on the phone: game, music, videos. Requires Android 10 or newer.	Grava o que toca no celular: jogo, música, vídeos. Requer Android 10 ou superior.
+El sonido del teléfono y tu voz, juntos. Ideal para gameplay con comentarios.	Phone sound and your voice together. Ideal for gameplay with commentary.	O som do celular e sua voz, juntos. Ideal para gameplay com comentários.
+Máxima calidad	Maximum quality	Qualidade máxima
+Equilibrado	Balanced	Equilibrado
+Juegos	Games	Jogos
+Ahorro	Saver	Economia
+Ultraligero	Ultralight	Ultraleve
+Todo el detalle · ideal para editar	Every detail · ideal for editing	Todo o detalhe · ideal para editar
+Recomendado para casi todo	Recommended for almost everything	Recomendado para quase tudo
+Resolución nativa a 60 fps: máxima fluidez	Native resolution at 60 fps: maximum smoothness	Resolução nativa a 60 fps: máxima fluidez
+Archivos livianos · tutoriales	Light files · tutorials	Arquivos leves · tutoriais
+Lo más chico · para enviar rápido	Smallest · to send quickly	O menor · para enviar rápido
+p es más grande que tu pantalla (	p is larger than your screen (	p é maior que a sua tela (
+): se escala hacia arriba, no gana detalle y el archivo pesa más.	): it is scaled up, gains no detail and the file is heavier.	): é ampliado, não ganha detalhe e o arquivo pesa mais.
+• Tu pantalla va a 	• Your screen runs at 	• Sua tela roda a 
+ Hz: más de 	 Hz: more than 	 Hz: mais de 
+ fps no agrega fotogramas reales.	 fps adds no real frames.	 fps não adiciona quadros reais.
+• Tu codificador no declara que aguante 	• Your encoder doesn't claim to handle 	• Seu codificador não declara suportar 
+ fps: puede ir a tirones. Si pasa, baja los fps o la resolución.	 fps: it may stutter. If so, lower the fps or resolution.	 fps: pode travar. Se acontecer, reduza os fps ou a resolução.
+• El sonido interno requiere Android 10: se usará el micrófono.	• Internal sound requires Android 10: the microphone will be used.	• O som interno requer Android 10: será usado o microfone.
+• Tu equipo es de gama baja: a 	• Your device is low-end: at 	• Seu aparelho é de entrada: a 
+resolución nativa	native resolution	resolução nativa
+ fps el juego puede ir con lag. Lo ideal aquí es 720p a 30 fps (perfil Ahorro).	 fps the game may lag. Best here is 720p at 30 fps (Saver profile).	 fps o jogo pode ter lag. O ideal aqui é 720p a 30 fps (perfil Economia).
+• Grabarás en horizontal con el teléfono en vertical: el contenido quedará con bandas negras.	• You will record in landscape with the phone in portrait: the content will have black bars.	• Você gravará na horizontal com o celular na vertical: o conteúdo ficará com barras pretas.
+• Grabarás en vertical con el teléfono en horizontal: el contenido quedará con bandas negras.	• You will record in portrait with the phone in landscape: the content will have black bars.	• Você gravará na vertical com o celular na horizontal: o conteúdo ficará com barras pretas.
+• Tu equipo no tiene codificador HEVC: se usará H.264.	• Your device has no HEVC encoder: H.264 will be used.	• Seu aparelho não tem codificador HEVC: será usado H.264.
+• Con 	• With 	• Com 
+ Mbps a 	 Mbps at 	 Mbps a 
+ fps el archivo pesará mucho sin ganar casi nada.	 fps the file will be heavy with almost no gain.	 fps o arquivo ficará pesado sem ganhar quase nada.
+: no disponible	: not available	: indisponível
+Pantalla: 	Screen: 	Tela: 
+HEVC: requiere Android 7	HEVC: requires Android 7	HEVC: requer Android 7
+Sonido interno: 	Internal sound: 	Som interno: 
+requiere Android 10	requires Android 10	requer Android 10
+disponible	available	disponível
+¡Ya está disponible!	It's available now!	Já está disponível!
+NUEVO PARCHE	NEW UPDATE	NOVA ATUALIZAÇÃO
+Mejoras generales de rendimiento y estabilidad	General performance and stability improvements	Melhorias gerais de desempenho e estabilidade
+Correcciones de errores	Bug fixes	Correções de erros
+Pequeños ajustes en la interfaz	Small interface tweaks	Pequenos ajustes na interface
+Lo que trae este parche	What this update brings	O que esta atualização traz
+Los detalles completos están en la página de la versión.	Full details are on the release page.	Os detalhes completos estão na página da versão.
+Descargar ahora	Download now	Baixar agora
+Más tarde	Later	Mais tarde
+Ver novedades	See what's new	Ver novidades
+Este aviso volverá cada vez que abras RecLite hasta que actualices.	This notice will come back every time you open RecLite until you update.	Este aviso voltará toda vez que abrir o RecLite até você atualizar.
+NOVEDADES	WHAT'S NEW	NOVIDADES
+Novedades	What's new	Novidades
+Todo lo que ha cambiado en RecLite	Everything that changed in RecLite	Tudo o que mudou no RecLite
+Instalada v	Installed v	Instalada v
+Buscando novedades…	Looking for news…	Procurando novidades…
+Todas las versiones	All versions	Todas as versões
+Cerrar	Close	Fechar
+Nuevo parche v	New update v	Nova atualização v
+Estás al día	You're up to date	Você está em dia
+Sin conexión	Offline	Sem conexão
+Todavía no hay novedades publicadas.	No news published yet.	Ainda não há novidades publicadas.
+No se pudo conectar. Revisa tu internet e inténtalo de nuevo.	Could not connect. Check your internet and try again.	Não foi possível conectar. Verifique sua internet e tente de novo.
+Sin conexión: se muestran las últimas novedades guardadas.	Offline: showing the last saved news.	Sem conexão: mostrando as últimas novidades salvas.
+Mejoras y correcciones.	Improvements and fixes.	Melhorias e correções.
+Lo nuevo en v	What's new in v	Novidades na v
+HISTORIAL	HISTORY	HISTÓRICO
+Descarga la actual o cualquier versión anterior. Instalada: v	Download the current or any previous version. Installed: v	Baixe a atual ou qualquer versão anterior. Instalada: v
+Ver en GitHub	View on GitHub	Ver no GitHub
+Buscando versiones…	Looking for versions…	Procurando versões…
+Todavía no hay versiones publicadas.	No versions published yet.	Ainda não há versões publicadas.
+Sin conexión: se muestran las versiones guardadas.	Offline: showing saved versions.	Sem conexão: mostrando as versões salvas.
+Nuevo parche	New update	Nova atualização
+Instalada	Installed	Instalada
+Ver menos	Show less	Ver menos
+Descargar v	Download v	Baixar v
+Graba tu pantalla fácil	Record your screen easily	Grave sua tela com facilidade
+No se pudo abrir el enlace	Could not open the link	Não foi possível abrir o link
+Grabar	Record	Gravar
+Biblioteca	Library	Biblioteca
+Ajustes	Settings	Configurações
+Mostrar sobre otras apps	Display over other apps	Exibir sobre outros apps
+Con este permiso la cuenta atrás animada aparece sobre cualquier app. Es obligatorio para grabar: en la pantalla que se abre, activa RecLite y vuelve.	With this permission the animated countdown appears over any app. It is required to record: on the screen that opens, enable RecLite and come back.	Com esta permissão a contagem animada aparece sobre qualquer app. É obrigatória para gravar: na tela que abrir, ative o RecLite e volte.
+Permitir	Allow	Permitir
+No se pudo abrir el permiso	Could not open the permission	Não foi possível abrir a permissão
+Entra en Permisos y actívalos	Go to Permissions and enable them	Entre em Permissões e ative-as
+No se pudo abrir los ajustes	Could not open settings	Não foi possível abrir as configurações
+Faltan permisos	Missing permissions	Faltam permissões
+Falta 1 para poder grabar	1 missing to be able to record	Falta 1 para poder gravar
+Faltan 	Missing 	Faltam 
+ para poder grabar	 to be able to record	 para poder gravar
+Conceder	Grant	Conceder
+LISTO	READY	PRONTO
+Toca el botón para empezar	Tap the button to start	Toque no botão para começar
+Perfil de grabación	Recording profile	Perfil de gravação
+Personalizado	Custom	Personalizado
+Toca uno: ajusta resolución, fluidez y bitrate por ti.	Tap one: it sets resolution, smoothness and bitrate for you.	Toque em um: ele ajusta resolução, fluidez e bitrate por você.
+Mis perfiles	My profiles	Meus perfis
+Guardar actual	Save current	Salvar atual
+Guarda tu resolución, fps y bitrate de ahora para usarlos con un toque.	Save your current resolution, fps and bitrate to use them with one tap.	Salve sua resolução, fps e bitrate atuais para usar com um toque.
+Última grabación	Last recording	Última gravação
+ libres	 free	 livres
+Detén la grabación para cambiar el perfil	Stop recording to change the profile	Pare a gravação para trocar o perfil
+Aún no tienes perfiles propios. Ajusta resolución, fps y bitrate en Ajustes y toca «Guardar actual».	You have no profiles yet. Set resolution, fps and bitrate in Settings and tap “Save current”.	Você ainda não tem perfis. Ajuste resolução, fps e bitrate em Configurações e toque em «Salvar atual».
+Calidad 	Quality 	Qualidade 
+¿Borrar perfil?	Delete profile?	Apagar perfil?
+Borrar	Delete	Apagar
+Máximo 	Maximum 	Máximo 
+ perfiles: borra uno para guardar otro	 profiles: delete one to save another	 perfis: apague um para salvar outro
+Mi perfil 	My profile 	Meu perfil 
+Guardar mi perfil	Save my profile	Salvar meu perfil
+Guardar	Save	Salvar
+Escribe un nombre	Type a name	Digite um nome
+Perfil guardado	Profile saved	Perfil salvo
+EN PAUSA	PAUSED	PAUSADO
+GRABANDO	RECORDING	GRAVANDO
+CUENTA ATRÁS	COUNTDOWN	CONTAGEM
+PREPARANDO	PREPARING	PREPARANDO
+Toca para cancelar	Tap to cancel	Toque para cancelar
+En pausa · toca para detener	Paused · tap to stop	Pausado · toque para parar
+Toca para detener	Tap to stop	Toque para parar
+Para grabar necesitas conceder todos los permisos (	To record you need to grant all permissions (	Para gravar você precisa conceder todas as permissões (
+ pendiente	 pending	 pendente
+ pendientes	 pending	 pendentes
+). Sin ellos RecLite no puede grabar.	). Without them RecLite cannot record.	). Sem elas o RecLite não pode gravar.
+BIBLIOTECA	LIBRARY	BIBLIOTECA
+ video	 video	 vídeo
+ videos	 videos	 vídeos
+ usados · 	 used · 	 usados · 
+Copiar todo a la galería	Copy all to gallery	Copiar tudo para a galeria
+Aún no hay grabaciones	No recordings yet	Ainda não há gravações
+Ve a Grabar y toca el botón para empezar	Go to Record and tap the button to start	Vá em Gravar e toque no botão para começar
+Mostrar más (	Show more (	Mostrar mais (
+Copiando 	Copying 	Copiando 
+ videos…	 videos…	 vídeos…
+Copiados 	Copied 	Copiados 
+ de 	 of 	 de 
+Concede el permiso y vuelve a intentarlo	Grant the permission and try again	Conceda a permissão e tente de novo
+Vista previa al terminar de grabar	Preview after recording ends	Prévia ao terminar de gravar
+Borrar (	Delete (	Apagar (
+Seleccionar varios	Select several	Selecionar vários
+Todo	All	Tudo
+Cancelar	Cancel	Cancelar
+Toca los videos que quieras borrar	Tap the videos you want to delete	Toque nos vídeos que quer apagar
+¿Borrar 	Delete 	Apagar 
+ grabación?	 recording?	 gravação?
+ grabaciones?	 recordings?	 gravações?
+No se pueden recuperar.	They cannot be recovered.	Não podem ser recuperados.
+Espera a que termine la grabación	Wait for the recording to finish	Espere a gravação terminar
+El video es muy corto para recortar	The video is too short to trim	O vídeo é curto demais para cortar
+Desde 	From 	De 
+  hasta 	  to 	  até 
+Inicio	Start	Início
+Final	End	Fim
+Recortar	Trim	Cortar
+Sin recodificar: no pierde calidad y es rápido. El inicio puede adelantarse 1-2 s al cuadro clave anterior. Se guarda como copia.	No re-encoding: no quality loss and fast. The start may move 1-2 s earlier to the previous keyframe. Saved as a copy.	Sem recodificar: não perde qualidade e é rápido. O início pode adiantar 1-2 s até o quadro-chave anterior. Salvo como cópia.
+Guardar recorte	Save trim	Salvar corte
+Recortando…	Trimming…	Cortando…
+Recorte guardado: 	Trim saved: 	Corte salvo: 
+No se pudo recortar este video	Could not trim this video	Não foi possível cortar este vídeo
+No hay reproductor de video	No video player found	Nenhum reprodutor de vídeo
+Enviar grabación	Send recording	Enviar gravação
+No se pudo compartir	Could not share	Não foi possível compartilhar
+Copiando a la galería…	Copying to gallery…	Copiando para a galeria…
+Listo: Movies/GrabaPantalla	Done: Movies/GrabaPantalla	Pronto: Movies/GrabaPantalla
+Error al copiar a la galería	Error copying to gallery	Erro ao copiar para a galeria
+¿Borrar grabación?	Delete recording?	Apagar gravação?
+Renombrar	Rename	Renomear
+Ya existe ese nombre	That name already exists	Esse nome já existe
+No se pudo renombrar	Could not rename	Não foi possível renomear
+Tu configuración	Your setup	Sua configuração
+Video	Video	Vídeo
+Grabación	Recording	Gravação
+Apariencia	Appearance	Aparência
+Ayuda	Help	Ajuda
+Ver el tutorial otra vez	See the tutorial again	Ver o tutorial de novo
+Un repaso rápido de cómo se usa la app	A quick refresher on how the app works	Uma revisão rápida de como usar o app
+Soporte	Support	Suporte
+¿Tienes un problema o una idea? Escríbeme por Telegram	Have a problem or an idea? Message me on Telegram	Tem um problema ou uma ideia? Escreva-me no Telegram
+Restablecer ajustes	Reset settings	Redefinir configurações
+¿Restablecer ajustes?	Reset settings?	Redefinir configurações?
+Se restauran los valores recomendados. Tus videos y tus perfiles guardados no se tocan.	Recommended values are restored. Your videos and saved profiles are not touched.	Os valores recomendados são restaurados. Seus vídeos e perfis salvos não são alterados.
+Restablecer	Reset	Redefinir
+Detén la grabación para cambiar esto	Stop recording to change this	Pare a gravação para mudar isto
+Permisos	Permissions	Permissões
+Obligatorio para grabar	Required to record	Obrigatório para gravar
+Notificaciones	Notifications	Notificações
+Obligatorio para grabar (pausa y stop desde la barra)	Required to record (pause and stop from the bar)	Obrigatório para gravar (pausar e parar pela barra)
+Obligatorio para grabar (cuenta atrás animada)	Required to record (animated countdown)	Obrigatório para gravar (contagem animada)
+Almacenamiento	Storage	Armazenamento
+Obligatorio para grabar (copia a la galería)	Required to record (copy to gallery)	Obrigatório para gravar (cópia para a galeria)
+Tu equipo	Your device	Seu aparelho
+Lo que tu teléfono puede grabar de verdad	What your phone can really record	O que seu celular realmente consegue gravar
+Perfil aplicado: 	Profile applied: 	Perfil aplicado: 
+Atrás	Back	Voltar
+Saltar	Skip	Pular
+Siguiente	Next	Próximo
+Ahora no	Not now	Agora não
+Permitir todo	Allow all	Permitir tudo
+¡Empezar!	Let's go!	Começar!
+Primero, los permisos	First, permissions	Primeiro, as permissões
+Son obligatorios: sin todos los permisos no se puede grabar. Acéptalos de una vez.	They are required: you cannot record without all permissions. Accept them all at once.	São obrigatórias: sem todas as permissões não dá para gravar. Aceite de uma vez.
+Elige un perfil	Choose a profile	Escolha um perfil
+Son 5 perfiles, los mismos de la pantalla principal: cada uno ajusta resolución, fluidez y bitrate (Mbps). Podrás cambiarlo cuando quieras.	There are 5 profiles, the same as on the main screen: each sets resolution, smoothness and bitrate (Mbps). You can change it any time.	São 5 perfis, os mesmos da tela principal: cada um ajusta resolução, fluidez e bitrate (Mbps). Você pode mudar quando quiser.
+Elige el audio	Choose the audio	Escolha o áudio
+Decide qué se escucha en tus videos. Lo puedes cambiar cuando quieras en la pantalla principal o en Ajustes.	Decide what is heard in your videos. You can change it any time on the main screen or in Settings.	Decida o que se ouve nos seus vídeos. Você pode mudar quando quiser na tela principal ou em Configurações.
+Con sonido del teléfono, algunas apps (llamadas, ciertas apps de video) bloquean la captura y esa parte queda en silencio.	With phone sound, some apps (calls, certain video apps) block capture and that part stays silent.	Com som do celular, alguns apps (chamadas, certos apps de vídeo) bloqueiam a captura e essa parte fica em silêncio.
+Tu estilo	Your style	Seu estilo
+Elige el modo y el color. La app cambia al instante; luego puedes ajustarlo en Ajustes.	Choose the mode and color. The app changes instantly; you can adjust it later in Settings.	Escolha o modo e a cor. O app muda na hora; depois você pode ajustar em Configurações.
+Modo	Mode	Modo
+Color	Color	Cor
+¡Todo listo!	All set!	Tudo pronto!
+Toca el botón grande para grabar: verás una cuenta atrás y la grabación sigue aunque cambies de app. Para parar, toca de nuevo o usa la notificación. Todo se puede cambiar en Ajustes.	Tap the big button to record: you'll see a countdown and recording continues even if you switch apps. To stop, tap again or use the notification. Everything can be changed in Settings.	Toque no botão grande para gravar: você verá uma contagem e a gravação continua mesmo trocando de app. Para parar, toque de novo ou use a notificação. Tudo pode ser mudado em Configurações.
+Hecho por 	Made by 	Feito por 
+Para grabar tu voz	To record your voice	Para gravar sua voz
+Para pausar o detener desde la barra	To pause or stop from the bar	Para pausar ou parar pela barra
+Para la cuenta atrás encima de cualquier app	For the countdown over any app	Para a contagem sobre qualquer app
+Para copiar a la galería	To copy to the gallery	Para copiar para a galeria
+Activa RecLite y vuelve	Enable RecLite and come back	Ative o RecLite e volte
+Hoy 	Today 	Hoje 
+Ayer 	Yesterday 	Ontem 
+No se pudo capturar el audio; se graba sin sonido	Could not capture audio; recording without sound	Não foi possível capturar o áudio; gravando sem som
+El audio no respondió; se graba sin sonido	Audio did not respond; recording without sound	O áudio não respondeu; gravando sem som
+El audio no respondió; se guardó sin sonido	Audio did not respond; saved without sound	O áudio não respondeu; salvo sem som
+No se pudo capturar el sonido interno; se graba sin audio	Could not capture internal sound; recording without audio	Não foi possível capturar o som interno; gravando sem áudio
+No se pudo capturar el sonido interno; se graba solo el micrófono	Could not capture internal sound; recording microphone only	Não foi possível capturar o som interno; gravando só o microfone
+No se pudo usar el micrófono; se graba solo el sonido interno	Could not use the microphone; recording internal sound only	Não foi possível usar o microfone; gravando só o som interno
+Detener grabación	Stop recording	Parar gravação
+Grabar pantalla	Record screen	Gravar tela
+Preparando…	Preparing…	Preparando…
+No se pudo iniciar la captura	Could not start capture	Não foi possível iniciar a captura
+Captura cancelada	Capture cancelled	Captura cancelada
+El sonido interno requiere Android 10; se usa el micrófono	Internal sound requires Android 10; the microphone is used	O som interno requer Android 10; usando o microfone
+Este equipo no pudo iniciar la grabación	This device could not start recording	Este aparelho não conseguiu iniciar a gravação
+Tu equipo no pudo grabar como pediste. Grabando 	Your device could not record as requested. Recording 	Seu aparelho não conseguiu gravar como pedido. Gravando 
+Tu pantalla va a 	Your screen runs at 	Sua tela roda a 
+ Hz: no habrá más de 	 Hz: there will be no more than 	 Hz: não haverá mais de 
+ fotogramas reales por segundo	 real frames per second	 quadros reais por segundo
+Grabando	Recording	Gravando
+Límite de tamaño alcanzado: grabación guardada	Size limit reached: recording saved	Limite de tamanho atingido: gravação salva
+Error al escribir el video: se guarda lo grabado	Error writing the video: what was recorded is saved	Erro ao gravar o vídeo: o que foi gravado é salvo
+Límite de tiempo alcanzado	Time limit reached	Limite de tempo atingido
+Sin espacio: grabación detenida	No space: recording stopped	Sem espaço: gravação parada
+En pausa	Paused	Pausado
+ · caben ~	 · room for ~	 · cabem ~
+ más	 more	 mais
+El teléfono está a 	The phone is at 	O celular está a 
+ °C: grabación guardada para protegerlo	 °C: recording saved to protect it	 °C: gravação salva para protegê-lo
+Batería casi vacía: grabación guardada	Battery almost empty: recording saved	Bateria quase vazia: gravação salva
+El teléfono se está calentando (	The phone is heating up (	O celular está esquentando (
+ °C): bajé la calidad un poco para que no se trabe	 °C): I lowered the quality a bit so it doesn't freeze	 °C): baixei um pouco a qualidade para não travar
+Grabación muy corta, descartada	Recording too short, discarded	Gravação muito curta, descartada
+No se pudo cerrar el video. Prueba con menos fps o resolución, o sin audio	Could not close the video. Try fewer fps or lower resolution, or no audio	Não foi possível fechar o vídeo. Tente menos fps ou resolução, ou sem áudio
+Guardado: 	Saved: 	Salvo: 
+ (real)	 (real)	 (real)
+ · el equipo ajustó la resolución	 · the device adjusted the resolution	 · o aparelho ajustou a resolução
+ fps reales	 real fps	 fps reais
+Copiado a la galería	Copied to gallery	Copiado para a galeria
+No se pudo copiar a la galería	Could not copy to gallery	Não foi possível copiar para a galeria
+Sin permiso para copiar a la galería (ábrela desde la app)	No permission to copy to gallery (open it from the app)	Sem permissão para copiar para a galeria (abra pelo app)
+Detener	Stop	Parar
+Reanudar	Resume	Retomar
+Pausar	Pause	Pausar
+Lavanda	Lavender	Lavanda
+Océano	Ocean	Oceano
+Menta	Mint	Menta
+Coral	Coral	Coral
+Ámbar	Amber	Âmbar
+Idioma	Language	Idioma
+Elige el idioma de la app. Automático usa el de tu teléfono.	Choose the app language. Automatic uses your phone's.	Escolha o idioma do app. Automático usa o do seu celular.
+Copia de rescate	Rescue copy	Cópia de resgate
+Guarda una copia en bruto mientras grabas para reparar el video si la app se cierra o el archivo se daña. Usa más escritura en disco.	Keeps a raw copy while recording to repair the video if the app closes or the file gets damaged. Uses more disk writes.	Guarda uma cópia bruta enquanto grava para reparar o vídeo se o app fechar ou o arquivo for danificado. Usa mais gravação em disco.
+Prueba de rendimiento	Performance test	Teste de desempenho
+Probando tu equipo…	Testing your device…	Testando seu aparelho…
+Probando: 	Testing: 	Testando: 
+No se pudo hacer la prueba en este equipo	The test could not be done on this device	Não foi possível fazer o teste neste aparelho
+Aplicar	Apply	Aplicar
+Aplicar perfil	Apply profile	Aplicar perfil
+Se reparó una grabación que había quedado a medias	A recording that was left unfinished was repaired	Uma gravação que ficou incompleta foi reparada
+El video tuvo un problema al cerrarse y se reparó automáticamente	The video had a problem closing and was repaired automatically	O vídeo teve um problema ao fechar e foi reparado automaticamente
+Poca memoria libre (%d MB): cierra otras apps para que la grabación no se trabe	Low free memory (%d MB): close other apps so the recording doesn't stutter	Pouca memória livre (%d MB): feche outros apps para a gravação não travar
+Poco espacio libre: tienes %d MB y hacen falta al menos 100 MB. Borra grabaciones o libera espacio.	Low free space: you have %d MB and at least 100 MB is needed. Delete recordings or free up space.	Pouco espaço livre: você tem %d MB e são necessários pelo menos 100 MB. Apague gravações ou libere espaço.
+Espacio para ~%d min a esta calidad. Libera espacio o baja la calidad.	Space for ~%d min at this quality. Free up space or lower the quality.	Espaço para ~%d min nesta qualidade. Libere espaço ou reduza a qualidade.
+Queda espacio para ~5 min. Libera espacio o la grabación se detendrá sola.	About 5 min of space left. Free up space or the recording will stop by itself.	Resta espaço para ~5 min. Libere espaço ou a gravação vai parar sozinha.
+Queda espacio para ~1 min: la grabación se detendrá sola al llenarse	About 1 min of space left: recording will stop by itself when full	Resta espaço para ~1 min: a gravação vai parar sozinha ao encher
+Sin espacio (%d MB libres): grabación guardada	No space (%d MB free): recording saved	Sem espaço (%d MB livres): gravação salva
+El equipo va justo: bajé un poco la calidad para que no se trabe	The device is struggling: I lowered the quality a bit so it doesn't stutter	O aparelho está no limite: baixei um pouco a qualidade para não travar
+Auto	Auto	Auto
+requiere más de lo que declara tu codificador	requires more than your encoder declares	requer mais do que seu codificador declara
+Ejecutar en segundo plano	Run in background	Executar em segundo plano
+Muchos teléfonos cierran las apps en segundo plano y la grabación se pierde. Toca Activar y permite que RecLite se ejecute en segundo plano.	Many phones close background apps and the recording is lost. Tap Activate and allow RecLite to run in the background.	Muitos celulares fecham apps em segundo plano e a gravação se perde. Toque em Ativar e permita que o RecLite execute em segundo plano.
+Evita que Android cierre RecLite mientras grabas. Un toque y listo.	Stops Android from closing RecLite while you record. One tap and done.	Impede que o Android feche o RecLite enquanto você grava. Um toque e pronto.
+Activado: Android no cerrará RecLite mientras grabas.	Activated: Android will not close RecLite while you record.	Ativado: o Android não vai fechar o RecLite enquanto você grava.
+Activar	Activate	Ativar
+Ya está activado	Already activated	Já está ativado
+Listo: RecLite se ejecutará en segundo plano	Done: RecLite will run in the background	Pronto: o RecLite vai executar em segundo plano
+No se activó el segundo plano	Background was not activated	O segundo plano não foi ativado
+Prueba de rendimiento\nCrea un perfil personalizado para tu teléfono	Performance test\nCreates a custom profile for your phone	Teste de desempenho\nCria um perfil personalizado para o seu celular
+Prueba tu teléfono unos segundos y crea un perfil personalizado para él. En gama baja usa valores más suaves para que aguante y grabe bien.	Tests your phone for a few seconds and creates a custom profile for it. On low-end phones it uses gentler values so it holds up and records well.	Testa seu celular por alguns segundos e cria um perfil personalizado para ele. Em aparelhos de gama baixa usa valores mais leves para aguentar e gravar bem.
+Tu equipo es de 	Your device is 	Seu aparelho é de 
+gama baja	low-end	gama baixa
+gama media	mid-range	gama média
+gama alta	high-end	gama alta
+Equipo: 	Device: 	Aparelho: 
+Perfil para tu teléfono: 	Profile for your phone: 	Perfil para o seu celular: 
+Aplicar y guardar	Apply and save	Aplicar e salvar
+Perfil personalizado aplicado: 	Custom profile applied: 	Perfil personalizado aplicado: 
+Perfil aplicado (tienes 6 perfiles guardados: borra uno para guardar este)	Profile applied (you have 6 saved profiles: delete one to save this)	Perfil aplicado (você tem 6 perfis salvos: apague um para salvar este)
+Adjuntar foto o video	Attach photo or video	Anexar foto ou vídeo
+Copiar correo	Copy email	Copiar e-mail
+Copié tu informe. Pégalo en un correo y mándalo a 	I copied your report. Paste it into an email and send it to 	Copiei seu relatório. Cole em um e-mail e envie para 
+Correo copiado	Email copied	E-mail copiado
+Cuéntame el problema	Tell me the problem	Conte o problema
+Cuéntame qué pasó y te respondo por correo	Tell me what happened and I'll reply by email	Conte o que aconteceu e eu respondo por e-mail
+Cuéntame un poco más del problema	Tell me a bit more about the problem	Conte um pouco mais sobre o problema
+Ej: grababa a 60 fps con sonido interno…	E.g. I was recording at 60 fps with internal sound…	Ex.: eu gravava a 60 fps com som interno…
+Elige el tipo de problema	Choose the type of problem	Escolha o tipo de problema
+Elige tu app de correo y toca Enviar	Choose your email app and tap Send	Escolha seu app de e-mail e toque em Enviar
+Enviar informe con	Send report with	Enviar relatório com
+Enviar por correo	Send by email	Enviar por e-mail
+Enviar un informe	Send a report	Enviar um relatório
+Foto o video (opcional)	Photo or video (optional)	Foto ou vídeo (opcional)
+No encontré una app de correo	I couldn't find an email app	Não encontrei um app de e-mail
+No encontré una galería para elegir archivos	I couldn't find a gallery to pick files	Não encontrei uma galeria para escolher arquivos
+No incluye datos personales ni tus videos. Se abre tu app de correo y ves todo antes de enviar.	It includes no personal data or your videos. Your email app opens and you see everything before sending.	Não inclui dados pessoais nem seus vídeos. Seu app de e-mail abre e você vê tudo antes de enviar.
+No pude abrir el correo con los archivos	I couldn't open email with the files	Não consegui abrir o e-mail com os arquivos
+Ocultar	Hide	Ocultar
+Pesan más de 25 MB: Gmail te ofrecerá subirlos a Drive y mandar el enlace.	They weigh more than 25 MB: Gmail will offer to upload them to Drive and send the link.	Pesam mais de 25 MB: o Gmail vai oferecer enviá-los ao Drive e mandar o link.
+Por si necesito escribirte de vuelta	In case I need to write back to you	Caso eu precise te responder
+Qué pasó y qué esperabas que pasara…	What happened and what you expected to happen…	O que aconteceu e o que você esperava que acontecesse…
+Se adjunta solo	Attached automatically	Anexado automaticamente
+Se mandan junto con el informe.	They are sent along with the report.	São enviados junto com o relatório.
+Si el correo sale vacío, pega: el informe ya está copiado	If the email is empty, paste: the report is already copied	Se o e-mail sair vazio, cole: o relatório já está copiado
+Tu nombre o contacto (opcional)	Your name or contact (optional)	Seu nome ou contato (opcional)
+Ver todo lo que se envía	See everything that is sent	Ver tudo o que é enviado
+¿Cada cuánto pasa? (opcional)	How often does it happen? (optional)	Com que frequência acontece? (opcional)
+¿Qué hacías cuando pasó? (opcional)	What were you doing when it happened? (optional)	O que você fazia quando aconteceu? (opcional)
+¿Qué tipo de problema es?	What type of problem is it?	Que tipo de problema é?
+Envíame un informe con tu problema o idea por correo	Send me a report with your problem or idea by email	Envie-me um relatório com seu problema ou ideia por e-mail
+Error o se cierra	Error or it closes	Erro ou fecha sozinho
+Grabación mal	Bad recording	Gravação ruim
+Video con tirones	Choppy video	Vídeo com travadas
+Sugerencia	Suggestion	Sugestão
+Otro	Other	Outro
+Siempre	Always	Sempre
+A veces	Sometimes	Às vezes
+Solo una vez	Only once	Só uma vez
+ archivos	 files	 arquivos
+Sonido	Sound	Som
+Las notificaciones ya están activadas	Notifications are already on	As notificações já estão ativadas
+Notificaciones activadas	Notifications on	Notificações ativadas
+Android no muestra el aviso aquí: activa el interruptor	Android doesn't show the prompt here: turn on the switch	O Android não mostra o aviso aqui: ative a chave
+Las notificaciones siguen apagadas	Notifications are still off	As notificações continuam desligadas
+Activa «Permitir notificaciones»	Turn on “Allow notifications”	Ative “Permitir notificações”
+Obligatorio para grabar · pausa y detener desde la barra	Required to record · pause and stop from the bar	Obrigatório para gravar · pausa e parar pela barra
+Para pausar o detener desde la barra	To pause or stop from the bar	Para pausar ou parar pela barra
+Espacio en tu teléfono	Phone storage	Armazenamento do celular
+ libres de 	 free of 	 livres de 
+¿Duplicar el video?	Duplicate the video?	Duplicar o vídeo?
+Se va a duplicar «	This will duplicate “	Isto vai duplicar “
+»: se hace una copia en tu galería (Movies/GrabaPantalla) y el original se queda en RecLite.	”: a copy is made in your gallery (Movies/GrabaPantalla) and the original stays in RecLite.	”: é feita uma cópia na sua galeria (Movies/GrabaPantalla) e o original fica no RecLite.
+Confirmar	Confirm	Confirmar
+Ocupará 	It will take 	Vai ocupar 
+ más · te quedarán 	 more · you'll have 	 a mais · vão sobrar 
+No hay espacio para duplicar: faltan 	Not enough space to duplicate: need 	Sem espaço para duplicar: faltam 
+No hay espacio para duplicar todo: faltan 	Not enough space to duplicate everything: need 	Sem espaço para duplicar tudo: faltam 
+¿Duplicar 	Duplicate 	Duplicar 
+ video?	 video?	 vídeo?
+ videos?	 videos?	 vídeos?
+Se va a hacer una copia de cada video en tu galería (Movies/GrabaPantalla). Los originales se quedan en RecLite, así que se usará más almacenamiento.	A copy of each video will be made in your gallery (Movies/GrabaPantalla). The originals stay in RecLite, so more storage will be used.	Será feita uma cópia de cada vídeo na sua galeria (Movies/GrabaPantalla). Os originais ficam no RecLite, então será usado mais armazenamento.
+Se duplicarán 	Will duplicate 	Serão duplicados 
+ · te quedarán 	 · you'll have 	 · vão sobrar 
+Duplicar	Duplicate	Duplicar
+Duplicados 	Duplicated 	Duplicados 
+ en Movies/GrabaPantalla	 in Movies/GrabaPantalla	 em Movies/GrabaPantalla
+Duplicando en la galería…	Duplicating to the gallery…	Duplicando para a galeria…
+Listo: duplicado en Movies/GrabaPantalla	Done: duplicated in Movies/GrabaPantalla	Pronto: duplicado em Movies/GrabaPantalla
+Duplica cada video: se queda en la app y también en la galería	Duplicates each video: it stays in the app and also goes to the gallery	Duplica cada vídeo: fica no app e também vai para a galeria
+Se borra solo desde RecLite. Si lo guardaste en la galería, esa copia NO se borra de tu almacenamiento.	It is deleted only from RecLite. If you saved it to the gallery, that copy is NOT deleted from your storage.	É apagado apenas do RecLite. Se você o salvou na galeria, essa cópia NÃO é apagada do seu armazenamento.
+No se pueden recuperar desde la app.	They can't be recovered from the app.	Não podem ser recuperadas pelo app.
+Borrado desde RecLite. Las copias de la galería siguen guardadas	Deleted from RecLite. Gallery copies are still saved	Apagado do RecLite. As cópias da galeria continuam salvas
+Borrado desde RecLite. Si lo guardaste en la galería, esa copia sigue ahí	Deleted from RecLite. If you saved it to the gallery, that copy is still there	Apagado do RecLite. Se você o salvou na galeria, essa cópia continua lá
+Recortar video	Trim video	Cortar vídeo
+Duración	Duration	Duração
+Fin	End	Fim
+Inicio aquí	Start here	Início aqui
+Fin aquí	End here	Fim aqui
+Quedará de 	Result: 	 Ficará com 
+ · ≈ 	 · ≈ 	 · ≈ 
+Sin recodificar: no pierde calidad y es rápido. El inicio se ajusta al cuadro clave más cercano. Toca Inicio o Fin y usa ±1 s, o arrastra las manijas.	No re-encoding: no quality loss and it's fast. The start snaps to the nearest keyframe. Tap Start or End and use ±1 s, or drag the handles.	Sem recodificar: sem perda de qualidade e é rápido. O início se ajusta ao quadro-chave mais próximo. Toque em Início ou Fim e use ±1 s, ou arraste as alças.
+Guardar copia	Save copy	Salvar cópia
+Reemplazar el original	Replace the original	Substituir o original
+¿Reemplazar el original?	Replace the original?	Substituir o original?
+El video original se sustituye por el recorte y lo que quitaste no se puede recuperar. Si ya lo habías guardado en la galería, esa copia no cambia.	The original video is replaced by the trim and what you removed can't be recovered. If you had already saved it to the gallery, that copy doesn't change.	O vídeo original é substituído pelo corte e o que você removeu não pode ser recuperado. Se você já o salvou na galeria, essa cópia não muda.
+Reemplazar	Replace	Substituir
+Recortando… 	Trimming… 	Cortando… 
+No se pudo abrir el video para recortar	Couldn't open the video to trim	Não foi possível abrir o vídeo para cortar
+El recorte es muy corto	The trim is too short	O corte é muito curto
+El inicio tiene que quedar antes del final	The start must be before the end	O início tem que ficar antes do fim
+El final tiene que quedar después del inicio	The end must be after the start	O fim tem que ficar depois do início
+Listo: el original quedó recortado	Done: the original was trimmed	Pronto: o original foi cortado
+Preparando informe…	Preparing report…	Preparando relatório…
+Cargando…	Loading…	Carregando…
+Incluye: revisión automática, teléfono, batería y memoria, ajustes, permisos, datos técnicos de tus últimos videos (sin nombres) y errores recientes. No incluye datos personales ni tus videos. Se abre tu app de correo y ves todo antes de enviar.	Includes: automatic check, phone, battery and memory, settings, permissions, technical data of your latest videos (no names) and recent errors. No personal data and none of your videos. Your mail app opens and you see everything before sending.	Inclui: verificação automática, celular, bateria e memória, ajustes, permissões, dados técnicos dos seus últimos vídeos (sem nomes) e erros recentes. Sem dados pessoais nem seus vídeos. Seu app de e-mail abre e você vê tudo antes de enviar.
+Recomendado para tu teléfono	Recommended for your phone	Recomendado para o seu celular
+Recomendado	Recommended	Recomendado
+Alto	High	Alto
+Medio	Medium	Médio
+Bajo	Low	Baixo
+Más detalle y fluidez · gasta más batería y espacio	More detail and smoothness · uses more battery and space	Mais detalhe e fluidez · gasta mais bateria e espaço
+Equilibrio entre calidad y rendimiento	Balance between quality and performance	Equilíbrio entre qualidade e desempenho
+Lo más ligero · menos lag mientras juegas	Lightest · less lag while you play	Mais leve · menos lag enquanto você joga
+Armados con la RAM, el procesador y lo que de verdad soporta el codificador de tu equipo. Toca uno.	Built from your RAM, processor and what your encoder really supports. Tap one.	Montados com a RAM, o processador e o que o codificador do seu aparelho realmente suporta. Toque em um.
+Perfiles generales	General profiles	Perfis gerais
+Iguales para cualquier teléfono: ajustan resolución, fluidez y bitrate por ti.	Same for any phone: they set resolution, smoothness and bitrate for you.	Iguais para qualquer celular: ajustam resolução, fluidez e bitrate por você.
+Para tu teléfono · 	For your phone · 	Para o seu celular · 
+Gama entrada	Entry-level	Entrada
+Gama básica	Basic	Básica
+Gama media	Mid-range	Intermediária
+Gama alta	High-end	Alta
+Gama premium	Premium	Premium
+ GB de RAM	 GB of RAM	 GB de RAM
+RAM desconocida	Unknown RAM	RAM desconhecida
+ núcleos	 cores	 núcleos
+ · sin codificador por hardware	 · no hardware encoder	 · sem codificador por hardware
+ · codificador por hardware	 · hardware encoder	 · codificador por hardware
+ · Android Go (poca RAM)	 · Android Go (low RAM)	 · Android Go (pouca RAM)
+ · pantalla 	 · screen 	 · tela 
+Perfiles recomendados para tu teléfono	Recommended profiles for your phone	Perfis recomendados para o seu celular
+Prueba tu teléfono unos segundos y te recomienda 3 perfiles hechos para él: Alto, Medio y Bajo. Según su RAM, su procesador y su codificador, en gama baja usa valores más suaves para que aguante y grabe bien.	Tests your phone for a few seconds and recommends 3 profiles made for it: High, Medium and Low. Based on its RAM, processor and encoder; on low-end phones it uses gentler values so it keeps up and records well.	Testa seu celular por alguns segundos e recomenda 3 perfis feitos para ele: Alto, Médio e Baixo. Conforme a RAM, o processador e o codificador; em aparelhos de entrada usa valores mais suaves para aguentar e gravar bem.
+Prueba: 	Test: 	Teste: 
+Perfil aplicado: 	Profile applied: 	Perfil aplicado: 
+Usado: 	Used: 	Usado: 
+Libre: 	Free: 	Livre: 
+Total: 	Total: 	Total: 
+⚠ Te queda muy poco espacio	⚠ Very little space left	⚠ Resta muito pouco espaço
+Te queda poco espacio	Low on space	Pouco espaço restante
+Espacio de sobra	Plenty of space	Espaço de sobra
+Te quedan 	You have 	Restam 
+ usados por RecLite	 used by RecLite	 usados pelo RecLite
+quedan	left	restam
+Bola flotante	Floating ball	Bola flutuante
+Un botón que flota sobre tus juegos para empezar, pausar y tomar capturas sin salir.	A button that floats over your games to start, pause and take screenshots without leaving.	Um botão que flutua sobre seus jogos para iniciar, pausar e tirar capturas sem sair.
+Mostrar la bola	Show the ball	Mostrar a bola
+Se esconde sola cuando abres RecLite	It hides by itself when you open RecLite	Se esconde sozinha quando você abre o RecLite
+Ocultar la bola en el video	Hide the ball in the video	Ocultar a bola no vídeo
+Tú la ves, pero no sale en la grabación ni en las capturas (en algunos teléfonos puede salir)	You see it, but it does not appear in the recording or screenshots (on some phones it may)	Você vê, mas ela não aparece na gravação nem nas capturas (em alguns celulares pode aparecer)
+Guardar capturas también en la galería	Also save screenshots to the gallery	Salvar capturas também na galeria
+Se copian a Pictures/GrabaPantalla	They are copied to Pictures/GrabaPantalla	São copiadas para Pictures/GrabaPantalla
+Servicio de capturas	Screenshot service	Serviço de capturas
+Necesario para tomar capturas desde la bola. Solo se usa para eso.	Needed to take screenshots from the ball. It is only used for that.	Necessário para tirar capturas pela bola. Só é usado para isso.
+Las capturas necesitan Android 11 o más	Screenshots need Android 11 or newer	As capturas precisam do Android 11 ou superior
+Busca «RecLite · Capturas» y actívalo	Find “RecLite · Capturas” and turn it on	Procure «RecLite · Capturas» e ative
+Activa «RecLite · Capturas» en Accesibilidad	Turn on “RecLite · Capturas” in Accessibility	Ative «RecLite · Capturas» em Acessibilidade
+Falta el permiso «Mostrar sobre otras apps»	The “Display over other apps” permission is missing	Falta a permissão «Exibir sobre outros apps»
+Listo: sal de RecLite para ver la bola	Done: leave RecLite to see the ball	Pronto: saia do RecLite para ver a bola
+Bola flotante activa	Floating ball active	Bola flutuante ativa
+No se pudo tomar la captura	Could not take the screenshot	Não foi possível tirar a captura
+Capturas	Screenshots	Capturas
+Aún no hay capturas	No screenshots yet	Ainda não há capturas
+Toca la bola flotante y elige la cámara para tomar una	Tap the floating ball and choose the camera to take one	Toque na bola flutuante e escolha a câmera para tirar uma
+Toca para abrir · Mantén pulsado para borrar	Tap to open · Press and hold to delete	Toque para abrir · Mantenha pressionado para apagar
+Mostrar más	Show more	Mostrar mais
+¿Borrar captura?	Delete screenshot?	Apagar captura?
+Se borra solo desde RecLite. Si la tienes en la galería, esa copia NO se borra.	It is only deleted from RecLite. If you have it in the gallery, that copy is NOT deleted.	É apagada apenas do RecLite. Se você a tem na galeria, essa cópia NÃO é apagada.
+Captura borrada	Screenshot deleted	Captura apagada
+No hay app para ver la imagen	No app to view the image	Não há app para ver a imagem
+Un botón que flota sobre tu juego: toca la bola y elige grabar, pausar o tomar una captura. Tú la ves, pero no sale en tus videos.	A button that floats over your game: tap the ball and choose record, pause or take a screenshot. You see it, but it does not appear in your videos.	Um botão que flutua sobre o seu jogo: toque na bola e escolha gravar, pausar ou tirar uma captura. Você a vê, mas ela não aparece nos seus vídeos.
+Es opcional: lo puedes cambiar cuando quieras en Ajustes.	It is optional: you can change it any time in Settings.	É opcional: você pode mudar quando quiser em Ajustes.
+Ocultar la bola mientras grabo	Hide the ball while recording	Ocultar a bola enquanto gravo
+Así no sale en el video: se esconde al empezar y tocas el borde de la pantalla para sacarla un momento	So it does not appear in the video: it hides when you start and you tap the screen edge to bring it out for a moment	Assim não aparece no vídeo: ela se esconde ao começar e você toca na borda da tela para trazê-la por um momento
+Quitar	Remove	Remover
+Bola quitada. Actívala otra vez en Ajustes	Ball removed. Turn it on again in Settings	Bola removida. Ative de novo em Ajustes
+Tomando captura…	Taking screenshot…	Tirando captura…
+Un botón que flota sobre tu juego: toca la bola y elige grabar, pausar o tomar una captura. Graba sin abrir la app y no sale en tus videos.	A button that floats over your game: tap the ball and choose record, pause or take a screenshot. It records without opening the app and does not appear in your videos.	Um botão que flutua sobre o seu jogo: toque na bola e escolha gravar, pausar ou tirar uma captura. Grava sem abrir o app e não aparece nos seus vídeos.
+Bola quitada. Vuelve cuando abras RecLite	Ball removed. It comes back when you open RecLite	Bola removida. Volta quando você abrir o RecLite
+¿Cómo funciona al grabar?	How does it work while recording?	Como funciona ao gravar?
+Opción apagada: a los 3 segundos sin tocarla, la bola se guarda por la mitad en el borde y se pone un poco transparente. Tócala para que salga entera.	Option off: after 3 seconds untouched, the ball tucks half into the edge and turns slightly transparent. Tap it to bring it out.	Opção desligada: após 3 segundos sem tocar, a bola se guarda pela metade na borda e fica um pouco transparente. Toque para sair inteira.
+Opción encendida: la bola desaparece y queda una barrita blanca fina en el borde. Toca la barrita para que vuelva la bola. Así no sale en el video.	Option on: the ball disappears and a thin white bar stays on the edge. Tap the bar to bring the ball back. This way it doesn't show in the video.	Opção ligada: a bola desaparece e fica uma barrinha branca fina na borda. Toque na barrinha para a bola voltar. Assim não aparece no vídeo.
+Se esconde del todo y deja una barrita fina en el borde	Hides completely and leaves a thin bar on the edge	Esconde por completo e deixa uma barrinha fina na borda
+Un botón que flota sobre tu juego: toca la bola y elige grabar, pausar o tomar una captura. Graba sin abrir la app. Al grabar se guarda por la mitad en el borde, o puedes ocultarla del todo.	A button that floats over your game: tap the ball and choose record, pause or take a screenshot. Record without opening the app. While recording it tucks half into the edge, or you can hide it completely.	Um botão que flutua sobre o jogo: toque na bola e escolha gravar, pausar ou tirar uma captura. Grave sem abrir o app. Ao gravar ela se guarda pela metade na borda, ou você pode escondê-la por completo.
+# --- visor y editor de capturas ---
+Editar	Edit	Editar
+Compartir	Share	Compartilhar
+Compartir captura	Share screenshot	Compartilhar captura
+Editar captura	Edit screenshot	Editar captura
+Dibujar	Draw	Desenhar
+Grosor	Thickness	Espessura
+Aplicar recorte	Apply crop	Aplicar corte
+Arrastra los bordes o las esquinas del recuadro	Drag the edges or corners of the frame	Arraste as bordas ou os cantos do quadro
+Guardando…	Saving…	Salvando…
+Guardar captura	Save screenshot	Salvar captura
+«Guardar copia» deja la captura original como está. «Reemplazar original» la sustituye (la copia de la galería no cambia).	“Save copy” leaves the original screenshot as it is. “Replace original” overwrites it (the gallery copy does not change).	“Salvar cópia” deixa a captura original como está. “Substituir original” a substitui (a cópia da galeria não muda).
+Reemplazar original	Replace original	Substituir original
+¿Descartar cambios?	Discard changes?	Descartar alterações?
+Lo que dibujaste o recortaste no se va a guardar.	What you drew or cropped will not be saved.	O que você desenhou ou cortou não será salvo.
+Descartar	Discard	Descartar
+Seguir editando	Keep editing	Continuar editando
+No hiciste cambios	You made no changes	Você não fez alterações
+No se pudo guardar	Could not save	Não foi possível salvar
+Recortado	Cropped	Cortado
+Mueve el recuadro para recortar	Move the frame to crop	Mova o quadro para cortar
+Captura guardada	Screenshot saved	Captura salva
+No se pudo abrir la captura	Could not open the screenshot	Não foi possível abrir a captura
+Copiar todo	Copy all	Copiar tudo
+Seleccionar	Select	Selecionar
+Ninguna	None	Nenhuma
+SELECCIONANDO	SELECTING	SELECIONANDO
+CAPTURAS	SCREENSHOTS	CAPTURAS
+1 elegida	1 selected	1 selecionada
+Toca las capturas que quieras	Tap the screenshots you want	Toque nas capturas que quiser
+Toca las capturas para elegirlas	Tap screenshots to select them	Toque nas capturas para selecioná-las
+Toca para abrir · Mantén pulsado para seleccionar	Tap to open · Long-press to select	Toque para abrir · Mantenha pressionado para selecionar
+Ya estaba en la galería	Already in the gallery	Já estava na galeria
+Todas ya estaban en la galería	All were already in the gallery	Todas já estavam na galeria
+No se pudo guardar en la galería	Couldn't save to the gallery	Não foi possível salvar na galeria
+1 captura guardada en la galería	1 screenshot saved to the gallery	1 captura salva na galeria
+Guardada en la galería	Saved to the gallery	Salva na galeria
+Galería	Gallery	Galeria
+Compartir capturas	Share screenshots	Compartilhar capturas
+Capturas borradas	Screenshots deleted	Capturas apagadas
+Libre	Free	Livre
+Sin barras	No bars	Sem barras
+La captura ya llena el ancho	The screenshot already fills the width	A captura já preenche a largura
+Instalar ahora	Install now	Instalar agora
+Se descarga y se instala aquí mismo	It downloads and installs right here	Baixa e instala aqui mesmo
+ACTUALIZANDO	UPDATING	ATUALIZANDO
+Conectando…	Connecting…	Conectando…
+Conectando con GitHub…	Connecting to GitHub…	Conectando ao GitHub…
+Descargando la actualización	Downloading the update	Baixando a atualização
+Mantén RecLite abierta mientras se descarga.	Keep RecLite open while it downloads.	Mantenha o RecLite aberto durante o download.
+Cancelar descarga	Cancel download	Cancelar download
+Descarga cancelada	Download canceled	Download cancelado
+Descargar	Download	Baixar
+Verificar	Verify	Verificar
+Instalar	Install	Instalar
+Descarga lista y verificada	Download ready and verified	Download pronto e verificado
+Android te va a pedir confirmar: toca Instalar y listo.	Android will ask you to confirm: tap Install and you're done.	O Android vai pedir confirmação: toque em Instalar e pronto.
+Falta un permiso para poder instalar	A permission is needed to install	Falta uma permissão para instalar
+Activa «Permitir desde esta fuente» para RecLite. Al volver aquí, la instalación sigue sola.	Turn on “Allow from this source” for RecLite. When you come back here, the install continues by itself.	Ative «Permitir desta fonte» para o RecLite. Ao voltar aqui, a instalação continua sozinha.
+Dar permiso	Grant permission	Dar permissão
+No se pudo completar	Couldn't complete	Não foi possível concluir
+Reintentar	Retry	Tentar de novo
+Abrir en el navegador	Open in browser	Abrir no navegador
+No pude abrir el instalador de Android	Couldn't open the Android installer	Não consegui abrir o instalador do Android
+casi listo	almost done	quase pronto
+La descarga se cortó antes de terminar. Revisa tu conexión e inténtalo otra vez.	The download was interrupted. Check your connection and try again.	O download foi interrompido. Verifique sua conexão e tente novamente.
+El archivo descargado está dañado. Inténtalo de nuevo.	The downloaded file is corrupted. Try again.	O arquivo baixado está corrompido. Tente novamente.
+El archivo descargado no es de RecLite.	The downloaded file isn't from RecLite.	O arquivo baixado não é do RecLite.
+Ese APK no es más nuevo que la versión que ya tienes instalada.	That APK isn't newer than the version you already have installed.	Esse APK não é mais novo que a versão já instalada.
+No se pudo descargar. Revisa tu conexión a internet e inténtalo de nuevo.	Couldn't download. Check your internet connection and try again.	Não foi possível baixar. Verifique sua conexão com a internet e tente novamente.
+La dirección de descarga no es de GitHub: no se descargó nada por seguridad.	The download address isn't from GitHub: nothing was downloaded, for security.	O endereço de download não é do GitHub: nada foi baixado, por segurança.
+El APK no está firmado con la misma clave que la app instalada: Android no lo dejaría instalar.	The APK isn't signed with the same key as the installed app: Android wouldn't let it install.	O APK não está assinado com a mesma chave do app instalado: o Android não permitiria instalar.
+Guardado en la galería	Saved in the gallery	Salvo na galeria
+Recomendado para gama alta	Recommended for high-end devices	Recomendado para aparelhos de gama alta
+No se recomienda activarla en gama media ni gama baja: puede sumar retraso al jugar.	Not recommended on mid-range or low-end devices: it may add input lag while gaming.	Não recomendado em aparelhos de gama média ou baixa: pode aumentar o atraso ao jogar.
+En la galería	In gallery	Na galeria
