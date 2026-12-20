@@ -153,6 +153,19 @@ El proyecto está hecho para abrirse y compilarse en **CodeAssist** en un dispos
 
 <br>
 
+## 📄 Licencia
+
+**RecLite** y su código fuente están bajo la licencia [**CC BY-NC-ND 4.0**](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) (Creative Commons Atribución-NoComercial-SinDerivadas).
+
+- ✅ Puedes ver, copiar y compartir la app y su código tal como están.
+- ✅ Debes dar crédito a **Victordelaxx33** como autor.
+- ❌ No puedes usarla con fines comerciales (vender, cobrar o ganar dinero con ella).
+- ❌ No puedes modificarla ni distribuir versiones modificadas.
+
+Texto completo en el archivo [LICENSE](LICENSE). También se puede ver dentro de la app, en **Ajustes → Licencia**.
+
+<br>
+
 ## 🚧 Estado del proyecto
 
 🟢 **En desarrollo activo.** Se sigue mejorando la interfaz, el tutorial, los permisos y los temas.
