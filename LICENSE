@@ -23,6 +23,23 @@ Resumen (no sustituye al texto legal):
 Para pedir un permiso distinto (por ejemplo, una version modificada o un uso
 comercial), contacta con el autor.
 
+COMPONENTES DE TERCEROS
+  - Fuente Nunito (app/src/main/assets/fonts): Copyright The Nunito Project
+    Authors. Licencia SIL Open Font License 1.1 (https://openfontlicense.org).
+    Esta fuente NO esta bajo CC BY-NC-ND y conserva su propia licencia.
+  - RecLite no incluye otras librerias externas.
+  Cada componente de terceros se rige por su propia licencia. La licencia de
+  RecLite solo cubre el codigo, diseno y textos creados por su autor.
+
+PERMISOS ADICIONALES
+  El autor puede conceder permisos o licencias adicionales, por separado y por
+  escrito, para usos concretos (por ejemplo, una version modificada o un uso
+  comercial). Esos permisos no cambian esta licencia para el resto de personas.
+
+MARCA Y GARANTIA
+  Esta licencia no concede derechos de marca ni de patente sobre el nombre
+  "RecLite" ni su icono. La obra se ofrece "tal cual", sin garantias.
+
 Texto legal completo (es el que manda en caso de diferencias):
   https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.es
 Resumen oficial:
