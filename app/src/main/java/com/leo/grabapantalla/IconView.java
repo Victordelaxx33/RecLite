@@ -1,3 +1,8 @@
+/*
+ * RecLite - Copyright (c) 2026 Victordelaxx33
+ * Licencia CC BY-NC-ND 4.0 (atribucion, sin uso comercial, sin obras derivadas).
+ * Ver el archivo LICENSE o https://creativecommons.org/licenses/by-nc-nd/4.0/
+ */
 package com.leo.grabapantalla;
 
 import android.content.Context;
@@ -14,7 +19,7 @@ public class IconView extends View {
     public static final int REC = 0, STOP = 1, PAUSE = 2, PLAY = 3, SETTINGS = 4, LIBRARY = 5, SHARE = 6, TRASH = 7,
             EDIT = 8, IMAGE = 9, MIC = 10, MICOFF = 11, SPEED = 12, STORAGE = 13, CHIP = 14, SHAKE = 15, CHECK = 16,
             TIMER = 17, PALETTE = 18, BOLT = 19, INFO = 20, RES = 21, LOGO = 22, VIDEO = 23, STACK = 24, RESET = 25, SPEAKER = 26,
-            STAR = 27, GAME = 28, LEAF = 29, HELP = 30, CHEVRON = 31, SCALE = 32, BELL = 33, OVERLAY = 34, CUT = 35, TIKTOK = 36, DISCORD = 37, NEWS = 38, DOWNLOAD = 39, TELEGRAM = 40, MAIL = 41, CAMERA = 42, CLOSE = 43, UNDO = 44, MARKER = 45, EYE = 46;
+            STAR = 27, GAME = 28, LEAF = 29, HELP = 30, CHEVRON = 31, SCALE = 32, BELL = 33, OVERLAY = 34, CUT = 35, TIKTOK = 36, DISCORD = 37, NEWS = 38, DOWNLOAD = 39, TELEGRAM = 40, MAIL = 41, CAMERA = 42, CLOSE = 43, UNDO = 44, MARKER = 45, EYE = 46, COPY = 47, OPEN = 48;
 
     int type, color;
     Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -184,8 +189,24 @@ public class IconView extends View {
                 stroke(2); rr(c, 3, 4, 15, 15, 2.5f); rr(c, 9, 9, 21, 20, 2.5f);
                 break;
             case TIKTOK:
-                stroke(2.2f); ln(c, 13.2f, 4, 13.2f, 15.6f); c.drawCircle(10, 16.6f, 3.2f, p);
-                path.reset(); path.moveTo(13.2f, 4); path.cubicTo(13.6f, 6.6f, 15.6f, 8.1f, 18.8f, 8.3f); c.drawPath(path, p);
+                // nota musical de TikTok, gruesa y con el efecto de «doble imagen» (dos copias suaves desplazadas detrás)
+                int base = color;
+                p.setColor((base & 0x00FFFFFF) | (0x44 << 24)); note(c, -1.0f, 0.7f);
+                p.setColor((base & 0x00FFFFFF) | (0x44 << 24)); note(c, 1.0f, -0.7f);
+                p.setColor(base); note(c, 0f, 0f);
+                break;
+            case COPY:
+                stroke(2); rr(c, 8.5f, 8.5f, 19.5f, 20.5f, 3f);
+                path.reset(); path.moveTo(15.5f, 5.5f); path.lineTo(7.5f, 5.5f); path.quadTo(4.5f, 5.5f, 4.5f, 8.5f); path.lineTo(4.5f, 15.5f);
+                c.drawPath(path, p);
+                ln(c, 11.5f, 13f, 16.5f, 13f); ln(c, 11.5f, 16.5f, 16.5f, 16.5f);
+                break;
+            case OPEN:
+                stroke(2.2f);
+                path.reset(); path.moveTo(11, 5); path.lineTo(7.5f, 5); path.quadTo(5, 5, 5, 7.5f); path.lineTo(5, 16.5f); path.quadTo(5, 19, 7.5f, 19);
+                path.lineTo(16.5f, 19); path.quadTo(19, 19, 19, 16.5f); path.lineTo(19, 13);
+                c.drawPath(path, p);
+                ln(c, 12.5f, 11.5f, 19.5f, 4.5f); poly(c, false, 14.5f, 4.5f, 19.5f, 4.5f, 19.5f, 9.5f);
                 break;
             case DISCORD:
                 stroke(2); rr(c, 3.5f, 6, 20.5f, 17, 5.5f); ln(c, 8, 17, 6.5f, 19.5f); ln(c, 16, 17, 17.5f, 19.5f);
@@ -217,20 +238,32 @@ public class IconView extends View {
         c.restore();
     }
 
+    /** Nota de TikTok: cabeza redonda, palito y bandera curva, con el color y trazo que ya tenga `p`. */
+    void note(Canvas c, float dx, float dy) {
+        stroke(3f);
+        c.drawCircle(9.6f + dx, 16.4f + dy, 3.3f, p);
+        ln(c, 12.9f + dx, 3.6f + dy, 12.9f + dx, 16.4f + dy);
+        path.reset(); path.moveTo(12.9f + dx, 3.6f + dy); path.cubicTo(13.4f + dx, 6.9f + dy, 15.7f + dx, 8.7f + dy, 19.4f + dx, 8.9f + dy);
+        c.drawPath(path, p);
+    }
+
+    /** Logo interno sin fondo: contorno de teléfono, muesca y punto de grabar con halo. color 0 = el principal del tema. */
     void drawLogo(Canvas c) {
-        float w = getWidth(), h = getHeight();
-        p.setStyle(Paint.Style.FILL);
-        p.setShader(new LinearGradient(0, 0, w, h, Theme.PRI, Theme.PRI_C, Shader.TileMode.CLAMP));
-        rf.set(0, 0, w, h);
-        c.drawRoundRect(rf, w * 0.3f, w * 0.3f, p);
-        p.setShader(null);
-        p.setColor(Theme.ON_PRI_C);
-        p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(w * 0.07f);
-        rf.set(w * 0.3f, w * 0.2f, w * 0.7f, w * 0.8f);
-        c.drawRoundRect(rf, w * 0.1f, w * 0.1f, p);
-        p.setStyle(Paint.Style.FILL);
+        float w = Math.min(getWidth(), getHeight()), u = w / 768f;
+        int col = color != 0 ? color : Theme.PRI;
+        c.save();
+        c.translate((getWidth() - w) / 2f, (getHeight() - w) / 2f);
+        p.setColor(col);
+        stroke(58 * u);
+        rf.set(204 * u, 93 * u, 564 * u, 675 * u);
+        c.drawRoundRect(rf, 112 * u, 112 * u, p);
+        stroke(36 * u);
+        c.drawLine(350 * u, 184 * u, 418 * u, 184 * u, p);
+        fill();
+        p.setColor((Theme.REC & 0x00FFFFFF) | 0x40000000);
+        c.drawCircle(384 * u, 392 * u, 122 * u, p);
         p.setColor(Theme.REC);
-        c.drawCircle(w / 2f, h / 2f, w * 0.1f, p);
+        c.drawCircle(384 * u, 392 * u, 80 * u, p);
+        c.restore();
     }
 }

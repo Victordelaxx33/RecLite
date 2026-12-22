@@ -1,3 +1,73 @@
+# RecLite 3.1 (parche tarjeta de Grabar)
+
+Pedido del dueño. No se compiló ni se probó en un teléfono.
+
+- Tiempo más grande, resumen y ayuda en píldoras, borde fino del color del tema y más aire alrededor del botón.
+
+---
+
+# RecLite 3.1 (parche biblioteca y reproductor)
+
+Pedido del dueño. No se compiló ni se probó en un teléfono.
+
+- Biblioteca (videos): cabecera más compacta, miniatura más ancha con la duración encima, acciones con nombre. Se quita el botón de reproducir: se reproduce tocando la tarjeta o la miniatura.
+- Reproductor: barra inferior en un panel redondeado. El botón de pausa queda como antes.
+
+---
+
+# RecLite 3.1 (parche Ajustes) — pantalla más ordenada
+
+Pedido del dueño. No se compiló ni se probó en un teléfono.
+
+- Resumen de arriba: resolución en grande y el resto en píldoras.
+- «Tu equipo»: cada dato en su fila.
+- Video, Audio, Grabación y Apariencia: una tarjeta por sección, con separadores e iconos.
+- Tutorial, Soporte y Licencia en una sola tarjeta. Iconos en los títulos de sección.
+- Sin imágenes, librerías ni animaciones nuevas. No se midió la RAM.
+
+---
+
+# RecLite 3.1 (parche logo interno) — logo más minimalista
+
+No se compiló ni se probó en un teléfono.
+
+- `IconView.drawLogo`: sin fondo; contorno de teléfono más grueso y redondeado, muesca y punto rojo con halo. Usa el color del tema (más oscuro sobre las placas claras de Novedades y actualización). El icono del lanzador no cambia.
+
+---
+
+# RecLite 3.1 (parche visor) — transición más bonita al abrir una captura
+
+No se compiló ni se probó en un teléfono.
+
+- **Entrada:** la ventana sigue creciendo desde la miniatura (la anima el sistema, sin costo para la app). Ahora la imagen entra desde 88 % de su tamaño con un rebote suave (`OvershootInterpolator`, 420 ms) en vez del acercamiento corto de antes.
+- **Sin lag:** solo alpha + escala, y con `withLayer()` la vista se anima como una textura de la GPU, sin redibujarse por cuadro. No se decodifica nada extra ni se usa más memoria.
+- **Salida:** `shot_out.xml` ahora encoge hasta 90 % (antes 94 %) mientras se desvanece, algo más marcada.
+- **Falta probar:** que el rebote se sienta bien en tu teléfono, y en gama baja que no se note corte al abrir capturas muy grandes.
+
+---
+
+# RecLite 3.1 (parche bola → grabar sin abrir la app)
+
+No se compiló ni se probó en un teléfono.
+
+- **Causa:** `BallActivity.ready()` exigía que ya se hubiera mostrado el aviso de batería (`batt_asked`). Si RecLite ya estaba «sin restricción» en el teléfono, ese aviso nunca se pedía, `batt_asked` quedaba en falso y la bola siempre mandaba a RecLite al tocar grabar.
+- **Arreglo:** ahora también vale que Android ya tenga a RecLite sin restricción de batería. Con eso, grabar desde la bola solo muestra el aviso del sistema y empieza.
+- **Si aún abre la app:** es que falta de verdad un permiso (superposición, micrófono, notificaciones o almacenamiento); la app los pide como siempre.
+
+---
+
+# RecLite 3.1 (parche soporte, TikTok y bola) — copiar informe, iconos nuevos y bola sin retraso
+
+Pedido del dueño. No se compiló ni se probó en un teléfono (solo se revisó la sintaxis y se dibujaron los iconos aparte).
+
+- **Soporte → «Copiar informe»:** botón nuevo en la tarjeta «Se adjunta solo». Arma en un hilo de fondo todo el informe técnico (el mismo texto que se manda por correo, sin lo que escribes en el formulario) y lo deja en el portapapeles con el aviso «Informe copiado». Textos nuevos en `lang.txt`.
+- **Icono de arriba:** el «?» de la esquina ahora es el logo de TikTok, rediseñado (`IconView.TIKTOK`: nota gruesa con efecto de doble imagen). Al tocarlo sale el mismo minimenú con el nombre del creador. El «?» sigue en Ajustes → Ayuda.
+- **Botón del minimenú:** ya no es TikTok sino un icono nuevo «abrir enlace» (`IconView.OPEN`, en el color principal). También se añadió `IconView.COPY`.
+- **Bola flotante (retraso al arrastrar):** (1) antes cada evento del dedo mandaba una orden al sistema (`updateViewLayout`); ahora se junta y se manda **una sola por cuadro** con `Choreographer` (`schedUpd/flushUpd`). (2) Mientras el dedo está sobre la bola, el hilo de la pantalla sube a prioridad `DISPLAY` y vuelve a la normal al soltar (`boostUi`), para que el codificador de video no lo deje esperando. (3) Con el dedo encima no se redibuja el reloj de la bola. No cambia nada que se vea.
+- **Falta probar:** que compile, el arrastre de la bola grabando en un teléfono de gama baja, el botón copiar con el informe completo, y cómo se ven los iconos con cada tema.
+
+---
+
 # RecLite 3.1 (parche audio) — micrófono mudo / «interno + micrófono» solo con interno
 
 Caso: informe de soporte de un Samsung A34 (Android 14, RecLite 3.0): con «Micrófono» no se oía nada y con «interno + micrófono» solo el interno. No se compiló ni se probó en un teléfono.

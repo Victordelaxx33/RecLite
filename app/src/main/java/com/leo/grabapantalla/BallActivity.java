@@ -1,3 +1,8 @@
+/*
+ * RecLite - Copyright (c) 2026 Victordelaxx33
+ * Licencia CC BY-NC-ND 4.0 (atribucion, sin uso comercial, sin obras derivadas).
+ * Ver el archivo LICENSE o https://creativecommons.org/licenses/by-nc-nd/4.0/
+ */
 package com.leo.grabapantalla;
 
 import android.app.Activity;
@@ -26,7 +31,10 @@ public class BallActivity extends Activity {
             if (Build.VERSION.SDK_INT >= 23) {
                 if (!Settings.canDrawOverlays(c)) return false;
                 if (c.checkSelfPermission("android.permission.RECORD_AUDIO") != PackageManager.PERMISSION_GRANTED) return false;
-                if (!sp.getBoolean("batt_asked", false)) return false;
+                // el aviso de batería solo se pide una vez; si el teléfono ya tiene a RecLite sin restricción, RecLite nunca lo pidió y
+                // «batt_asked» quedaba en falso: por eso la bola mandaba a la app aunque estuviera todo listo
+                if (!sp.getBoolean("batt_asked", false)
+                        && !((android.os.PowerManager) c.getSystemService(Context.POWER_SERVICE)).isIgnoringBatteryOptimizations(c.getPackageName())) return false;
             }
             if (Build.VERSION.SDK_INT >= 33 && !((android.app.NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE)).areNotificationsEnabled()) return false;
             if (!Media.canExport(c)) return false;

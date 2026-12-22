@@ -1,3 +1,8 @@
+/*
+ * RecLite - Copyright (c) 2026 Victordelaxx33
+ * Licencia CC BY-NC-ND 4.0 (atribucion, sin uso comercial, sin obras derivadas).
+ * Ver el archivo LICENSE o https://creativecommons.org/licenses/by-nc-nd/4.0/
+ */
 package com.leo.grabapantalla;
 
 import android.content.ContentValues;

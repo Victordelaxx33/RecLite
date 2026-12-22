@@ -1,3 +1,8 @@
+/*
+ * RecLite - Copyright (c) 2026 Victordelaxx33
+ * Licencia CC BY-NC-ND 4.0 (atribucion, sin uso comercial, sin obras derivadas).
+ * Ver el archivo LICENSE o https://creativecommons.org/licenses/by-nc-nd/4.0/
+ */
 package com.leo.grabapantalla;
 
 import android.app.Activity;
@@ -155,9 +160,11 @@ public class ShotViewer extends Activity {
                         tvInfo.setText(fw + " × " + fh + "  ·  " + Media.bytes(file.length()));
                         // la imagen aparece con un acercamiento corto (solo alpha + escala: va por la GPU, sin trabajo extra)
                         zv.setAlpha(0f);
-                        zv.setScaleX(0.94f);
-                        zv.setScaleY(0.94f);
-                        zv.animate().alpha(1f).scaleX(1f).scaleY(1f).setStartDelay(0).setDuration(320).setInterpolator(Theme.OUT).start();
+                        zv.setScaleX(0.88f);
+                        zv.setScaleY(0.88f);
+                        // crece desde un poco más chica y se asienta con un rebote suave; withLayer() la pasa a la GPU como una textura durante la animación
+                        zv.animate().alpha(1f).scaleX(1f).scaleY(1f).setStartDelay(0).setDuration(420)
+                                .setInterpolator(new android.view.animation.OvershootInterpolator(0.8f)).withLayer().start();
                     }
                 });
             }

@@ -608,3 +608,77 @@ Guardado en la galería	Saved in the gallery	Salvo na galeria
 Recomendado para gama alta	Recommended for high-end devices	Recomendado para aparelhos de gama alta
 No se recomienda activarla en gama media ni gama baja: puede sumar retraso al jugar.	Not recommended on mid-range or low-end devices: it may add input lag while gaming.	Não recomendado em aparelhos de gama média ou baixa: pode aumentar o atraso ao jogar.
 En la galería	In gallery	Na galeria
+Copiar informe	Copy report	Copiar relatório
+Informe copiado	Report copied	Relatório copiado
+No pude copiar el informe	Couldn't copy the report	Não consegui copiar o relatório
+Paso %d de %d	Step %d of %d	Passo %d de %d
+Ver %d más	See %d more	Ver mais %d
+LICENCIA	LICENSE	LICENÇA
+Licencia	License	Licença
+Licencia de RecLite	RecLite License	Licença do RecLite
+CC BY-NC-ND 4.0 · Código visible, con créditos, sin uso comercial y sin cambios	CC BY-NC-ND 4.0 · Visible code, with credit, no commercial use and no changes	CC BY-NC-ND 4.0 · Código visível, com créditos, sem uso comercial e sem alterações
+CC BY-NC-ND 4.0 · Qué puedes y qué no puedes hacer con RecLite	CC BY-NC-ND 4.0 · What you can and can't do with RecLite	CC BY-NC-ND 4.0 · O que você pode e não pode fazer com o RecLite
+Resumen	Summary	Resumo
+Esta aplicación y su código fuente se publican bajo la licencia Creative Commons Atribución-NoComercial-SinDerivadas 4.0 Internacional (CC BY-NC-ND 4.0). En pocas palabras: el código es visible y se puede compartir tal cual, siempre con créditos, pero nadie puede venderlo, ganar dinero con él ni publicar versiones modificadas.	This app and its source code are released under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International license (CC BY-NC-ND 4.0). In short: the code is visible and can be shared as is, always with credit, but nobody may sell it, make money from it or publish modified versions.	Este app e seu código-fonte são publicados sob a licença Creative Commons Atribuição-NãoComercial-SemDerivações 4.0 Internacional (CC BY-NC-ND 4.0). Em poucas palavras: o código é visível e pode ser compartilhado como está, sempre com créditos, mas ninguém pode vendê-lo, ganhar dinheiro com ele nem publicar versões modificadas.
+Atribución	Attribution	Atribuição
+No comercial	NonCommercial	Não comercial
+Sin derivadas	NoDerivatives	Sem derivações
+Lo que SÍ puedes hacer	What you CAN do	O que você PODE fazer
+Descargar, instalar y usar RecLite gratis, sin límites, para uso personal.	Download, install and use RecLite for free, without limits, for personal use.	Baixar, instalar e usar o RecLite de graça, sem limites, para uso pessoal.
+Grabar tu pantalla y publicar tus videos y capturas donde quieras, incluso en canales monetizados. Lo que grabas es tuyo: la licencia no se aplica a él.	Record your screen and post your videos and screenshots wherever you want, even on monetized channels. What you record is yours: the license does not apply to it.	Gravar sua tela e publicar seus vídeos e capturas onde quiser, inclusive em canais monetizados. O que você grava é seu: a licença não se aplica a isso.
+Leer, estudiar y aprender del código fuente.	Read, study and learn from the source code.	Ler, estudar e aprender com o código-fonte.
+Copiar y compartir el código o el APK original, sin cambios, de forma gratuita y con créditos.	Copy and share the original code or APK, unchanged, for free and with credit.	Copiar e compartilhar o código ou o APK original, sem alterações, de graça e com créditos.
+Recomendar, mencionar y hacer reseñas o videos sobre RecLite.	Recommend, mention and make reviews or videos about RecLite.	Recomendar, mencionar e fazer análises ou vídeos sobre o RecLite.
+Hacer cambios solo para ti, en tu propio teléfono, siempre que no los compartas con nadie.	Make changes just for yourself, on your own phone, as long as you don't share them with anyone.	Fazer alterações só para você, no seu próprio celular, desde que não as compartilhe com ninguém.
+Lo que DEBES hacer al compartirla	What you MUST do when sharing it	O que você DEVE fazer ao compartilhar
+Dar crédito a Victordelaxx33 como autor.	Credit Victordelaxx33 as the author.	Dar crédito a Victordelaxx33 como autor.
+Incluir el enlace a la licencia (creativecommons.org/licenses/by-nc-nd/4.0) y conservar el archivo LICENSE y los avisos de copyright.	Include the link to the license (creativecommons.org/licenses/by-nc-nd/4.0) and keep the LICENSE file and copyright notices.	Incluir o link da licença (creativecommons.org/licenses/by-nc-nd/4.0) e manter o arquivo LICENSE e os avisos de copyright.
+No dar a entender que el autor te apoya, te patrocina o participa en tu uso de la app.	Don't suggest that the author endorses you, sponsors you or takes part in your use of the app.	Não dar a entender que o autor apoia você, patrocina você ou participa do seu uso do app.
+Lo que NO puedes hacer	What you CANNOT do	O que você NÃO pode fazer
+Vender la app, el APK o el código, ni cobrar por descargarlos, instalarlos o recibir soporte.	Sell the app, the APK or the code, or charge for downloading, installing or supporting them.	Vender o app, o APK ou o código, nem cobrar por download, instalação ou suporte.
+Ganar dinero con ellos de forma indirecta: anuncios, suscripciones, donaciones obligatorias, acortadores de enlaces o paquetes de pago.	Make money from them indirectly: ads, subscriptions, mandatory donations, link shorteners or paid bundles.	Ganhar dinheiro com eles de forma indireta: anúncios, assinaturas, doações obrigatórias, encurtadores de links ou pacotes pagos.
+Modificar la app o el código y publicar o distribuir el resultado: mods, forks con cambios, APK editados o vueltos a firmar.	Modify the app or the code and publish or distribute the result: mods, forks with changes, edited or re-signed APKs.	Modificar o app ou o código e publicar ou distribuir o resultado: mods, forks com alterações, APKs editados ou reassinados.
+Usar partes del código, del diseño o de los textos para crear otra app o proyecto que compartas.	Use parts of the code, design or texts to create another app or project that you share.	Usar partes do código, do design ou dos textos para criar outro app ou projeto que você compartilhe.
+Quitar o cambiar los créditos, el nombre del autor o los avisos de licencia, ni decir que la obra es tuya.	Remove or change the credits, the author's name or the license notices, or claim the work is yours.	Remover ou alterar os créditos, o nome do autor ou os avisos de licença, nem dizer que a obra é sua.
+Traducirla o adaptarla para publicarla: una traducción también es una obra derivada.	Translate or adapt it in order to publish it: a translation is also a derivative work.	Traduzir ou adaptar para publicar: uma tradução também é uma obra derivada.
+Preguntas frecuentes	Frequently asked questions	Perguntas frequentes
+¿Puedo ganar dinero con videos grabados con RecLite?	Can I make money from videos recorded with RecLite?	Posso ganhar dinheiro com vídeos gravados com o RecLite?
+Sí. Tus videos son tuyos y puedes monetizarlos. Lo que no puedes es cobrar por la app en sí.	Yes. Your videos are yours and you can monetize them. What you can't do is charge for the app itself.	Sim. Seus vídeos são seus e você pode monetizá-los. O que não pode é cobrar pelo app em si.
+¿Puedo usarla en mi trabajo, negocio o escuela?	Can I use it at work, in my business or at school?	Posso usar no trabalho, no meu negócio ou na escola?
+Si es solo para grabar tus propias pantallas, normalmente sí. Si la repartes o la integras en un producto o servicio de pago, es uso comercial. Ante la duda, pide permiso.	If it's only to record your own screens, usually yes. If you distribute it or include it in a paid product or service, that's commercial use. When in doubt, ask for permission.	Se for só para gravar suas próprias telas, normalmente sim. Se você distribuir ou integrar em um produto ou serviço pago, é uso comercial. Na dúvida, peça permissão.
+¿Puedo subir una copia del código a mi GitHub?	Can I upload a copy of the code to my GitHub?	Posso subir uma cópia do código no meu GitHub?
+Puedes compartirla tal cual, con créditos y la licencia. Si le haces cambios, no puedes publicar esa versión.	You can share it as is, with credit and the license. If you change it, you can't publish that version.	Você pode compartilhar como está, com créditos e a licença. Se fizer alterações, não pode publicar essa versão.
+¿Puedo pedir un permiso especial?	Can I ask for special permission?	Posso pedir uma permissão especial?
+Sí. El autor puede dar permisos aparte, por escrito, para usos concretos (por ejemplo, una versión modificada o un uso comercial). Escríbele por TikTok @victor.delaxx33 o por GitHub.	Yes. The author can grant separate written permission for specific uses (for example, a modified version or commercial use). Message him on TikTok @victor.delaxx33 or on GitHub.	Sim. O autor pode dar permissões à parte, por escrito, para usos específicos (por exemplo, uma versão modificada ou um uso comercial). Fale com ele no TikTok @victor.delaxx33 ou no GitHub.
+¿Qué pasa si no cumplo la licencia?	What happens if I don't follow the license?	O que acontece se eu não cumprir a licença?
+Tus permisos terminan automáticamente. Si corriges el problema en un plazo de 30 días desde que lo descubres, se restablecen.	Your permissions end automatically. If you fix the problem within 30 days of discovering it, they are restored.	Suas permissões terminam automaticamente. Se você corrigir o problema em até 30 dias após descobri-lo, elas são restabelecidas.
+Componentes de terceros	Third-party components	Componentes de terceiros
+Fuente Nunito (carpeta assets/fonts): © The Nunito Project Authors, bajo la licencia SIL Open Font License 1.1. Esta fuente NO está bajo CC BY-NC-ND y conserva su propia licencia (openfontlicense.org).	Nunito font (assets/fonts folder): © The Nunito Project Authors, under the SIL Open Font License 1.1. This font is NOT under CC BY-NC-ND and keeps its own license (openfontlicense.org).	Fonte Nunito (pasta assets/fonts): © The Nunito Project Authors, sob a licença SIL Open Font License 1.1. Esta fonte NÃO está sob CC BY-NC-ND e mantém sua própria licença (openfontlicense.org).
+RecLite no usa otras librerías externas: solo las funciones propias de Android.	RecLite uses no other external libraries: only Android's own features.	O RecLite não usa outras bibliotecas externas: apenas os recursos do próprio Android.
+Cada componente de terceros se rige por su propia licencia. La de RecLite solo cubre el código, diseño y textos creados por su autor.	Each third-party component is governed by its own license. RecLite's license only covers the code, design and texts created by its author.	Cada componente de terceiros segue sua própria licença. A do RecLite cobre apenas o código, o design e os textos criados pelo autor.
+Aviso legal	Legal notice	Aviso legal
+La app se ofrece «tal cual», sin garantías de ningún tipo. El autor no se hace responsable de pérdidas de datos, fallos ni daños derivados de su uso. La licencia no concede derechos de marca ni de patente sobre el nombre «RecLite» ni su icono.	The app is provided “as is”, without warranties of any kind. The author is not responsible for data loss, failures or damage arising from its use. The license grants no trademark or patent rights over the name “RecLite” or its icon.	O app é oferecido «como está», sem garantias de qualquer tipo. O autor não se responsabiliza por perda de dados, falhas ou danos decorrentes do uso. A licença não concede direitos de marca ou patente sobre o nome «RecLite» nem sobre seu ícone.
+Este texto es un resumen sencillo y no sustituye al texto legal: si hay diferencias, manda el texto completo de la licencia (botón «Texto completo»).	This text is a plain summary and does not replace the legal text: if they differ, the full license text prevails (“Full text” button).	Este texto é um resumo simples e não substitui o texto legal: se houver diferenças, vale o texto completo da licença (botão «Texto completo»).
+Texto completo	Full text	Texto completo
+Rendimiento y rescate	Performance and recovery	Desempenho e recuperação
+bitrate automático	automatic bitrate	bitrate automático
+No hay espacio suficiente en el teléfono. Libera unos 	There isn't enough space on the phone. Free up about 	Não há espaço suficiente no celular. Libere cerca de 
+ e inténtalo de nuevo.	 and try again.	 e tente de novo.
+No se pudo descargar la actualización (	The update couldn't be downloaded (	Não foi possível baixar a atualização (
+ cambio	 change	 alteração
+ cambios	 changes	 alterações
+ captura	 screenshot	 captura
+ capturas	 screenshots	 capturas
+ elegida	 selected	 selecionada
+ elegidas	 selected	 selecionadas
+ capturas guardadas en la galería	 screenshots saved to the gallery	 capturas salvas na galeria
+ ya estaban	 were already there	 já estavam lá
+ archivo (foto/video)	 file (photo/video)	 arquivo (foto/vídeo)
+ archivos (fotos/videos)	 files (photos/videos)	 arquivos (fotos/vídeos)
+Videos	Videos	Vídeos
+Captura	Screenshot	Captura
+Entrada	Entry	Entrada
+Básica	Basic	Básica
+Media	Mid	Média
+Alta	High	Alta
+Premium	Premium	Premium

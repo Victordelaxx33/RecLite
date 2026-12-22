@@ -1,3 +1,8 @@
+/*
+ * RecLite - Copyright (c) 2026 Victordelaxx33
+ * Licencia CC BY-NC-ND 4.0 (atribucion, sin uso comercial, sin obras derivadas).
+ * Ver el archivo LICENSE o https://creativecommons.org/licenses/by-nc-nd/4.0/
+ */
 package com.leo.grabapantalla;
 
 import android.app.Notification;
@@ -70,7 +75,7 @@ public class ShotService extends Service {
 
     void mkChannel() {
         if (Build.VERSION.SDK_INT < 26) return;
-        NotificationChannel c = new NotificationChannel(CH, "Captura", NotificationManager.IMPORTANCE_LOW);
+        NotificationChannel c = new NotificationChannel(CH, L.tr("Captura"), NotificationManager.IMPORTANCE_LOW);
         c.setShowBadge(false);
         ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).createNotificationChannel(c);
     }

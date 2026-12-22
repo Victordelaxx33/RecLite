@@ -1,3 +1,8 @@
+/*
+ * RecLite - Copyright (c) 2026 Victordelaxx33
+ * Licencia CC BY-NC-ND 4.0 (atribucion, sin uso comercial, sin obras derivadas).
+ * Ver el archivo LICENSE o https://creativecommons.org/licenses/by-nc-nd/4.0/
+ */
 package com.leo.grabapantalla;
 
 import android.animation.ArgbEvaluator;
@@ -105,6 +110,7 @@ public class MainActivity extends Activity {
     TextView tvDel;
     // pagina Ajustes
     TextView tvSetEst, tvSetHint;
+    FlowLayout flSet;                  // píldoras del resumen de Ajustes
     // tutorial
     FrameLayout tutRoot, tutBody;
     View[] tutDots;
@@ -114,7 +120,7 @@ public class MainActivity extends Activity {
     int tutIdx;
     float tutDownX;
     Runnable tutAfter;
-    ObjectAnimator tutBob;
+    TextView tutStep;
 
     // creador (mini menú)
     static final String CREATOR = "Victordelaxx33";
@@ -578,7 +584,7 @@ public class MainActivity extends Activity {
         if (fx) lb.addView(new Rings(this, Theme.ON_PRI_C, 0.6f, 2), new FrameLayout.LayoutParams(dp(92), dp(92), Gravity.CENTER));
         FrameLayout plate = new FrameLayout(this);
         plate.setBackground(shape(Theme.ON_PRI_C, 20));
-        plate.addView(new IconView(this, IconView.LOGO, 0), new FrameLayout.LayoutParams(dp(52), dp(52), Gravity.CENTER));
+        plate.addView(new IconView(this, IconView.LOGO, Theme.PRI_C), new FrameLayout.LayoutParams(dp(52), dp(52), Gravity.CENTER));
         lb.addView(plate, new FrameLayout.LayoutParams(dp(62), dp(62), Gravity.CENTER));
         top.addView(lb, new LinearLayout.LayoutParams(dp(92), dp(92)));
         LinearLayout tt = column();
@@ -772,7 +778,7 @@ public class MainActivity extends Activity {
         if (fx) lb.addView(new Rings(this, Theme.ON_PRI_C, 0.6f, 2), new FrameLayout.LayoutParams(dp(92), dp(92), Gravity.CENTER));
         dlPlate = new FrameLayout(this);
         dlPlate.setBackground(shape(Theme.ON_PRI_C, 20));
-        dlIcon = new IconView(this, IconView.LOGO, 0);
+        dlIcon = new IconView(this, IconView.LOGO, Theme.PRI_C);
         dlPlate.addView(dlIcon, new FrameLayout.LayoutParams(dp(52), dp(52), Gravity.CENTER));
         lb.addView(dlPlate, new FrameLayout.LayoutParams(dp(62), dp(62), Gravity.CENTER));
         top.addView(lb, new LinearLayout.LayoutParams(dp(92), dp(92)));
@@ -889,6 +895,7 @@ public class MainActivity extends Activity {
         ViewGroup.LayoutParams lp = dlIcon.getLayoutParams();
         if (m == 0) {
             dlPlate.setBackground(shape(Theme.ON_PRI_C, 20));
+            dlIcon.setColor(Theme.PRI_C);
             dlIcon.setType(IconView.LOGO);
             lp.width = dp(52);
             lp.height = dp(52);
@@ -1107,7 +1114,7 @@ public class MainActivity extends Activity {
         LinearLayout top = hbox();
         FrameLayout plate = new FrameLayout(this);
         plate.setBackground(shape(Theme.ON_PRI_C, 18));
-        plate.addView(new IconView(this, IconView.LOGO, 0), new FrameLayout.LayoutParams(dp(42), dp(42), Gravity.CENTER));
+        plate.addView(new IconView(this, IconView.LOGO, Theme.PRI_C), new FrameLayout.LayoutParams(dp(42), dp(42), Gravity.CENTER));
         top.addView(plate, new LinearLayout.LayoutParams(dp(54), dp(54)));
         LinearLayout tt = column();
         tt.addView(t("Novedades", 26, Theme.ON_PRI_C, 1));
@@ -1395,7 +1402,7 @@ public class MainActivity extends Activity {
                 addChanges(rest, new ArrayList<String[]>(its.subList(cut, its.size())), false, true);
                 rest.setVisibility(View.GONE);
                 card.addView(rest);
-                final String more = "Ver " + (its.size() - cut) + " más";
+                final String more = L.f("Ver %d más", its.size() - cut);
                 final TextView tog = t(more, 13, Theme.PRI, 1);
                 tog.setPadding(0, dp(10), dp(12), dp(2));
                 tog.setOnClickListener(new View.OnClickListener() {
@@ -1515,7 +1522,7 @@ public class MainActivity extends Activity {
                 mv.clear();
                 for (int i = 0; i < pv.length; i++) pv[i] = null;
                 tvTimer = null; tvStatus = null; tvSub = null; tvHint = null; tvStore = null; tvProfTag = null; mineBox = null;
-                tvSetEst = null; tvSetHint = null; tvDel = null; ringRec = null; recBtn = null; ballBox = null;
+                tvSetEst = null; flSet = null; tvSetHint = null; tvDel = null; ringRec = null; recBtn = null; ballBox = null;
                 lastTs = null; lastKey = null; lastSub = null; lastMode = -1; lastPause = -1; lastHero = -1; pulsing = false;
                 libDropped = true;
             }
@@ -1583,14 +1590,14 @@ public class MainActivity extends Activity {
         news.setLayoutParams(nlp);
         h.addView(news);
 
-        FrameLayout help = circle(IconView.HELP, 44, 22, Theme.SURF2, Theme.TXT2);
+        FrameLayout help = circle(IconView.TIKTOK, 44, 24, Theme.SURF2, Theme.TXT);
         help.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showMenu(v); } });
         press(help);
         h.addView(help);
         return h;
     }
 
-    /** Mini menú del signo de interrogación: solo el creador y su TikTok. */
+    /** Mini menú del botón de TikTok de arriba: el creador y un botón para abrir su perfil. */
     void showMenu(final View anchor) {
         final int w = dp(210);
         LinearLayout box = vbox(6);
@@ -1600,7 +1607,7 @@ public class MainActivity extends Activity {
         LinearLayout row = hbox();
         row.setPadding(dp(12), dp(2), dp(2), dp(2));
         row.addView(t(CREATOR, 15, Theme.TXT, 1), new LinearLayout.LayoutParams(0, WRAP, 1));
-        row.addView(miniLink(IconView.TIKTOK, new View.OnClickListener() {
+        row.addView(miniLink(IconView.OPEN, new View.OnClickListener() {
             public void onClick(View v) { pw.dismiss(); openLink(TIKTOK_URL); }
         }));
         box.addView(row);
@@ -1619,7 +1626,7 @@ public class MainActivity extends Activity {
     View miniLink(int ic, View.OnClickListener l) {
         FrameLayout f = new FrameLayout(this);
         f.setBackground(rip(Theme.SURF2, 18));
-        f.addView(new IconView(this, ic, Theme.TXT), new FrameLayout.LayoutParams(dp(18), dp(18), Gravity.CENTER));
+        f.addView(new IconView(this, ic, Theme.PRI), new FrameLayout.LayoutParams(dp(18), dp(18), Gravity.CENTER));
         f.setOnClickListener(l);
         press(f);
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(36), dp(36));
@@ -1688,7 +1695,7 @@ public class MainActivity extends Activity {
     EditText field(String hint, int lines, boolean cap) {
         Fonts.init(this);
         final EditText e = new EditText(this);
-        e.setHint(hint);
+        e.setHint(L.tr(hint));
         e.setHintTextColor(Theme.TXT2);
         e.setTextColor(Theme.TXT);
         e.setTextSize(15);
@@ -1814,7 +1821,7 @@ public class MainActivity extends Activity {
         i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         leftForLink = true;
         try {
-            startActivity(Intent.createChooser(i, "Enviar informe con"));
+            startActivity(Intent.createChooser(i, L.tr("Enviar informe con")));
             if (reportDlg != null) reportDlg.dismiss();
             toast("Elige tu app de correo y toca Enviar");
         } catch (Throwable e) {
@@ -1930,6 +1937,38 @@ public class MainActivity extends Activity {
             }
         });
         info.addView(tog);
+        // copiar todo el informe (telemetría) al portapapeles, sin mandarlo
+        LinearLayout copy = hbox();
+        copy.setGravity(Gravity.CENTER);
+        copy.setBackground(rip(outline(Theme.OUTLINE, 22), 22, Theme.RIPPLE));
+        copy.addView(icon(IconView.COPY, 18, Theme.PRI));
+        TextView copyt = t("Copiar informe", 14, Theme.PRI, 1);
+        LinearLayout.LayoutParams copyp = new LinearLayout.LayoutParams(WRAP, WRAP);
+        copyp.leftMargin = dp(8);
+        copy.addView(copyt, copyp);
+        final boolean[] copying = {false};
+        copy.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (copying[0]) return;
+                copying[0] = true;
+                new Thread(new Runnable() {
+                    public void run() {
+                        final String txt = "INFORME DE SOPORTE · RecLite v" + Updater.current(MainActivity.this) + "\n\n" + Report.attachment(MainActivity.this, sp);
+                        runOnUiThread(new Runnable() {
+                            public void run() {
+                                copying[0] = false;
+                                try {
+                                    ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("RecLite", txt));
+                                    toast("Informe copiado");
+                                } catch (Throwable x) { toast("No pude copiar el informe"); }
+                            }
+                        });
+                    }
+                }).start();
+            }
+        });
+        press(copy);
+        info.addView(copy, lp(MATCH, dp(44), 10));
         info.addView(t("Incluye: revisión automática, teléfono, batería y memoria, ajustes, permisos, datos técnicos de tus últimos videos (sin nombres) y errores recientes. No incluye datos personales ni tus videos. Se abre tu app de correo y ves todo antes de enviar.", 11, Theme.TXT2, 0), lp(MATCH, WRAP, 2));
         form.addView(info, lp(MATCH, WRAP, 18));
 
@@ -2099,7 +2138,7 @@ public class MainActivity extends Activity {
         page = p;
         anim = animate;
         tvSetHint = null; tvDel = null;
-        tvTimer = null; tvSetEst = null; tvStore = null; ringRec = null; tvSub = null; tvHint = null; tvProfTag = null; mineBox = null;
+        tvTimer = null; tvSetEst = null; flSet = null; tvStore = null; ringRec = null; tvSub = null; tvHint = null; tvProfTag = null; mineBox = null;
         pulsing = false; lastMode = -1; lastPause = -1; lastHero = -1; profSel = -2; lastTs = null; lastKey = null; lastSub = null;
         host.removeAllViews();
         cardMap.clear();
@@ -2141,7 +2180,7 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT < 26) return;
         try {
             android.app.NotificationManager nm = (android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-            nm.createNotificationChannel(new android.app.NotificationChannel("gp_rec", "Grabación", android.app.NotificationManager.IMPORTANCE_LOW));
+            nm.createNotificationChannel(new android.app.NotificationChannel("gp_rec", L.tr("Grabación"), android.app.NotificationManager.IMPORTANCE_LOW));
         } catch (Throwable e) {}
     }
 
@@ -2318,8 +2357,9 @@ public class MainActivity extends Activity {
         LinearLayout hero = new LinearLayout(this);
         hero.setOrientation(LinearLayout.VERTICAL);
         hero.setGravity(Gravity.CENTER_HORIZONTAL);
-        hero.setPadding(dp(20), dp(20), dp(20), dp(16));
-        heroBg = cardBg(Theme.SURF2, 28);
+        hero.setPadding(dp(20), dp(18), dp(20), dp(18));
+        heroBg = cardBg(Theme.SURF2, 32);
+        if (!Theme.AMO) heroBg.setStroke(dp(1), (Theme.PRI & 0x00FFFFFF) | 0x40000000);   // borde fino del color del tema
         hero.setBackground(heroBg);
 
         statusChip = hbox();
@@ -2333,12 +2373,14 @@ public class MainActivity extends Activity {
         statusChip.addView(tvStatus, sp1);
         hero.addView(statusChip, new LinearLayout.LayoutParams(WRAP, WRAP));
 
-        tvTimer = t("00:00", 60, Theme.TXT, 2);
+        tvTimer = t("00:00", 68, Theme.TXT, 2);
         tvTimer.setFontFeatureSettings("tnum");
         hero.addView(tvTimer, lp(WRAP, WRAP, 8));
         tvSub = t("", 13, Theme.TXT2, 0);
         tvSub.setGravity(Gravity.CENTER);
-        hero.addView(tvSub, lp(MATCH, WRAP, 0));
+        tvSub.setPadding(dp(14), dp(5), dp(14), dp(5));
+        tvSub.setBackground(shape(Theme.SURF3, 16));
+        hero.addView(tvSub, lp(WRAP, WRAP, 0));
 
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -2358,9 +2400,12 @@ public class MainActivity extends Activity {
         });
         press(btnPause);
         row.addView(btnPause);
-        hero.addView(row, lp(MATCH, WRAP, 4));
-        tvHint = t("Toca el botón para empezar", 14, Theme.TXT2, 1);
-        hero.addView(tvHint, lp(WRAP, WRAP, 0));
+        hero.addView(row, lp(MATCH, WRAP, 10));
+        tvHint = t("Toca el botón para empezar", 14, Theme.ON_SEC_C, 1);
+        tvHint.setGravity(Gravity.CENTER);
+        tvHint.setPadding(dp(18), dp(9), dp(18), dp(9));
+        tvHint.setBackground(shape(Theme.SEC_C, 20));
+        hero.addView(tvHint, lp(WRAP, WRAP, 8));
         c.addView(hero, lp(MATCH, WRAP, miss > 0 ? 12 : 4));
 
         // perfiles
@@ -3283,18 +3328,8 @@ public class MainActivity extends Activity {
         long free = 0;
         try { free = new StatFs(Cfg.dir(this).getPath()).getAvailableBytes(); } catch (Exception e) {}
 
-        LinearLayout hero = vbox(20);
+        LinearLayout hero = vbox(18);
         hero.setBackground(cardBg(Theme.SURF2, 28));
-        LinearLayout tag = hbox();
-        tag.setPadding(dp(10), dp(5), dp(12), dp(5));
-        tag.setBackground(shape(Theme.SEC_C, 14));
-        tag.addView(icon(IconView.LIBRARY, 14, Theme.ON_SEC_C));
-        TextView tg = t("BIBLIOTECA", 12, Theme.ON_SEC_C, 1);
-        tg.setLetterSpacing(0.08f);
-        LinearLayout.LayoutParams tgp = new LinearLayout.LayoutParams(WRAP, WRAP);
-        tgp.leftMargin = dp(7);
-        tag.addView(tg, tgp);
-        hero.addView(tag, new LinearLayout.LayoutParams(WRAP, WRAP));
         LinearLayout hr = hbox();
         LinearLayout hl = column();
         final TextView cnt = t(fs.length + (fs.length == 1 ? " video" : " videos"), 34, Theme.TXT, 2);
@@ -3320,7 +3355,7 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(dp(78), dp(78));
         rlp.leftMargin = dp(12);
         hr.addView(rl, rlp);
-        hero.addView(hr, lp(MATCH, WRAP, 12));
+        hero.addView(hr, lp(MATCH, WRAP, 0));
         if (fs.length > 0) {
             LinearLayout b = hbox();
             b.setGravity(Gravity.CENTER);
@@ -3432,7 +3467,14 @@ public class MainActivity extends Activity {
             th.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { play(f); } });
             press(th);
         }
-        row.addView(th, new LinearLayout.LayoutParams(dp(88), dp(88)));
+        final TextView dur = t("", 11, 0xFFFFFFFF, 1);
+        dur.setPadding(dp(6), dp(1), dp(6), dp(2));
+        dur.setBackground(shape(0xB0000000, 8));
+        dur.setVisibility(View.GONE);
+        FrameLayout.LayoutParams dl = new FrameLayout.LayoutParams(WRAP, WRAP, Gravity.BOTTOM | Gravity.END);
+        dl.setMargins(0, 0, dp(5), dp(5));
+        th.addView(dur, dl);
+        row.addView(th, new LinearLayout.LayoutParams(dp(112), dp(88)));
 
         LinearLayout info = column();
         TextView name = t(f.getName(), 15, Theme.TXT, 1);
@@ -3466,7 +3508,9 @@ public class MainActivity extends Activity {
                     if (!sync[0] && !Cfg.lowEnd(MainActivity.this)) { iv.setAlpha(0f); iv.animate().alpha(1f).setStartDelay(0).setDuration(240).start(); }
                 }
                 String sc = Media.spec(i);
-                m1.setText(Media.time(i.dur / 1000) + (sc.length() > 0 ? " · " + sc : ""));
+                dur.setText(Media.time(i.dur / 1000));
+                dur.setVisibility(View.VISIBLE);
+                m1.setText(sc);
             }
         });
 
@@ -3497,15 +3541,34 @@ public class MainActivity extends Activity {
             th.setOnClickListener(tg);
             return card;
         }
+        // tocar la tarjeta o la miniatura reproduce; abajo, cada acción con su nombre
+        card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { play(f); } });
         LinearLayout acts = hbox();
-        acts.addView(actBtn(IconView.PLAY, Theme.PRI, Theme.ON_PRI, new View.OnClickListener() { public void onClick(View v) { play(f); } }), actLp(false));
-        acts.addView(actBtn(IconView.IMAGE, Theme.SURF3, Theme.TXT, new View.OnClickListener() { public void onClick(View v) { export(f); } }), actLp(true));
-        acts.addView(actBtn(IconView.SHARE, Theme.SURF3, Theme.TXT, new View.OnClickListener() { public void onClick(View v) { share(f); } }), actLp(true));
-        acts.addView(actBtn(IconView.CUT, Theme.SURF3, Theme.TXT, new View.OnClickListener() { public void onClick(View v) { trim(f); } }), actLp(true));
-        acts.addView(actBtn(IconView.EDIT, Theme.SURF3, Theme.TXT, new View.OnClickListener() { public void onClick(View v) { rename(f); } }), actLp(true));
-        acts.addView(actBtn(IconView.TRASH, Theme.SURF3, Theme.REC_SOFT, new View.OnClickListener() { public void onClick(View v) { confirmDelete(f); } }), actLp(true));
+        actLbl(acts, IconView.IMAGE, "Galería", Theme.TXT, new View.OnClickListener() { public void onClick(View v) { export(f); } });
+        actLbl(acts, IconView.SHARE, "Compartir", Theme.TXT, new View.OnClickListener() { public void onClick(View v) { share(f); } });
+        actLbl(acts, IconView.CUT, "Recortar", Theme.TXT, new View.OnClickListener() { public void onClick(View v) { trim(f); } });
+        actLbl(acts, IconView.EDIT, "Renombrar", Theme.TXT, new View.OnClickListener() { public void onClick(View v) { rename(f); } });
+        actLbl(acts, IconView.TRASH, "Borrar", Theme.REC_SOFT, new View.OnClickListener() { public void onClick(View v) { confirmDelete(f); } });
         card.addView(acts, lp(MATCH, WRAP, 12));
         return card;
+    }
+
+    void actLbl(LinearLayout row, int ic, String label, int color, View.OnClickListener l) {
+        LinearLayout b = column();
+        b.setGravity(Gravity.CENTER);
+        b.setPadding(0, dp(8), 0, dp(6));
+        b.setBackground(rip(Theme.SURF3, 16));
+        b.addView(icon(ic, 20, color));
+        TextView tv = t(label, 10, color, 1);
+        tv.setSingleLine(true);
+        tv.setEllipsize(TextUtils.TruncateAt.END);
+        tv.setGravity(Gravity.CENTER);
+        b.addView(tv, lp(MATCH, WRAP, 3));
+        b.setOnClickListener(l);
+        press(b);
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, WRAP, 1);
+        if (row.getChildCount() > 0) p.leftMargin = dp(6);
+        row.addView(b, p);
     }
 
     LinearLayout.LayoutParams actLp(boolean margin) {
@@ -3642,7 +3705,7 @@ public class MainActivity extends Activity {
             Intent i = new Intent(Intent.ACTION_SEND);
             i.setType("video/mp4");
             attachUri(i, f);
-            startActivity(Intent.createChooser(i, "Enviar grabación"));
+            startActivity(Intent.createChooser(i, L.tr("Enviar grabación")));
         } catch (Exception e) { toast("No se pudo compartir"); }
     }
 
@@ -3760,14 +3823,181 @@ public class MainActivity extends Activity {
 
     // ---------- pagina AJUSTES ----------
 
+    // ---------- licencia ----------
+    static final String LICENSE_DEED = "https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es";
+    static final String LICENSE_FULL = "https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.";
+    Dialog licDlg;
+
+    static final int LIC_OK = 0xFF43A866, LIC_NO = 0xFFE5534B, LIC_WARN = 0xFFE0A030;
+
+    /** Tarjeta con titulo de color; devuelve la tarjeta para llenarla con filas. */
+    LinearLayout licCard(LinearLayout list, String title, int accent) {
+        LinearLayout card = vbox(16);
+        card.setBackground(cardBg(Theme.SURF2, 22));
+        card.addView(t(title, 15, accent, 1));
+        list.addView(card, lp(MATCH, WRAP, 12));
+        return card;
+    }
+
+    /** Fila con marca de color (visto / cruz / punto) y texto con sangria. Un solo TextView, sin pesos. */
+    void licRow(LinearLayout card, String mark, int color, String text) {
+        android.text.SpannableString sp = new android.text.SpannableString(mark + "  " + L.tr(text));
+        sp.setSpan(new android.text.style.ForegroundColorSpan(color), 0, mark.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        sp.setSpan(new android.text.style.LeadingMarginSpan.Standard(0, dp(18)), 0, sp.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        TextView tv = t("", 13, Theme.TXT, 0);
+        tv.setText(sp);
+        card.addView(tv, lp(MATCH, WRAP, 9));
+    }
+
+    /** Pregunta frecuente: pregunta en negrita y respuesta debajo. */
+    void licQA(LinearLayout card, String q, String a) {
+        card.addView(t(q, 13, Theme.TXT, 1), lp(MATCH, WRAP, 12));
+        card.addView(t(a, 12, Theme.TXT2, 0), lp(MATCH, WRAP, 3));
+    }
+
+    void showLicense() {
+        if (licDlg != null) return;
+        final Dialog d = new Dialog(this);
+        d.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        licDlg = d;
+        d.setOnDismissListener(new DialogInterface.OnDismissListener() {
+            public void onDismiss(DialogInterface x) { licDlg = null; }
+        });
+        final LinearLayout box = column();
+        box.setBackground(cardBg(Theme.SURF3, 32));
+        if (Build.VERSION.SDK_INT >= 21) {
+            box.setClipToOutline(true);
+            box.setOutlineProvider(new ViewOutlineProvider() {
+                @Override public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dp(32)); }
+            });
+        }
+        LinearLayout head = column();
+        head.setPadding(dp(22), dp(20), dp(22), dp(18));
+        head.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[]{Theme.mix(Theme.PRI_C, Theme.PRI, 0.45f), Theme.PRI_C, Theme.mix(Theme.PRI_C, Theme.BG, 0.5f)}));
+        LinearLayout tag = hbox();
+        tag.setPadding(dp(10), dp(5), dp(12), dp(5));
+        tag.setBackground(shape(Theme.ON_PRI_C, 14));
+        tag.addView(icon(IconView.INFO, 13, Theme.PRI_C));
+        TextView tg = t("LICENCIA", 11, Theme.PRI_C, 1);
+        if (Build.VERSION.SDK_INT >= 21) tg.setLetterSpacing(0.08f);
+        LinearLayout.LayoutParams tgp = new LinearLayout.LayoutParams(WRAP, WRAP);
+        tgp.leftMargin = dp(6);
+        tag.addView(tg, tgp);
+        head.addView(tag, new LinearLayout.LayoutParams(WRAP, WRAP));
+        head.addView(t("Licencia de RecLite", 26, Theme.ON_PRI_C, 1), lp(WRAP, WRAP, 12));
+        TextView sub = t("CC BY-NC-ND 4.0 · Código visible, con créditos, sin uso comercial y sin cambios", 13, Theme.ON_PRI_C, 0);
+        sub.setAlpha(0.85f);
+        head.addView(sub, lp(MATCH, WRAP, 4));
+        box.addView(head, new LinearLayout.LayoutParams(MATCH, WRAP));
+
+        LinearLayout list = column();
+        list.setPadding(dp(16), dp(4), dp(16), dp(12));
+
+        // resumen
+        LinearLayout res = licCard(list, "Resumen", Theme.PRI);
+        res.addView(t("RecLite © 2026 Victordelaxx33", 14, Theme.TXT, 1), lp(MATCH, WRAP, 8));
+        res.addView(t("Esta aplicación y su código fuente se publican bajo la licencia Creative Commons Atribución-NoComercial-SinDerivadas 4.0 Internacional (CC BY-NC-ND 4.0). En pocas palabras: el código es visible y se puede compartir tal cual, siempre con créditos, pero nadie puede venderlo, ganar dinero con él ni publicar versiones modificadas.", 13, Theme.TXT2, 0), lp(MATCH, WRAP, 6));
+        FlowLayout chips = new FlowLayout(this, dp(8), dp(8));
+        chips.addView(chipTxt("Atribución", Theme.ON_PRI_C, Theme.PRI_C));
+        chips.addView(chipTxt("No comercial", Theme.ON_PRI_C, Theme.PRI_C));
+        chips.addView(chipTxt("Sin derivadas", Theme.ON_PRI_C, Theme.PRI_C));
+        res.addView(chips, lp(MATCH, WRAP, 12));
+
+        // si se puede
+        LinearLayout yes = licCard(list, "Lo que SÍ puedes hacer", LIC_OK);
+        licRow(yes, "\u2713", LIC_OK, "Descargar, instalar y usar RecLite gratis, sin límites, para uso personal.");
+        licRow(yes, "\u2713", LIC_OK, "Grabar tu pantalla y publicar tus videos y capturas donde quieras, incluso en canales monetizados. Lo que grabas es tuyo: la licencia no se aplica a él.");
+        licRow(yes, "\u2713", LIC_OK, "Leer, estudiar y aprender del código fuente.");
+        licRow(yes, "\u2713", LIC_OK, "Copiar y compartir el código o el APK original, sin cambios, de forma gratuita y con créditos.");
+        licRow(yes, "\u2713", LIC_OK, "Recomendar, mencionar y hacer reseñas o videos sobre RecLite.");
+        licRow(yes, "\u2713", LIC_OK, "Hacer cambios solo para ti, en tu propio teléfono, siempre que no los compartas con nadie.");
+
+        // debes
+        LinearLayout must = licCard(list, "Lo que DEBES hacer al compartirla", Theme.PRI);
+        licRow(must, "\u2022", Theme.PRI, "Dar crédito a Victordelaxx33 como autor.");
+        licRow(must, "\u2022", Theme.PRI, "Incluir el enlace a la licencia (creativecommons.org/licenses/by-nc-nd/4.0) y conservar el archivo LICENSE y los avisos de copyright.");
+        licRow(must, "\u2022", Theme.PRI, "No dar a entender que el autor te apoya, te patrocina o participa en tu uso de la app.");
+
+        // no
+        LinearLayout no = licCard(list, "Lo que NO puedes hacer", LIC_NO);
+        licRow(no, "\u2715", LIC_NO, "Vender la app, el APK o el código, ni cobrar por descargarlos, instalarlos o recibir soporte.");
+        licRow(no, "\u2715", LIC_NO, "Ganar dinero con ellos de forma indirecta: anuncios, suscripciones, donaciones obligatorias, acortadores de enlaces o paquetes de pago.");
+        licRow(no, "\u2715", LIC_NO, "Modificar la app o el código y publicar o distribuir el resultado: mods, forks con cambios, APK editados o vueltos a firmar.");
+        licRow(no, "\u2715", LIC_NO, "Usar partes del código, del diseño o de los textos para crear otra app o proyecto que compartas.");
+        licRow(no, "\u2715", LIC_NO, "Quitar o cambiar los créditos, el nombre del autor o los avisos de licencia, ni decir que la obra es tuya.");
+        licRow(no, "\u2715", LIC_NO, "Traducirla o adaptarla para publicarla: una traducción también es una obra derivada.");
+
+        // faq
+        LinearLayout faq = licCard(list, "Preguntas frecuentes", Theme.PRI);
+        licQA(faq, "¿Puedo ganar dinero con videos grabados con RecLite?", "Sí. Tus videos son tuyos y puedes monetizarlos. Lo que no puedes es cobrar por la app en sí.");
+        licQA(faq, "¿Puedo usarla en mi trabajo, negocio o escuela?", "Si es solo para grabar tus propias pantallas, normalmente sí. Si la repartes o la integras en un producto o servicio de pago, es uso comercial. Ante la duda, pide permiso.");
+        licQA(faq, "¿Puedo subir una copia del código a mi GitHub?", "Puedes compartirla tal cual, con créditos y la licencia. Si le haces cambios, no puedes publicar esa versión.");
+        licQA(faq, "¿Puedo pedir un permiso especial?", "Sí. El autor puede dar permisos aparte, por escrito, para usos concretos (por ejemplo, una versión modificada o un uso comercial). Escríbele por TikTok @victor.delaxx33 o por GitHub.");
+        licQA(faq, "¿Qué pasa si no cumplo la licencia?", "Tus permisos terminan automáticamente. Si corriges el problema en un plazo de 30 días desde que lo descubres, se restablecen.");
+
+        // terceros
+        LinearLayout third = licCard(list, "Componentes de terceros", LIC_WARN);
+        licRow(third, "\u2022", LIC_WARN, "Fuente Nunito (carpeta assets/fonts): © The Nunito Project Authors, bajo la licencia SIL Open Font License 1.1. Esta fuente NO está bajo CC BY-NC-ND y conserva su propia licencia (openfontlicense.org).");
+        licRow(third, "\u2022", LIC_WARN, "RecLite no usa otras librerías externas: solo las funciones propias de Android.");
+        third.addView(t("Cada componente de terceros se rige por su propia licencia. La de RecLite solo cubre el código, diseño y textos creados por su autor.", 12, Theme.TXT2, 0), lp(MATCH, WRAP, 12));
+
+        // legal
+        LinearLayout legal = licCard(list, "Aviso legal", Theme.PRI);
+        legal.addView(t("La app se ofrece «tal cual», sin garantías de ningún tipo. El autor no se hace responsable de pérdidas de datos, fallos ni daños derivados de su uso. La licencia no concede derechos de marca ni de patente sobre el nombre «RecLite» ni su icono.", 12, Theme.TXT2, 0), lp(MATCH, WRAP, 8));
+        legal.addView(t("Este texto es un resumen sencillo y no sustituye al texto legal: si hay diferencias, manda el texto completo de la licencia (botón «Texto completo»).", 12, Theme.TXT2, 0), lp(MATCH, WRAP, 8));
+
+        ScrollView sv = new ScrollView(this) {
+            @Override protected void onMeasure(int w, int h) {
+                int max = (int) (getResources().getDisplayMetrics().heightPixels * 0.62f);
+                super.onMeasure(w, View.MeasureSpec.makeMeasureSpec(max, View.MeasureSpec.AT_MOST));
+            }
+        };
+        sv.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        sv.setVerticalScrollBarEnabled(false);
+        sv.addView(list, new ViewGroup.LayoutParams(MATCH, WRAP));
+        box.addView(sv, new LinearLayout.LayoutParams(MATCH, WRAP));
+
+        LinearLayout foot = hbox();
+        foot.setPadding(dp(18), dp(10), dp(18), dp(16));
+        foot.addView(newsBtn("Texto completo", false, new View.OnClickListener() {
+            public void onClick(View v) { openLink(LICENSE_FULL + (L.lang == 1 ? "en" : (L.lang == 2 ? "pt" : "es"))); }
+        }), new LinearLayout.LayoutParams(0, dp(44), 1));
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, dp(44), 1);
+        cp.leftMargin = dp(8);
+        foot.addView(newsBtn("Cerrar", true, new View.OnClickListener() {
+            public void onClick(View v) { d.dismiss(); }
+        }), cp);
+        box.addView(foot, new LinearLayout.LayoutParams(MATCH, WRAP));
+
+        d.setCancelable(true);
+        d.setCanceledOnTouchOutside(true);
+        d.setContentView(box);
+        Window w = d.getWindow();
+        w.setBackgroundDrawable(new ColorDrawable(0));
+        d.show();
+        w.setLayout((int) (getResources().getDisplayMetrics().widthPixels * 0.94f), WRAP);
+        box.setAlpha(0f);
+        box.setScaleX(0.92f);
+        box.setScaleY(0.92f);
+        box.animate().alpha(1f).scaleX(1f).scaleY(1f).setStartDelay(0).setDuration(240).setInterpolator(Theme.OUT).start();
+    }
+
     View buildSettings() {
         LinearLayout c = column();
 
         LinearLayout sum = vbox(20);
         sum.setBackground(cardBg(Theme.PRI_C, 28));
-        sum.addView(t("Tu configuración", 13, Theme.ON_PRI_C, 1));
-        tvSetEst = t("", 20, Theme.ON_PRI_C, 0);
+        LinearLayout sh = hbox();
+        sh.addView(icon(IconView.SETTINGS, 18, Theme.ON_PRI_C));
+        TextView shT = t("Tu configuración", 13, Theme.ON_PRI_C, 1);
+        shT.setPadding(dp(8), 0, 0, 0);
+        sh.addView(shT);
+        sum.addView(sh);
+        tvSetEst = t("", 30, Theme.ON_PRI_C, 1);
         sum.addView(tvSetEst, lp(MATCH, WRAP, 6));
+        flSet = new FlowLayout(this, dp(6), dp(6));
+        sum.addView(flSet, lp(MATCH, WRAP, 10));
         c.addView(sum, lp(MATCH, WRAP, 4));
         tvSetHint = t("", 13, Theme.ON_SEC_C, 0);
         tvSetHint.setPadding(dp(16), dp(12), dp(16), dp(12));
@@ -3780,7 +4010,7 @@ public class MainActivity extends Activity {
         addGroup(c, "Audio", new int[]{Cfg.AUD_I});
         addGroup(c, "Grabación", new int[]{Cfg.CNT_I, Cfg.LIM_I, Cfg.SIZ_I, Cfg.GAL_I, Cfg.PRO_I});
         addGroup(c, "Apariencia", new int[]{Cfg.THM_I, Cfg.MOD_I, Cfg.AMO_I});
-        c.addView(t("Bola flotante", 14, Theme.PRI, 1), lp(WRAP, WRAP, 22));
+        section(c, "Bola flotante", IconView.OVERLAY);
         ballBox = vbox(18);
         ballBox.setBackground(cardBg(Theme.SURF2, 24));
         fillBall(ballBox);
@@ -3791,37 +4021,21 @@ public class MainActivity extends Activity {
         addExtra(c);
 
         // ayuda
-        c.addView(t("Ayuda", 14, Theme.PRI, 1), lp(WRAP, WRAP, 22));
-        LinearLayout hp = hbox();
-        hp.setPadding(dp(16), dp(14), dp(16), dp(14));
-        hp.setBackground(rip(cardBg(Theme.SURF2, 24), 24, Theme.RIPPLE));
-        hp.addView(circle(IconView.HELP, 40, 22, Theme.SURF3, Theme.PRI));
-        LinearLayout ht = column();
-        ht.addView(t("Ver el tutorial otra vez", 16, Theme.TXT, 1));
-        ht.addView(t("Un repaso rápido de cómo se usa la app", 12, Theme.TXT2, 0));
-        LinearLayout.LayoutParams htp = new LinearLayout.LayoutParams(0, WRAP, 1);
-        htp.leftMargin = dp(12);
-        hp.addView(ht, htp);
-        hp.addView(icon(IconView.CHEVRON, 20, Theme.TXT2));
-        hp.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showTutorial(null); } });
-        press(hp);
-        c.addView(hp, lp(MATCH, WRAP, 8));
-
-        // soporte por correo
-        LinearLayout sup = hbox();
-        sup.setPadding(dp(16), dp(14), dp(16), dp(14));
-        sup.setBackground(rip(cardBg(Theme.SURF2, 24), 24, Theme.RIPPLE));
-        sup.addView(circle(IconView.MAIL, 40, 22, Theme.SURF3, Theme.PRI));
-        LinearLayout st = column();
-        st.addView(t("Soporte", 16, Theme.TXT, 1));
-        st.addView(t("Envíame un informe con tu problema o idea por correo", 12, Theme.TXT2, 0));
-        LinearLayout.LayoutParams stp = new LinearLayout.LayoutParams(0, WRAP, 1);
-        stp.leftMargin = dp(12);
-        sup.addView(st, stp);
-        sup.addView(icon(IconView.CHEVRON, 20, Theme.TXT2));
-        sup.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSupport(); } });
-        press(sup);
-        c.addView(sup, lp(MATCH, WRAP, 8));
+        section(c, "Ayuda", IconView.HELP);
+        LinearLayout help = column();
+        help.setBackground(cardBg(Theme.SURF2, 24));
+        help.addView(actionRow("Ver el tutorial otra vez", "Un repaso rápido de cómo se usa la app", IconView.HELP, new Runnable() {
+            public void run() { showTutorial(null); }
+        }));
+        divider(help);
+        help.addView(actionRow("Soporte", "Envíame un informe con tu problema o idea por correo", IconView.MAIL, new Runnable() {
+            public void run() { openSupport(); }
+        }));
+        divider(help);
+        help.addView(actionRow("Licencia", "CC BY-NC-ND 4.0 · Qué puedes y qué no puedes hacer con RecLite", IconView.INFO, new Runnable() {
+            public void run() { showLicense(); }
+        }));
+        c.addView(help, lp(MATCH, WRAP, 8));
 
         LinearLayout rs = hbox();
         rs.setGravity(Gravity.CENTER);
@@ -3852,9 +4066,16 @@ public class MainActivity extends Activity {
     // ---------- idioma, rescate, diagnóstico, prueba de rendimiento, batería ----------
 
     View actionCard(String title, String desc, int ic, final Runnable r) {
+        View v = actionRow(title, desc, ic, r);
+        v.setBackground(rip(cardBg(Theme.SURF2, 24), 24, Theme.RIPPLE));
+        return v;
+    }
+
+    /** Fila tocable sin tarjeta propia (va dentro de una tarjeta compartida). */
+    View actionRow(String title, String desc, int ic, final Runnable r) {
         LinearLayout hp = hbox();
         hp.setPadding(dp(16), dp(14), dp(16), dp(14));
-        hp.setBackground(rip(cardBg(Theme.SURF2, 24), 24, Theme.RIPPLE));
+        hp.setBackground(rip(0, 24));
         hp.addView(circle(ic, 40, 22, Theme.SURF3, Theme.PRI));
         LinearLayout ht = column();
         ht.addView(t(title, 16, Theme.TXT, 1));
@@ -3924,7 +4145,7 @@ public class MainActivity extends Activity {
     }
 
     void addExtra(LinearLayout c) {
-        c.addView(t("Idioma", 14, Theme.PRI, 1), lp(WRAP, WRAP, 22));
+        section(c, "Idioma", IconView.NEWS);
         LinearLayout lc = vbox(18);
         lc.setBackground(cardBg(Theme.SURF2, 24));
         lc.addView(t("Idioma", 17, Theme.TXT, 1));
@@ -3944,7 +4165,7 @@ public class MainActivity extends Activity {
         lc.addView(fl, lp(MATCH, WRAP, 14));
         c.addView(lc, lp(MATCH, WRAP, 8));
 
-        c.addView(t("Rendimiento y rescate", 14, Theme.PRI, 1), lp(WRAP, WRAP, 22));
+        section(c, "Rendimiento y rescate", IconView.BOLT);
 
         LinearLayout rc = vbox(18);
         rc.setBackground(cardBg(Theme.SURF2, 24));
@@ -4120,18 +4341,54 @@ public class MainActivity extends Activity {
         }
     }
 
+    void section(LinearLayout c, String name, int ic) {
+        LinearLayout h = hbox();
+        h.setPadding(dp(4), 0, 0, 0);
+        h.addView(icon(ic, 18, Theme.PRI));
+        TextView tv = t(name, 14, Theme.PRI, 1);
+        tv.setPadding(dp(8), 0, 0, 0);
+        h.addView(tv);
+        c.addView(h, lp(WRAP, WRAP, 22));
+    }
+
+    void divider(LinearLayout box) {
+        View v = new View(this);
+        v.setBackgroundColor((Theme.OUTLINE & 0x00FFFFFF) | 0x80000000);
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(MATCH, Math.max(1, dp(1)));
+        p.leftMargin = p.rightMargin = dp(4);
+        box.addView(v, p);
+    }
+
+    /** Título de un ajuste con su icono. */
+    View settingTitle(int k) {
+        // mismo orden que los índices de Cfg
+        final int[] ic = {IconView.RES, IconView.SPEED, IconView.IMAGE, IconView.VIDEO, IconView.MIC, IconView.TIMER, IconView.STOP,
+                IconView.LIBRARY, IconView.PALETTE, IconView.EYE, IconView.RESET, IconView.CHIP, IconView.STORAGE, IconView.BOLT, IconView.PALETTE};
+        LinearLayout h = hbox();
+        h.addView(icon(ic[k], 20, Theme.PRI));
+        TextView tv = t(Cfg.TITLES[k], 16, Theme.TXT, 1);
+        tv.setPadding(dp(10), 0, 0, 0);
+        h.addView(tv, new LinearLayout.LayoutParams(0, WRAP, 1));
+        return h;
+    }
+
     void addGroup(LinearLayout c, String name, int[] ks) {
-        c.addView(t(name, 14, Theme.PRI, 1), lp(WRAP, WRAP, 22));
+        section(c, name, name.equals("Video") ? IconView.VIDEO : name.equals("Audio") ? IconView.SPEAKER
+                : name.equals("Grabación") ? IconView.REC : IconView.PALETTE);
+        LinearLayout box = column();
+        box.setPadding(dp(16), dp(2), dp(16), dp(2));
+        box.setBackground(cardBg(Theme.SURF2, 24));
         for (int i = 0; i < ks.length; i++) {
             final int k = ks[i];
-            if (k == Cfg.THM_I) { c.addView(themeCard(), lp(MATCH, WRAP, 8)); continue; }
-            LinearLayout card = vbox(18);
-            card.setBackground(cardBg(Theme.SURF2, 24));
+            if (i > 0) divider(box);
+            if (k == Cfg.THM_I) { box.addView(themeCard()); continue; }
+            LinearLayout item = column();
+            item.setPadding(0, dp(16), 0, dp(16));
             if (k == Cfg.GAL_I || k == Cfg.AMO_I || k == Cfg.PRO_I) {
                 LinearLayout r = hbox();
                 LinearLayout tx = column();
-                tx.addView(t(Cfg.TITLES[k], 17, Theme.TXT, 1));
-                tx.addView(t(Cfg.DESCS[k], 13, Theme.TXT2, 0), lp(MATCH, WRAP, 3));
+                tx.addView(settingTitle(k));
+                tx.addView(t(Cfg.DESCS[k], 13, Theme.TXT2, 0), lp(MATCH, WRAP, 4));
                 LinearLayout.LayoutParams txp = new LinearLayout.LayoutParams(0, WRAP, 1);
                 txp.rightMargin = dp(14);
                 r.addView(tx, txp);
@@ -4141,16 +4398,17 @@ public class MainActivity extends Activity {
                         if (k == Cfg.AMO_I) fadeRecreate();
                     }
                 }));
-                card.addView(r);
+                item.addView(r);
             } else {
-                card.addView(t(Cfg.TITLES[k], 17, Theme.TXT, 1));
-                card.addView(t(Cfg.DESCS[k], 13, Theme.TXT2, 0), lp(MATCH, WRAP, 3));
+                item.addView(settingTitle(k));
+                item.addView(t(Cfg.DESCS[k], 13, Theme.TXT2, 0), lp(MATCH, WRAP, 4));
                 FlowLayout fl = new FlowLayout(this, dp(8), dp(8));
                 fillChips(fl, k, false);
-                card.addView(fl, lp(MATCH, WRAP, 14));
+                item.addView(fl, lp(MATCH, WRAP, 12));
             }
-            c.addView(card, lp(MATCH, WRAP, 8));
+            box.addView(item);
         }
+        c.addView(box, lp(MATCH, WRAP, 8));
     }
 
     void fillChips(final FlowLayout fl, final int k, boolean animate) {
@@ -4177,10 +4435,10 @@ public class MainActivity extends Activity {
     }
 
     View themeCard() {
-        LinearLayout card = vbox(18);
-        card.setBackground(cardBg(Theme.SURF2, 24));
-        card.addView(t(Cfg.TITLES[Cfg.THM_I], 17, Theme.TXT, 1));
-        card.addView(t(Cfg.DESCS[Cfg.THM_I], 13, Theme.TXT2, 0), lp(MATCH, WRAP, 3));
+        LinearLayout card = column();
+        card.setPadding(0, dp(16), 0, dp(16));
+        card.addView(settingTitle(Cfg.THM_I));
+        card.addView(t(Cfg.DESCS[Cfg.THM_I], 13, Theme.TXT2, 0), lp(MATCH, WRAP, 4));
         HorizontalScrollView hs = new HorizontalScrollView(this);
         hs.setHorizontalScrollBarEnabled(false);
         LinearLayout row = new LinearLayout(this);
@@ -4218,7 +4476,7 @@ public class MainActivity extends Activity {
     }
 
     void addPermCard(LinearLayout c) {
-        c.addView(t("Permisos", 14, Theme.PRI, 1), lp(WRAP, WRAP, 22));
+        section(c, "Permisos", IconView.CHECK);
         LinearLayout card = vbox(8);
         card.setBackground(cardBg(Theme.SURF2, 24));
         permRow(card, IconView.MIC, "Micrófono", "Obligatorio para grabar", hasAudio(), 0);
@@ -4258,7 +4516,15 @@ public class MainActivity extends Activity {
         card.setBackground(cardBg(Theme.SURF2, 24));
         card.addView(t("Tu equipo", 17, Theme.TXT, 1));
         card.addView(t("Lo que tu teléfono puede grabar de verdad", 13, Theme.TXT2, 0), lp(MATCH, WRAP, 3));
-        card.addView(t(Cfg.deviceReport(this), 13, Theme.TXT, 0), lp(MATCH, WRAP, 10));
+        for (String line : Cfg.deviceReport(this).split("\n")) {
+            line = L.tr(line);      // traducir antes de partir: las claves llevan los dos puntos
+            int cut = line.indexOf(": ");
+            divider(card);
+            ((LinearLayout.LayoutParams) card.getChildAt(card.getChildCount() - 1).getLayoutParams()).topMargin = dp(10);
+            if (cut < 0) { card.addView(t(line, 13, Theme.TXT, 0), lp(MATCH, WRAP, 8)); continue; }
+            card.addView(t(line.substring(0, cut), 12, Theme.PRI, 1), lp(MATCH, WRAP, 8));
+            card.addView(t(line.substring(cut + 2), 14, Theme.TXT, 0), lp(MATCH, WRAP, 1));
+        }
         TextView b = t("Prueba de rendimiento\nCrea un perfil personalizado para tu teléfono", 14, Theme.ON_PRI, 1);
         b.setGravity(Gravity.CENTER);
         b.setBackground(rip(Theme.PRI, 22));
@@ -4275,7 +4541,11 @@ public class MainActivity extends Activity {
             tvSetHint.setVisibility(hs == null ? View.GONE : View.VISIBLE);
         }
         if (tvSetEst == null) return;
-        tvSetEst.setText(Cfg.summary(this, sp) + " · " + (Cfg.BRM_V[Cfg.get(sp, Cfg.BRM_I)] > 0 ? Cfg.BRM[Cfg.get(sp, Cfg.BRM_I)] : "bitrate automático"));
+        String[] part = (Cfg.summary(this, sp) + " · " + (Cfg.BRM_V[Cfg.get(sp, Cfg.BRM_I)] > 0 ? Cfg.BRM[Cfg.get(sp, Cfg.BRM_I)] : "bitrate automático")).split(" · ");
+        tvSetEst.setText(part[0]);
+        if (flSet == null) return;
+        flSet.removeAllViews();
+        for (int i = 1; i < part.length; i++) flSet.addView(chipTxt(part[i], Theme.ON_PRI_C, Theme.mix(Theme.PRI_C, Theme.ON_PRI_C, 0.16f)));
     }
 
     // ---------- tutorial de bienvenida: permisos -> perfil -> audio -> tema -> listo ----------
@@ -4290,7 +4560,11 @@ public class MainActivity extends Activity {
         tutRoot.setClickable(true);
         if (Build.VERSION.SDK_INT >= 21) tutRoot.setElevation(dp(40));   // por encima de la barra inferior (que tiene elevación)
         if (navView != null) navView.setVisibility(View.INVISIBLE);
-        tutRoot.addView(new Ambient(this, Theme.PRI, Cfg.lowEnd(this) ? 5 : 9), new FrameLayout.LayoutParams(MATCH, MATCH));
+        // fondo con un degradado suave y quieto: se dibuja una sola vez (sin animaciones de fondo, menos CPU y RAM)
+        View glow = new View(this);
+        glow.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{(Theme.PRI & 0x00FFFFFF) | 0x26000000, Theme.PRI & 0x00FFFFFF}));
+        tutRoot.addView(glow, new FrameLayout.LayoutParams(MATCH, dp(280), Gravity.TOP));
 
         LinearLayout col = column();
         FrameLayout top = new FrameLayout(this);
@@ -4302,7 +4576,24 @@ public class MainActivity extends Activity {
         skip.setPadding(dp(20), dp(14), dp(20), dp(14));
         skip.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { endTutorial(); } });
         top.addView(skip, new FrameLayout.LayoutParams(WRAP, WRAP, Gravity.END | Gravity.CENTER_VERTICAL));
+        tutStep = t("", 13, Theme.PRI, 1);
+        top.addView(tutStep, new FrameLayout.LayoutParams(WRAP, WRAP, Gravity.CENTER));
         col.addView(top, new LinearLayout.LayoutParams(MATCH, WRAP));
+
+        // barra de progreso por tramos
+        LinearLayout dots = hbox();
+        dots.setPadding(dp(21), 0, dp(21), dp(6));
+        tutDots = new View[TUT_N];
+        for (int i = 0; i < TUT_N; i++) {
+            View dv = new View(this);
+            dv.setBackground(shape(Theme.OUTLINE, 3));
+            LinearLayout.LayoutParams dp1 = new LinearLayout.LayoutParams(0, dp(5), 1);
+            dp1.leftMargin = dp(3);
+            dp1.rightMargin = dp(3);
+            dots.addView(dv, dp1);
+            tutDots[i] = dv;
+        }
+        col.addView(dots, new LinearLayout.LayoutParams(MATCH, WRAP));
 
         tutBody = new FrameLayout(this);
         col.addView(tutBody, new LinearLayout.LayoutParams(MATCH, 0, 1));
@@ -4310,29 +4601,22 @@ public class MainActivity extends Activity {
         LinearLayout bottom = column();
         bottom.setGravity(Gravity.CENTER_HORIZONTAL);
         bottom.setPadding(0, dp(8), 0, dp(14));
-        LinearLayout dots = hbox();
-        dots.setGravity(Gravity.CENTER);
-        tutDots = new View[TUT_N];
-        for (int i = 0; i < TUT_N; i++) {
-            View dv = new View(this);
-            dv.setBackground(shape(Theme.OUTLINE, 4));
-            LinearLayout.LayoutParams dp1 = new LinearLayout.LayoutParams(dp(8), dp(8));
-            dp1.leftMargin = dp(4);
-            dp1.rightMargin = dp(4);
-            dots.addView(dv, dp1);
-            tutDots[i] = dv;
-        }
-        bottom.addView(dots);
         tutBtn = t("Siguiente", 16, Theme.ON_PRI, 1);
         tutBtn.setGravity(Gravity.CENTER);
-        tutBtn.setBackground(rip(Theme.PRI, 28));
+        GradientDrawable btnBg = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{Theme.PRI, Theme.mix(Theme.PRI, Theme.ON_PRI, 0.18f)});
+        btnBg.setCornerRadius(dp(28));
+        tutBtn.setBackground(rip(btnBg, 28, Theme.RIPPLE));
         tutBtn.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 if (tutIdx == 0 && missingPerms() > 0) tutPermAll(); else goTut(tutIdx + 1);
             }
         });
         press(tutBtn);
-        bottom.addView(tutBtn, lp(dp(260), dp(56), 16));
+        LinearLayout.LayoutParams btnP = lp(MATCH, dp(56), 8);
+        btnP.leftMargin = dp(24);
+        btnP.rightMargin = dp(24);
+        bottom.addView(tutBtn, btnP);
         tutLater = t("Ahora no", 14, Theme.TXT2, 1);
         tutLater.setPadding(dp(20), dp(10), dp(20), dp(10));
         tutLater.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { goTut(tutIdx + 1); } });
@@ -4347,10 +4631,6 @@ public class MainActivity extends Activity {
         }
         tutIdx = -1;
         goTut(Math.max(0, Math.min(start, TUT_N - 1)));
-    }
-
-    void stopBob() {
-        if (tutBob != null) { tutBob.cancel(); tutBob = null; }
     }
 
     void updTutBtn() {
@@ -4370,7 +4650,6 @@ public class MainActivity extends Activity {
         int n = tutBody.getChildCount();
         if (n > 0) old = tutBody.getChildAt(n - 1);
         while (tutBody.getChildCount() > 1) tutBody.removeViewAt(0);
-        stopBob();
         tutPermList = null;
         tutProfList = null;
         tutAudList = null;
@@ -4379,9 +4658,10 @@ public class MainActivity extends Activity {
         View nv = tutSlide(to);
         for (int i = 0; i < tutDots.length; i++) {
             boolean on = i == to;
-            ((GradientDrawable) tutDots[i].getBackground()).setColor(on ? Theme.PRI : Theme.OUTLINE);
-            animW(tutDots[i], dp(on ? 24 : 8));
+            ((GradientDrawable) tutDots[i].getBackground()).setColor(i <= to ? Theme.PRI : Theme.OUTLINE);
+            tutDots[i].setAlpha(on || i > to ? 1f : 0.55f);
         }
+        tutStep.setText(L.f("Paso %d de %d", to + 1, TUT_N));
         updTutBtn();
         final View o = old;
         if (o != null) {
@@ -4394,7 +4674,7 @@ public class MainActivity extends Activity {
         nv.animate().alpha(1f).translationX(0f).setStartDelay(o != null ? 120 : 0).setDuration(340).setInterpolator(Theme.OUT).start();
     }
 
-    /** Ilustración de cada paso: ondas suaves detrás + icono que rebota al entrar y luego flota. */
+    /** Ilustración de cada paso: dos halos quietos + disco con degradado. Solo anima la entrada. */
     FrameLayout tutIll(int box, int heroDp, int icType, boolean recBtn) {
         FrameLayout ill = new FrameLayout(this);
         View hero;
@@ -4402,30 +4682,36 @@ public class MainActivity extends Activity {
             hero = new RecButton(this);
             ill.addView(hero, new FrameLayout.LayoutParams(dp(heroDp), dp(heroDp), Gravity.CENTER));
         } else {
-            ill.addView(new Rings(this, Theme.PRI, 0.45f, 2), new FrameLayout.LayoutParams(dp(box), dp(box), Gravity.CENTER));
+            tutHalo(ill, box, 0x14);
+            tutHalo(ill, (box + heroDp) / 2, 0x24);
             if (icType == IconView.LOGO) {
                 hero = new IconView(this, IconView.LOGO, 0);
                 ill.addView(hero, new FrameLayout.LayoutParams(dp(heroDp), dp(heroDp), Gravity.CENTER));
             } else {
                 FrameLayout disc = new FrameLayout(this);
-                disc.setBackground(shape(Theme.PRI_C, heroDp / 2));
-                disc.addView(new IconView(this, icType, Theme.ON_PRI_C), new FrameLayout.LayoutParams(dp(heroDp / 2), dp(heroDp / 2), Gravity.CENTER));
+                GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                        new int[]{Theme.PRI, Theme.mix(Theme.PRI, Theme.PRI_C, 0.55f)});
+                g.setCornerRadius(dp(heroDp * 3 / 8));
+                disc.setBackground(g);
+                disc.addView(new IconView(this, icType, Theme.ON_PRI), new FrameLayout.LayoutParams(dp(heroDp / 2), dp(heroDp / 2), Gravity.CENTER));
                 hero = disc;
                 ill.addView(disc, new FrameLayout.LayoutParams(dp(heroDp), dp(heroDp), Gravity.CENTER));
             }
         }
-        hero.setScaleX(0.55f);
-        hero.setScaleY(0.55f);
-        hero.setRotation(-14f);
-        hero.animate().scaleX(1f).scaleY(1f).rotation(0f).setStartDelay(200).setDuration(610).setInterpolator(Theme.OUT).start();
-        tutBob = ObjectAnimator.ofFloat(hero, "translationY", 0f, -dp(7));
-        tutBob.setDuration(1600);
-        tutBob.setRepeatCount(ValueAnimator.INFINITE);
-        tutBob.setRepeatMode(ValueAnimator.REVERSE);
-        tutBob.setStartDelay(800);
-        tutBob.start();
+        hero.setScaleX(0.7f);
+        hero.setScaleY(0.7f);
+        hero.animate().scaleX(1f).scaleY(1f).setStartDelay(180).setDuration(420).setInterpolator(Theme.OUT).start();
         ill.setLayoutParams(new LinearLayout.LayoutParams(dp(box), dp(box)));
         return ill;
+    }
+
+    void tutHalo(FrameLayout ill, int size, int alpha) {
+        View v = new View(this);
+        GradientDrawable g = new GradientDrawable();
+        g.setShape(GradientDrawable.OVAL);
+        g.setColor((Theme.PRI & 0x00FFFFFF) | (alpha << 24));
+        v.setBackground(g);
+        ill.addView(v, new FrameLayout.LayoutParams(dp(size), dp(size), Gravity.CENTER));
     }
 
     void tutText(LinearLayout l, String title, String desc) {
@@ -4459,8 +4745,7 @@ public class MainActivity extends Activity {
         if (i == 0) {
             l.addView(tutIll(150, 76, IconView.LOGO, false));
             tutText(l, "Primero, los permisos", "Son obligatorios: sin todos los permisos no se puede grabar. Acéptalos de una vez.");
-            tutPermList = vbox(8);
-            tutPermList.setBackground(cardBg(Theme.SURF2, 24));
+            tutPermList = column();
             l.addView(tutPermList, lp(MATCH, WRAP, 16));
             fillTutPerms();
         } else if (i == 1) {
@@ -4523,7 +4808,8 @@ public class MainActivity extends Activity {
 
     void tutPermRow(int ic, String name, String desc, boolean ok, final int which) {
         LinearLayout r = hbox();
-        r.setPadding(dp(8), dp(8), dp(8), dp(8));
+        r.setPadding(dp(14), dp(12), dp(14), dp(12));
+        r.setBackground(cardBg(Theme.SURF2, 20));
         r.addView(circle(ic, 40, 20, ok ? Theme.PRI_C : Theme.SURF3, ok ? Theme.ON_PRI_C : Theme.PRI));
         LinearLayout tx = column();
         tx.addView(t(name, 15, Theme.TXT, 1));
@@ -4542,7 +4828,7 @@ public class MainActivity extends Activity {
             press(bt);
             r.addView(bt, new LinearLayout.LayoutParams(WRAP, dp(36)));
         }
-        tutPermList.addView(r);
+        tutPermList.addView(r, lp(MATCH, WRAP, tutPermList.getChildCount() == 0 ? 0 : 8));
     }
 
     /** "Permitir todo": primero los permisos normales de golpe y luego "Mostrar sobre otras apps". */
@@ -4777,7 +5063,6 @@ public class MainActivity extends Activity {
     void endTutorial() {
         if (tutRoot == null) return;
         sp.edit().putBoolean("tut_done", true).apply();
-        stopBob();
         final FrameLayout tr = tutRoot;
         final Runnable after = tutAfter;
         tutRoot = null;

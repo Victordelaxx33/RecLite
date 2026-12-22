@@ -1,3 +1,8 @@
+/*
+ * RecLite - Copyright (c) 2026 Victordelaxx33
+ * Licencia CC BY-NC-ND 4.0 (atribucion, sin uso comercial, sin obras derivadas).
+ * Ver el archivo LICENSE o https://creativecommons.org/licenses/by-nc-nd/4.0/
+ */
 package com.leo.grabapantalla;
 
 import android.animation.ArgbEvaluator;
@@ -235,7 +240,7 @@ public class FloatService extends Service {
 
     void mkChannel() {
         if (Build.VERSION.SDK_INT < 26) return;
-        NotificationChannel c = new NotificationChannel(CH, "Bola flotante", NotificationManager.IMPORTANCE_MIN);
+        NotificationChannel c = new NotificationChannel(CH, L.tr("Bola flotante"), NotificationManager.IMPORTANCE_MIN);
         c.setShowBadge(false);
         ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).createNotificationChannel(c);
     }
@@ -478,6 +483,9 @@ public class FloatService extends Service {
     }
 
     void stopBall() {
+        framePending = false;
+        try { android.view.Choreographer.getInstance().removeFrameCallback(dragFrame); } catch (Throwable e) {}
+        boostUi(false);
         h.removeCallbacks(tick);
         h.removeCallbacks(autoClose);
         if (root != null) {
@@ -671,6 +679,45 @@ public class FloatService extends Service {
 
     // ---------- arrastrar ----------
 
+    // El dedo manda ~120-240 eventos por segundo, pero la pantalla solo dibuja 60-120 cuadros: mandar una orden al sistema por cada
+    // evento llenaba la cola (input lag). Ahora se guarda la última posición y se manda UNA sola vez por cuadro, justo antes de dibujarlo.
+    boolean framePending;
+    int prevPrio = Integer.MIN_VALUE;
+    final android.view.Choreographer.FrameCallback dragFrame = new android.view.Choreographer.FrameCallback() {
+        public void doFrame(long nanos) { framePending = false; updRoot(); }
+    };
+
+    void schedUpd() {
+        if (framePending) return;
+        framePending = true;
+        try { android.view.Choreographer.getInstance().postFrameCallback(dragFrame); }
+        catch (Throwable e) { framePending = false; updRoot(); }
+    }
+
+    /** Manda ya la posición pendiente (al soltar, al cerrar). */
+    void flushUpd() {
+        if (!framePending) return;
+        framePending = false;
+        try { android.view.Choreographer.getInstance().removeFrameCallback(dragFrame); } catch (Throwable e) {}
+        updRoot();
+    }
+
+    /** Mientras el dedo está sobre la bola, el hilo de la pantalla pasa por delante del codificador de video en el reparto de CPU (se devuelve al soltar). */
+    void boostUi(boolean on) {
+        try {
+            if (on) {
+                if (prevPrio == Integer.MIN_VALUE) {
+                    prevPrio = android.os.Process.getThreadPriority(android.os.Process.myTid());
+                    if (prevPrio > android.os.Process.THREAD_PRIORITY_DISPLAY) android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_DISPLAY);
+                    else prevPrio = Integer.MIN_VALUE;
+                }
+            } else if (prevPrio != Integer.MIN_VALUE) {
+                android.os.Process.setThreadPriority(prevPrio);
+                prevPrio = Integer.MIN_VALUE;
+            }
+        } catch (Throwable e) { prevPrio = Integer.MIN_VALUE; }
+    }
+
     View.OnTouchListener dragger() {
         return new View.OnTouchListener() {
             float dx, dy;
@@ -680,6 +727,7 @@ public class FloatService extends Service {
                 switch (e.getActionMasked()) {
                     case MotionEvent.ACTION_DOWN:
                         touching = true;
+                        boostUi(true);
                         lastTouch = SystemClock.elapsedRealtime();
                         dx = e.getRawX(); dy = e.getRawY(); moved = false;
                         v.animate().scaleX(0.94f).scaleY(0.94f).setDuration(90).setInterpolator(Theme.OUT).start();
@@ -698,13 +746,16 @@ public class FloatService extends Service {
                             int nx = Math.max(insL - BALL / 2, Math.min(sx + (int) mx, sw - insR - BALL / 2));
                             int ny = clampY(sy + (int) my);
                             // sin cambio de posición no se molesta al sistema (cada updateViewLayout es una llamada entre procesos)
-                            if (nx != lp.x || ny != lp.y) { lp.x = nx; by = ny; lp.y = ny; byFrac = fracOf(by); updRoot(); }
+                            // (y las que sí hay se juntan: una sola por cuadro de pantalla, ver dragFrame)
+                            if (nx != lp.x || ny != lp.y) { lp.x = nx; by = ny; lp.y = ny; byFrac = fracOf(by); schedUpd(); }
                         }
                         return true;
                     }
                     case MotionEvent.ACTION_UP:
                     case MotionEvent.ACTION_CANCEL:
                         touching = false;
+                        boostUi(false);
+                        flushUpd();
                         lastTouch = SystemClock.elapsedRealtime();
                         v.animate().scaleX(1f).scaleY(1f).setDuration(220).setInterpolator(Theme.OUT).start();
                         if (moved) snap();
@@ -916,7 +967,7 @@ public class FloatService extends Service {
             String tx = fmt(RecorderService.secs);
             float tsz = tx.length() > 5 ? 7.5f : 9f;
             if (tsz != timerSz) { timerSz = tsz; timer.setTextSize(tsz); }     // cambiar el tamaño fuerza una medición: solo si de verdad cambió
-            if (!tx.contentEquals(timer.getText())) timer.setText(tx);
+            if (!touching && !tx.contentEquals(timer.getText())) timer.setText(tx);     // con el dedo encima no se redibuja la ventana: se actualiza al soltar
         }
         if (s == lastState) return;
         lastState = s;

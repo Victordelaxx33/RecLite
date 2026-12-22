@@ -1,3 +1,8 @@
+/*
+ * RecLite - Copyright (c) 2026 Victordelaxx33
+ * Licencia CC BY-NC-ND 4.0 (atribucion, sin uso comercial, sin obras derivadas).
+ * Ver el archivo LICENSE o https://creativecommons.org/licenses/by-nc-nd/4.0/
+ */
 package com.leo.grabapantalla;
 
 import android.app.Activity;
@@ -152,8 +157,8 @@ public class VideoPlayer {
         // ----- barra inferior: tiempo, progreso, velocidad
         LinearLayout bot = new LinearLayout(act);
         bot.setOrientation(LinearLayout.VERTICAL);
-        bot.setBackground(new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, new int[]{0xC0000000, 0}));
-        bot.setPadding(dp(16), dp(36), dp(16), dp(24));
+        bot.setBackground(shape(0xB0000000, 24));     // panel redondeado
+        bot.setPadding(dp(14), dp(8), dp(14), dp(12));
 
         LinearLayout row = new LinearLayout(act);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -171,13 +176,15 @@ public class VideoPlayer {
         tvSpeed = text(SPEED_TXT[speedIdx], 13, 0xFFFFFFFF, true);
         tvSpeed.setGravity(Gravity.CENTER);
         tvSpeed.setPadding(dp(16), 0, dp(16), 0);
-        tvSpeed.setBackground(shape(0x66000000, 18));
+        tvSpeed.setBackground(shape(0x33FFFFFF, 18));
         tvSpeed.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { cycleSpeed(); } });
         LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-2, dp(36));
         sp.gravity = Gravity.END;
         sp.topMargin = dp(4);
         bot.addView(tvSpeed, sp);
-        ctl.addView(bot, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
+        FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
+        blp.setMargins(dp(12), 0, dp(12), dp(20));
+        ctl.addView(bot, blp);
 
         sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             public void onProgressChanged(SeekBar s, int v, boolean user) {
