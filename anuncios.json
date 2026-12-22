@@ -3,23 +3,48 @@
     {
       "id": "bienvenida-encuesta-1",
       "activo": true,
+      "fecha": "22/12/2026",
+      "prioridad": 0,
+      "omitible": true,
+      "animacion": true,
+      "multiple": true,
+      "comentario": true,
       "tipo": "encuesta",
       "estilo": "hoja",
       "repetir": "una_vez",
-      "fecha": "22/12/2026",
-      "omitible": true,
-      "animacion": true,
-      "titulo": {"es": "¿Qué quieres en RecLite?", "en": "What do you want in RecLite?", "pt": "O que você quer no RecLite?"},
-      "mensaje": {"es": "Ahora puedes enterarte de las novedades aquí mismo. Ayúdame a elegir qué viene después.", "en": "You can now get news right here. Help me choose what comes next.", "pt": "Agora você pode ver as novidades aqui mesmo. Me ajude a escolher o que vem depois."},
-      "pregunta": {"es": "Elige lo que más te gustaría", "en": "Pick what you'd like most", "pt": "Escolha o que você mais gostaria"},
+      "envio": "correo",
+      "titulo": {
+        "es": "¿Qué quieres en RecLite?",
+        "en": "What do you want in RecLite?",
+        "pt": "O que você quer no RecLite?"
+      },
+      "mensaje": {
+        "es": "Ahora puedes enterarte de las novedades aquí mismo. Ayúdame a elegir qué viene después.",
+        "en": "You can now get news right here. Help me choose what comes next.",
+        "pt": "Agora você pode ver as novidades aqui mesmo. Me ajude a escolher o que vem depois."
+      },
+      "pregunta": {
+        "es": "Elige lo que más te gustaría",
+        "en": "Pick what you'd like most",
+        "pt": "Escolha o que você mais gostaria"
+      },
       "opciones": [
-        {"es": "Mejor editor de video", "en": "Better video editor", "pt": "Editor de vídeo melhor"},
-        {"es": "Más temas y colores", "en": "More themes and colors", "pt": "Mais temas e cores"},
-        {"es": "Menos consumo en juegos", "en": "Lighter while gaming", "pt": "Menos consumo em jogos"}
-      ],
-      "multiple": true,
-      "comentario": true,
-      "envio": "correo"
+        {
+          "es": "Mejor editor de video",
+          "en": "Better video editor",
+          "pt": "Editor de vídeo melhor"
+        },
+        {
+          "es": "Más temas y colores",
+          "en": "More themes and colors",
+          "pt": "Mais temas e cores"
+        },
+        {
+          "es": "Menos consumo en juegos",
+          "en": "Lighter while gaming",
+          "pt": "Menos consumo em jogos"
+        }
+      ]
     }
   ]
 }
