@@ -7,9 +7,9 @@
       "prioridad": 1,
       "omitible": false,
       "animacion": true,
-      "tipo": "importante",
-      "estilo": "completo",
-      "icono": "rayo",
+      "tipo": "cierre",
+      "estilo": "centro",
+      "icono": "cerrar",
       "repetir": "siempre",
       "imagen": "https://youtu.be/IcjuLVOEjR8?si=OMHg3TFJCtMbqFfy",
       "enlace": "https://youtu.be/IcjuLVOEjR8?si=OMHg3TFJCtMbqFfy",
@@ -25,6 +25,7 @@
         "en": "You can now get news right here. Help me choose what comes next.",
         "pt": "Agora você pode ver as novidades aqui mesmo. Me ajude a escolher o que vem depois."
       },
+      "omitir_texto": "Bfbfb",
       "puntos": [
         "Hehdjdbdvdbd",
         "Deekeieedjene",
