@@ -682,3 +682,20 @@ Básica	Basic	Básica
 Media	Mid	Média
 Alta	High	Alta
 Premium	Premium	Premium
+Anuncios	Announcements	Anúncios
+Buscando anuncios…	Looking for announcements…	Procurando anúncios…
+Avisos del creador de RecLite	Messages from the creator of RecLite	Avisos do criador do RecLite
+Sin conexión: se muestran los guardados	Offline: showing saved ones	Sem conexão: mostrando os salvos
+Por ahora no hay anuncios.	No announcements for now.	Por enquanto não há anúncios.
+Encuesta	Poll	Enquete
+Importante	Important	Importante
+Aviso de cierre	Shutdown notice	Aviso de encerramento
+Novedad	News	Novidade
+Omitir	Skip	Pular
+Enviar respuesta	Send answer	Enviar resposta
+Puedes elegir varias	You can pick more than one	Você pode escolher várias
+Escribe aquí qué te gustaría ver	Write here what you'd like to see	Escreva aqui o que você gostaria de ver
+Ya respondiste esta encuesta. ¡Gracias!	You already answered this poll. Thanks!	Você já respondeu esta enquete. Obrigado!
+Elige una opción o escribe tu idea	Pick an option or write your idea	Escolha uma opção ou escreva sua ideia
+Confirma el envío para que llegue tu respuesta	Confirm sending so your answer arrives	Confirme o envio para sua resposta chegar
+No se pudo abrir la app para enviar	Couldn't open the app to send	Não foi possível abrir o app para enviar

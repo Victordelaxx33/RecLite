@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RecLite · Panel de anuncios</title>
+<style>
+:root{--bg:#141218;--s1:#1d1b20;--s2:#2b2930;--s3:#36343b;--pri:#d0bcff;--onpri:#381e72;--pric:#4f378b;--txt:#e6e0e9;--txt2:#cac4d0;--line:#49454f;--ac:#d0bcff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 Nunito,system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:16px 16px 60px}
+h1{font-size:23px;margin:8px 0 2px} h2{font-size:17px;margin:0 0 6px}
+small,.hint{color:var(--txt2);font-size:13px}
+section{background:var(--s1);border-radius:22px;padding:16px;margin-top:14px}
+label{display:block;font-size:13px;color:var(--txt2);margin:10px 0 4px}
+input,select,textarea{width:100%;background:var(--s2);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:11px 13px;font:inherit}
+textarea{min-height:76px;resize:vertical}
+input[type=color]{height:44px;padding:4px}
+input[type=checkbox]{width:auto;margin-right:8px}
+.check{display:flex;align-items:center;color:var(--txt);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button,a.btn{display:inline-block;border:0;border-radius:24px;padding:11px 18px;background:var(--s3);color:var(--txt);font:600 14px inherit;font-family:inherit;cursor:pointer;text-decoration:none;text-align:center}
+.pri{background:var(--pri);color:var(--onpri)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.item{display:flex;align-items:center;gap:8px;background:var(--s2);border-radius:16px;padding:10px 12px;margin-top:8px}
+.item b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item button{padding:6px 12px}
+details summary{cursor:pointer;color:var(--pri);margin-top:12px}
+#prev{background:var(--s3);border-radius:28px;overflow:hidden}
+#phead{padding:20px;background:color-mix(in srgb,var(--ac) 24%,var(--s3))}
+#ptag{display:inline-block;background:var(--ac);color:#14121a;border-radius:12px;padding:3px 10px;font-size:11px;font-weight:700}
+#ptit{font-size:22px;font-weight:700;margin-top:10px;overflow-wrap:anywhere}
+#pbody{padding:8px 20px 18px;overflow-wrap:anywhere;white-space:pre-line}
+#pbody img{max-width:100%;border-radius:14px}
+.po{background:var(--s2);border-radius:16px;padding:10px 14px;margin-top:8px}
+.pb{background:var(--ac);color:#14121a;border-radius:24px;padding:11px;text-align:center;font-weight:700;margin-top:10px}
+#msg{position:fixed;left:16px;right:16px;bottom:16px;max-width:588px;margin:auto;background:var(--pric);border-radius:16px;padding:12px 16px;display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>📣 Panel de anuncios</h1>
+<small>Crea el anuncio, guárdalo en la lista y súbelo a GitHub. A los usuarios les sale al abrir RecLite.</small>
+
+<section>
+<h2>Anuncios publicados</h2>
+<div id="list"></div>
+<div class="row"><button id="new">＋ Nuevo</button><button id="reload">↻ Cargar de GitHub</button></div>
+</section>
+
+<section id="form">
+<h2>Editar anuncio</h2>
+<div class="two">
+<div><label>Tipo</label><select id="tipo"><option value="novedad">Novedad</option><option value="importante">Importante</option><option value="encuesta">Encuesta</option><option value="cierre">Cierre</option></select></div>
+<div><label>Forma de la ventana</label><select id="estilo"><option value="hoja">Hoja desde abajo</option><option value="centro">Centrada</option><option value="completo">Pantalla completa</option></select></div>
+</div>
+<label>Título *</label><input id="titulo" maxlength="80">
+<label>Mensaje</label><textarea id="mensaje"></textarea>
+<label>Lista con ✓ (una por línea)</label><textarea id="puntos"></textarea>
+
+<div id="pollbox">
+<label>Pregunta</label><input id="pregunta" placeholder="¿Qué quieres que agregue?">
+<label>Opciones (una por línea)</label><textarea id="opciones" placeholder="Editor de video&#10;Más temas&#10;Grabar con cámara"></textarea>
+<label class="check"><input type="checkbox" id="multiple">Puede elegir varias</label>
+<label class="check"><input type="checkbox" id="comentario">Dejar que escriba su idea</label>
+<label>¿Cómo te llega la respuesta?</label><select id="envio"><option value="correo">A tu correo (el usuario pulsa enviar)</option><option value="enlace">Abrir un enlace (formulario)</option></select>
+<label>Enlace del formulario (usa {voto}, {texto}, {id})</label><input id="envio_url" placeholder="https://docs.google.com/forms/...">
+</div>
+
+<div class="two">
+<div><label>Botón principal</label><input id="boton" placeholder="Ver más"></div>
+<div><label>Enlace</label><input id="enlace" placeholder="https://"></div>
+<div><label>Segundo botón</label><input id="boton2"></div>
+<div><label>Enlace</label><input id="enlace2" placeholder="https://"></div>
+</div>
+<label class="check" style="margin-top:12px"><input type="checkbox" id="omitible" checked>El usuario puede omitirlo</label>
+
+<details><summary>Más personalización</summary>
+<label class="check" style="margin-top:10px"><input type="checkbox" id="usecolor">Usar color propio</label><input type="color" id="color" value="#d0bcff">
+<div class="two">
+<div><label>Ícono</label><select id="icono"><option value="">Según el tipo</option><option>megafono</option><option>estrella</option><option>rayo</option><option>info</option><option>campana</option><option>encuesta</option><option>juego</option><option>hoja</option><option>cerrar</option><option>descarga</option></select></div>
+<div><label>Etiqueta</label><input id="etiqueta" placeholder="NUEVO"></div>
+<div><label>¿Cuántas veces sale solo?</label><select id="repetir"><option value="una_vez">Una vez</option><option value="diario">Una vez al día</option><option value="siempre">Cada vez que abre</option></select></div>
+<div><label>Prioridad (mayor sale primero)</label><input id="prioridad" type="number" value="0"></div>
+<div><label>Desde</label><input id="desde" type="date"></div>
+<div><label>Hasta</label><input id="hasta" type="date"></div>
+<div><label>Versión mínima</label><input id="version_min" placeholder="3.1"></div>
+<div><label>Versión máxima</label><input id="version_max"></div>
+<div><label>Solo para idiomas</label><select id="idiomas"><option value="">Todos</option><option value="es">Español</option><option value="en">Inglés</option><option value="pt">Portugués</option></select></div>
+<div><label>Texto de «Omitir»</label><input id="omitir_texto"></div>
+</div>
+<label>Imagen (enlace https)</label><input id="imagen" placeholder="https://raw.githubusercontent.com/...">
+<label class="check"><input type="checkbox" id="animacion" checked>Animaciones</label>
+<label class="check"><input type="checkbox" id="activo" checked>Activo (visible en la app)</label>
+</details>
+
+<details><summary>Traducción (inglés y portugués)</summary>
+<small>Si lo dejas vacío, se muestra en español. Las listas van en el mismo orden.</small>
+<div id="trans"></div>
+</details>
+<div class="row"><button class="pri" id="save">Guardar en la lista</button></div>
+</section>
+
+<section><h2>Vista previa</h2><div id="prev"><div id="phead"><span id="ptag"></span><div id="ptit"></div></div><div id="pbody"></div></div></section>
+
+<section>
+<h2>Publicar</h2>
+<small>1. Copia el archivo. 2. Abre GitHub, borra todo, pega y pulsa «Commit changes».</small>
+<div class="row"><button class="pri" id="copy">1. Copiar</button><a class="btn" id="gh" target="_blank" rel="noopener">2. Abrir en GitHub</a><button id="down">Descargar archivo</button></div>
+<textarea id="out" readonly style="margin-top:10px;font:12px monospace"></textarea>
+</section>
+</main>
+<div id="msg" role="status"></div>
+<script>
+const REPO='Victordelaxx33/RecLite';
+const $=id=>document.getElementById(id);
+const TXT=['titulo','mensaje','etiqueta','boton','boton2','omitir_texto','pregunta'], LISTS=['puntos','opciones'];
+const PLAIN=['tipo','estilo','icono','repetir','desde','hasta','version_min','version_max','idiomas','imagen','enlace','enlace2','envio','envio_url'];
+const NAMES={titulo:'Título',mensaje:'Mensaje',etiqueta:'Etiqueta',boton:'Botón principal',boton2:'Segundo botón',omitir_texto:'Omitir',pregunta:'Pregunta',puntos:'Lista ✓',opciones:'Opciones'};
+let items=[],cur=-1,loaded=false,dirty=false;
+$('gh').href='https://github.com/'+REPO+'/edit/main/anuncios.json';
+for(const [l,n] of [['en','Inglés'],['pt','Portugués']]) for(const f of [...TXT,...LISTS]){
+  const lb=document.createElement('label');lb.textContent=n+' · '+NAMES[f];
+  const e=document.createElement(f==='mensaje'||LISTS.includes(f)?'textarea':'input');e.id=f+'_'+l;
+  $('trans').append(lb,e);
+}
+function say(t){const m=$('msg');m.textContent=t;m.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>m.style.display='none',3500)}
+const get=(v,l)=>v&&typeof v==='object'?(v[l]||''):(l==='es'?(v||''):'');
+const lines=id=>$(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
+function pack(es,en,pt){if(!en&&!pt)return es;const o={es};if(en)o.en=en;if(pt)o.pt=pt;return o}
+function read(){
+  const a={id:(cur>=0&&items[cur].id)||'a'+Date.now().toString(36),activo:$('activo').checked,
+    fecha:(cur>=0&&items[cur].fecha)||new Date().toLocaleDateString('es-VE'),
+    prioridad:parseInt($('prioridad').value,10)||0,omitible:$('omitible').checked,animacion:$('animacion').checked,
+    multiple:$('multiple').checked,comentario:$('comentario').checked};
+  for(const f of PLAIN){const v=$(f).value.trim();if(v)a[f]=v}
+  if($('usecolor').checked)a.color=$('color').value;
+  for(const f of TXT){const v=pack($(f).value.trim(),$(f+'_en').value.trim(),$(f+'_pt').value.trim());if(v)a[f]=v}
+  for(const f of LISTS){const es=lines(f),en=lines(f+'_en'),pt=lines(f+'_pt');if(es.length)a[f]=es.map((s,i)=>pack(s,en[i]||'',pt[i]||''))}
+  if(a.tipo!=='encuesta')for(const k of ['pregunta','opciones','multiple','comentario','envio','envio_url'])delete a[k];
+  return a;
+}
+function fill(a){
+  for(const f of PLAIN){const e=$(f);e.value=a[f]||(e.tagName==='SELECT'?e.options[0].value:'')}
+  for(const f of ['activo','omitible','animacion'])$(f).checked=a[f]!==false;
+  for(const f of ['multiple','comentario'])$(f).checked=!!a[f];
+  $('usecolor').checked=!!a.color;$('color').value=a.color||'#d0bcff';$('prioridad').value=a.prioridad||0;
+  for(const f of TXT)for(const l of ['es','en','pt'])$(l==='es'?f:f+'_'+l).value=get(a[f],l);
+  for(const f of LISTS)for(const l of ['es','en','pt'])$(l==='es'?f:f+'_'+l).value=(a[f]||[]).map(v=>get(v,l)).join('\n');
+  preview();
+}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function preview(){
+  const a=read(),es=v=>get(v,'es');
+  $('pollbox').hidden=a.tipo!=='encuesta';
+  $('prev').style.setProperty('--ac',a.color||({importante:'#ffb95c',cierre:'#ff5449'}[a.tipo]||'#d0bcff'));
+  $('ptag').textContent=es(a.etiqueta)||{novedad:'Novedad',importante:'Importante',encuesta:'Encuesta',cierre:'Aviso de cierre'}[a.tipo];
+  $('ptit').textContent=es(a.titulo)||'Tu título';
+  const b=$('pbody');b.textContent='';
+  if(/^https:\/\//.test(a.imagen||'')){const i=el('img');i.src=a.imagen;i.alt='';b.append(i)}
+  if(a.mensaje)b.append(el('div','',es(a.mensaje)));
+  for(const p of a.puntos||[])b.append(el('div','','✓ '+es(p)));
+  if(a.pregunta)b.append(el('h2','',es(a.pregunta)));
+  for(const o of a.opciones||[])b.append(el('div','po',es(o)));
+  if(a.comentario)b.append(el('div','po','Escribe aquí qué te gustaría ver'));
+  if(a.tipo==='encuesta')b.append(el('div','pb','Enviar respuesta'));
+  if(a.boton&&a.enlace)b.append(el('div','pb',es(a.boton)));
+  if(a.boton2&&a.enlace2)b.append(el('div','po',es(a.boton2)));
+  if(a.omitible)b.append(el('div','po',es(a.omitir_texto)||'Omitir'));
+}
+function output(){$('out').value=JSON.stringify({anuncios:items},null,2)+'\n'}
+function render(){
+  const l=$('list');l.textContent='';
+  if(!items.length)l.append(el('small','',loaded?'No hay anuncios todavía.':'Sin cargar.'));
+  items.forEach((a,i)=>{
+    const r=el('div','item'),ed=el('button','','Editar'),rm=el('button','','Borrar');
+    r.append(el('b','',(a.activo===false?'⏸ ':'')+get(a.titulo,'es')),ed,rm);
+    ed.onclick=()=>{cur=i;fill(a);$('form').scrollIntoView({behavior:'smooth'})};
+    rm.onclick=()=>{if(confirm('¿Borrar este anuncio?')){items.splice(i,1);cur=-1;dirty=true;fill({});render()}};
+    l.append(r);
+  });
+  output();
+}
+async function load(){
+  if(dirty&&!confirm('Se perderán los cambios que no has publicado. ¿Cargar?'))return;
+  try{
+    const r=await fetch('https://raw.githubusercontent.com/'+REPO+'/HEAD/anuncios.json?t='+Date.now(),{cache:'no-store'});
+    if(r.status===404){items=[]}else{if(!r.ok)throw 0;items=(await r.json()).anuncios||[]}
+    loaded=true;dirty=false;cur=-1;render();
+  }catch(e){say('No pude leer anuncios.json de GitHub. Revisa tu conexión o que el archivo esté bien escrito.')}
+}
+$('form').addEventListener('input',preview);
+$('new').onclick=()=>{cur=-1;fill({});$('form').scrollIntoView({behavior:'smooth'})};
+$('reload').onclick=load;
+$('save').onclick=()=>{
+  if(!$('titulo').value.trim())return say('Ponle un título al anuncio.');
+  for(const f of ['enlace','enlace2','envio_url','imagen'])if($(f).value.trim()&&!/^https:\/\//.test($(f).value.trim()))return say('Los enlaces deben empezar con https://');
+  const a=read();if(cur>=0)items[cur]=a;else{items.unshift(a);cur=0}
+  dirty=true;render();say('Guardado en la lista. Ahora publícalo abajo.');
+};
+$('copy').onclick=async()=>{
+  if(!loaded&&!confirm('No se cargaron los anuncios de GitHub: publicar podría borrar los anteriores. ¿Seguir?'))return;
+  try{await navigator.clipboard.writeText($('out').value);say('Copiado. Ahora toca «Abrir en GitHub».')}
+  catch(e){$('out').select();document.execCommand('copy');say('Copiado.')}
+};
+$('down').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([$('out').value],{type:'application/json'}));a.download='anuncios.json';a.click()};
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+fill({});render();load();
+</script>
+</body>
+</html>

@@ -19,7 +19,7 @@ public class IconView extends View {
     public static final int REC = 0, STOP = 1, PAUSE = 2, PLAY = 3, SETTINGS = 4, LIBRARY = 5, SHARE = 6, TRASH = 7,
             EDIT = 8, IMAGE = 9, MIC = 10, MICOFF = 11, SPEED = 12, STORAGE = 13, CHIP = 14, SHAKE = 15, CHECK = 16,
             TIMER = 17, PALETTE = 18, BOLT = 19, INFO = 20, RES = 21, LOGO = 22, VIDEO = 23, STACK = 24, RESET = 25, SPEAKER = 26,
-            STAR = 27, GAME = 28, LEAF = 29, HELP = 30, CHEVRON = 31, SCALE = 32, BELL = 33, OVERLAY = 34, CUT = 35, TIKTOK = 36, DISCORD = 37, NEWS = 38, DOWNLOAD = 39, TELEGRAM = 40, MAIL = 41, CAMERA = 42, CLOSE = 43, UNDO = 44, MARKER = 45, EYE = 46, COPY = 47, OPEN = 48;
+            STAR = 27, GAME = 28, LEAF = 29, HELP = 30, CHEVRON = 31, SCALE = 32, BELL = 33, OVERLAY = 34, CUT = 35, TIKTOK = 36, DISCORD = 37, NEWS = 38, DOWNLOAD = 39, TELEGRAM = 40, MAIL = 41, CAMERA = 42, CLOSE = 43, UNDO = 44, MARKER = 45, EYE = 46, COPY = 47, OPEN = 48, ANNOUNCE = 49;
 
     int type, color;
     Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -229,6 +229,11 @@ public class IconView extends View {
                 stroke(2); poly(c, true, 14.5f, 3.8f, 20.2f, 9.5f, 11.5f, 18.2f, 5.8f, 12.5f);
                 ln(c, 5.8f, 12.5f, 4.2f, 17.5f); ln(c, 4.2f, 17.5f, 8.5f, 18.5f);
                 stroke(2.6f); ln(c, 13, 21, 20.5f, 21);
+                break;
+            case ANNOUNCE:   // megafono
+                stroke(2); poly(c, true, 3.5f, 9.5f, 9, 9.5f, 18, 4.5f, 18, 18.5f, 9, 13.5f, 3.5f, 13.5f);
+                poly(c, false, 6.5f, 13.8f, 8, 20, 11, 20, 9.8f, 14);
+                ln(c, 21, 9.5f, 21, 13.5f);
                 break;
             case LOGO:
                 c.restore();

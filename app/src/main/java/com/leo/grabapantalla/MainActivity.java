@@ -86,6 +86,8 @@ public class MainActivity extends Activity {
     View newsDot;
     boolean updChecked, leftForLink;
     Dialog updDlg;
+    View anunDotView;
+    AnuncioUi anunUi;
     long pausedAt;
     TextView tvTimer, tvStatus, tvSub, tvHint, tvStore, tvProfTag;
     StorageRing ringRec;
@@ -474,6 +476,38 @@ public class MainActivity extends Activity {
         if (updChecked) return;
         updChecked = true;
         rootF.postDelayed(new Runnable() { public void run() { checkUpdate(); } }, delay);
+        rootF.postDelayed(new Runnable() { public void run() { checkAnuncios(); } }, delay + 700);
+    }
+
+    // ---------- anuncios del creador (ver Anuncios y AnuncioUi) ----------
+
+    AnuncioUi anun() {
+        if (anunUi == null) anunUi = new AnuncioUi(this);
+        return anunUi;
+    }
+
+    void anunDot() {
+        if (anunDotView != null) anunDotView.setVisibility(Anuncios.unread(this, Anuncios.cached(this)) > 0 ? View.VISIBLE : View.GONE);
+    }
+
+    void checkAnuncios() {
+        if (RecorderService.recording) return;
+        Anuncios.load(this, false, new Anuncios.Cb() {
+            public void done(ArrayList<Anuncios.A> list, boolean online) {
+                anunDot();
+                showAnuncio(Anuncios.pending(MainActivity.this, list), 0);
+            }
+        });
+    }
+
+    /** Espera a que no haya tutorial ni otra ventana encima para no amontonar avisos. */
+    void showAnuncio(final Anuncios.A a, final int tries) {
+        if (a == null || isFinishing() || RecorderService.recording || pausedAt > 0) return;
+        if (tutRoot != null || updDlg != null || dlDlg != null || newsDlg != null || historyDlg != null || reportDlg != null || anun().showing()) {
+            if (tries < 60) rootF.postDelayed(new Runnable() { public void run() { showAnuncio(a, tries + 1); } }, 1500);
+            return;
+        }
+        anun().show(a);
     }
 
     GradientDrawable grad(int a, int b, int r) {
@@ -1514,7 +1548,7 @@ public class MainActivity extends Activity {
             // se suelta TODA la pantalla (cualquier página): sus vistas, animadores y miniaturas ya no ocupan RAM mientras juegas.
             // Antes solo se soltaba la biblioteca y las tarjetas seguían vivas dentro de cardMap.
             if (tutRoot == null && host != null && host.getChildCount() > 0 && !libDropped
-                    && updDlg == null && dlDlg == null && newsDlg == null && historyDlg == null) {
+                    && updDlg == null && dlDlg == null && newsDlg == null && (anunUi == null || !anunUi.showing()) && historyDlg == null) {
                 View first = host.getChildAt(0);
                 dropScroll = first != null ? first.getScrollY() : 0;
                 host.removeAllViews();
@@ -1530,6 +1564,7 @@ public class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        if (anunUi != null) anunUi.close();
         if (updDlg != null) { try { updDlg.dismiss(); } catch (Throwable e) {} }
         if (dlDlg != null) { try { dlDlg.dismiss(); } catch (Throwable e) {} }
         if (newsDlg != null) { try { newsDlg.dismiss(); } catch (Throwable e) {} }
@@ -1575,7 +1610,7 @@ public class MainActivity extends Activity {
         h.addView(names, tp);
 
         // novedades (periodico): con punto rojo si hay algo sin leer
-        FrameLayout news = circle(IconView.NEWS, 44, 22, Theme.SURF2, Theme.TXT2);
+        FrameLayout news = circle(IconView.NEWS, 42, 22, Theme.SURF2, Theme.TXT2);
         newsDot = new View(this);
         newsDot.setBackground(shape(Theme.REC, 5));
         FrameLayout.LayoutParams dp5 = new FrameLayout.LayoutParams(dp(10), dp(10), Gravity.TOP | Gravity.END);
@@ -1585,12 +1620,27 @@ public class MainActivity extends Activity {
         newsDot.setVisibility(cached != null && !cached.tag.equals(sp.getString("news_seen", "")) ? View.VISIBLE : View.GONE);
         news.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showNews(); } });
         press(news);
-        LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(dp(44), dp(44));
-        nlp.rightMargin = dp(8);
+        LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(dp(42), dp(42));
+        nlp.rightMargin = dp(6);
         news.setLayoutParams(nlp);
         h.addView(news);
 
-        FrameLayout help = circle(IconView.TIKTOK, 44, 24, Theme.SURF2, Theme.TXT);
+        // anuncios (megafono): con punto rojo si hay alguno sin leer
+        FrameLayout ads = circle(IconView.ANNOUNCE, 42, 22, Theme.SURF2, Theme.TXT2);
+        anunDotView = new View(this);
+        anunDotView.setBackground(shape(Theme.REC, 5));
+        FrameLayout.LayoutParams ap = new FrameLayout.LayoutParams(dp(10), dp(10), Gravity.TOP | Gravity.END);
+        ap.setMargins(0, dp(8), dp(8), 0);
+        ads.addView(anunDotView, ap);
+        anunDot();
+        ads.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { anun().inbox(); } });
+        press(ads);
+        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(dp(42), dp(42));
+        alp.rightMargin = dp(6);
+        ads.setLayoutParams(alp);
+        h.addView(ads, h.indexOfChild(news));
+
+        FrameLayout help = circle(IconView.TIKTOK, 42, 24, Theme.SURF2, Theme.TXT);
         help.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showMenu(v); } });
         press(help);
         h.addView(help);
