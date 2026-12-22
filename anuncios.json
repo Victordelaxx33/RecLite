@@ -4,16 +4,19 @@
       "id": "bienvenida-encuesta-1",
       "activo": true,
       "fecha": "22/12/2026",
-      "prioridad": 0,
+      "prioridad": 1,
       "omitible": false,
       "animacion": true,
-      "tipo": "cierre",
+      "tipo": "importante",
       "estilo": "completo",
-      "icono": "cerrar",
+      "icono": "rayo",
       "repetir": "siempre",
+      "imagen": "https://youtu.be/IcjuLVOEjR8?si=OMHg3TFJCtMbqFfy",
+      "enlace": "https://youtu.be/IcjuLVOEjR8?si=OMHg3TFJCtMbqFfy",
+      "enlace2": "https://youtu.be/IcjuLVOEjR8?si=OMHg3TFJCtMbqFfy",
       "color": "#ff0000",
       "titulo": {
-        "es": "GAY DECTETADO 👀🔥🔥",
+        "es": "ha sido hallado 🗣️🔥🔥🗣️🔥🗣️🔥🗣️🔥🗣️🔥🗣️🔥🗣️🗣️🔥🗣️🔥",
         "en": "What do you want in RecLite?",
         "pt": "O que você quer no RecLite?"
       },
@@ -23,9 +26,10 @@
         "pt": "Agora você pode ver as novidades aqui mesmo. Me ajude a escolher o que vem depois."
       },
       "puntos": [
-        "Bdndjdjdj"
+        "Hehdjdbdvdbd",
+        "Deekeieedjene",
+        "Eejejrnr"
       ]
     }
   ]
 }
-
