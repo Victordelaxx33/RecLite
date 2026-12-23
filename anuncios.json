@@ -1,6 +1,38 @@
 {
   "anuncios": [
     {
+      "id": "amy07ahml39o",
+      "activo": true,
+      "fecha": "23/12/2026",
+      "prioridad": 0,
+      "omitible": true,
+      "animacion": true,
+      "multiple": false,
+      "comentario": true,
+      "tipo": "encuesta",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "envio": "enlace",
+      "envio_url": "https://youtu.be/gz2cObIAFWM?si=1-qe_36mIte7rLr7",
+      "titulo": {
+        "es": "¿Qué quieres en RecLite?",
+        "en": "What do you want in RecLite?",
+        "pt": "O que você quer no RecLite?"
+      },
+      "opciones": [
+        {
+          "es": "Editor de video",
+          "en": "Video editor",
+          "pt": "Editor de vídeo"
+        },
+        {
+          "es": "Más temas",
+          "en": "More themes",
+          "pt": "Mais temas"
+        }
+      ]
+    },
+    {
       "id": "amxzfagdbwmq",
       "activo": true,
       "fecha": "22/12/2026",
@@ -30,7 +62,7 @@
     },
     {
       "id": "amxzf1c7uuqs",
-      "activo": true,
+      "activo": false,
       "fecha": "22/12/2026",
       "prioridad": 0,
       "omitible": true,
