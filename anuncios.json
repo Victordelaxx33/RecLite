@@ -1,101 +1,29 @@
 {
   "anuncios": [
     {
-      "id": "amy098sv0yty",
+      "id": "amy0jmog5u5s",
       "activo": true,
       "fecha": "23/12/2026",
       "prioridad": 0,
       "omitible": true,
       "animacion": true,
-      "tipo": "novedad",
-      "estilo": "centro",
+      "tipo": "importante",
+      "estilo": "completo",
       "repetir": "una_vez",
-      "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/0ad2259d16d8ddb299d14e4cb526e3a3.jpg",
-      "icono": "corazon",
-      "color": "#ff8fc7",
+      "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/img-my0jmg5g.jpg",
+      "cabecera": "solido",
+      "cuenta_atras": "2026-12-23T15:39",
+      "confeti": true,
+      "icono": "alerta",
       "titulo": {
-        "es": "Apoya a RecLite",
-        "en": "Support RecLite",
-        "pt": "Apoie o RecLite"
-      }
-    },
-    {
-      "id": "amy07ahml39o",
-      "activo": true,
-      "fecha": "23/12/2026",
-      "prioridad": 0,
-      "omitible": true,
-      "animacion": true,
-      "multiple": false,
-      "comentario": true,
-      "tipo": "encuesta",
-      "estilo": "hoja",
-      "repetir": "una_vez",
-      "envio": "enlace",
-      "envio_url": "https://youtu.be/gz2cObIAFWM?si=1-qe_36mIte7rLr7",
-      "titulo": {
-        "es": "¿Qué quieres en RecLite?",
-        "en": "What do you want in RecLite?",
-        "pt": "O que você quer no RecLite?"
+        "es": "Aviso importante",
+        "en": "Important notice",
+        "pt": "Aviso importante"
       },
-      "opciones": [
-        {
-          "es": "Editor de video",
-          "en": "Video editor",
-          "pt": "Editor de vídeo"
-        },
-        {
-          "es": "Más temas",
-          "en": "More themes",
-          "pt": "Mais temas"
-        }
+      "mensaje": "PAGAME 🗣️🔥🔥🔥",
+      "puntos": [
+        "Bfbfb"
       ]
-    },
-    {
-      "id": "amxzfagdbwmq",
-      "activo": true,
-      "fecha": "22/12/2026",
-      "prioridad": 0,
-      "omitible": true,
-      "animacion": true,
-      "tipo": "novedad",
-      "estilo": "hoja",
-      "repetir": "una_vez",
-      "enlace": "https://github.com/Victordelaxx33/RecLite/releases",
-      "icono": "cohete",
-      "titulo": {
-        "es": "Nueva versión disponible",
-        "en": "New version available",
-        "pt": "Nova versão disponível"
-      },
-      "mensaje": {
-        "es": "Actualiza para tener las últimas mejoras.",
-        "en": "Update to get the latest improvements.",
-        "pt": "Atualize para ter as melhorias mais recentes."
-      },
-      "boton": {
-        "es": "Descargar",
-        "en": "Download",
-        "pt": "Baixar"
-      }
-    },
-    {
-      "id": "amxzf1c7uuqs",
-      "activo": true,
-      "fecha": "22/12/2026",
-      "prioridad": 0,
-      "omitible": true,
-      "animacion": true,
-      "tipo": "novedad",
-      "estilo": "hoja",
-      "repetir": "una_vez",
-      "video": "https://www.youtube.com/live/buwmcfkI3KU?is=hk8X6yTei6X8TaUg",
-      "icono": "estrella",
-      "titulo": {
-        "es": "Mira el video",
-        "en": "Watch the video",
-        "pt": "Veja o vídeo"
-      }
     }
   ]
 }
