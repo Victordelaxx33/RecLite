@@ -475,15 +475,16 @@ async function upload(file){
   try{data=anim?await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)}):await shrink(file)}catch(e){st.textContent='Error: ese archivo no es una imagen que se pueda abrir.';return}
   const name='img-'+Date.now().toString(36)+(anim||'.jpg'),url=rawUrl(name),token=$('token').value.trim();
   local.set(url,data);
+  const kind=anim?'Imagen ANIMADA ('+anim.slice(1).toUpperCase()+'). ':'Imagen FIJA: el archivo que elegiste no tiene movimiento. ';
   if(token){
     st.textContent='Subiendo imagen…';$('upload').disabled=true;
     try{const r=await gh(DIR+'/'+name,{method:'PUT',body:JSON.stringify({message:'Imagen de anuncio: '+name,content:data.split(',')[1]})});
-      if(!r.ok)throw r.status;setImage(url);st.textContent='Imagen subida. Guarda el anuncio y publícalo.'}
+      if(!r.ok)throw r.status;setImage(url);st.textContent=kind+'Subida. Guarda el anuncio y publícalo.'}
     catch(e){local.delete(url);st.textContent=[401,403,404].includes(e)?'Error: el token no tiene permiso para subir. Revísalo en «Publicar».':'Error: no se pudo subir la imagen. Inténtalo otra vez.'}
     finally{$('upload').disabled=false}
   }else{
     el('a',{href:data,download:name}).click();setImage(url);
-    st.replaceChildren('Sin token: descargué «'+name+'». ',el('a',{href:`https://github.com/${REPO}/upload/main/${DIR}`,target:'_blank',rel:'noopener',textContent:'Súbelo aquí a GitHub'}),' antes de publicar el anuncio.');
+    st.replaceChildren(kind+'Sin token: descargué «'+name+'». ',el('a',{href:`https://github.com/${REPO}/upload/main/${DIR}`,target:'_blank',rel:'noopener',textContent:'Súbelo aquí a GitHub'}),' antes de publicar el anuncio.');
   }
 }
 async function gallery(){
