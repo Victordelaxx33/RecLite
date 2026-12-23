@@ -1,6 +1,24 @@
-
 {
   "anuncios": [
+    {
+      "id": "amy098sv0yty",
+      "activo": true,
+      "fecha": "23/12/2026",
+      "prioridad": 0,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "centro",
+      "repetir": "una_vez",
+      "imagen": "https://github.com/Victordelaxx33/RecLite/blob/main/screenshots/0ad2259d16d8ddb299d14e4cb526e3a3.jpg",
+      "icono": "corazon",
+      "color": "#ff8fc7",
+      "titulo": {
+        "es": "Apoya a RecLite",
+        "en": "Support RecLite",
+        "pt": "Apoie o RecLite"
+      }
+    },
     {
       "id": "amy07ahml39o",
       "activo": true,
@@ -63,7 +81,7 @@
     },
     {
       "id": "amxzf1c7uuqs",
-      "activo": false,
+      "activo": true,
       "fecha": "22/12/2026",
       "prioridad": 0,
       "omitible": true,
