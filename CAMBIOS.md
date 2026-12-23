@@ -1,3 +1,11 @@
+# RecLite 3.1 (parche GIF)
+
+Pedido del dueño. No se compiló ni se probó en un teléfono.
+
+- Los anuncios muestran GIF animados (`GifView.java`, máximo 6 MB). El panel los sube sin convertirlos y acepta enlaces de Giphy.
+
+---
+
 # RecLite 3.1 (parche imágenes de anuncios)
 
 Pedido del dueño. No se compiló ni se probó en un teléfono.

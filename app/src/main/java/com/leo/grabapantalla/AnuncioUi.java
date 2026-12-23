@@ -495,11 +495,25 @@ class AnuncioUi {
                     int n;
                     while ((n = in.read(b)) > 0) {
                         o.write(b, 0, n);
-                        if (o.size() > 3 * 1024 * 1024) throw new Exception("imagen muy grande");
+                        if (o.size() > 6 * 1024 * 1024) throw new Exception("imagen muy grande");
                     }
                     in.close();
                     c.disconnect();
                     byte[] data = o.toByteArray();
+                    if (data.length > 3 && data[0] == 'G' && data[1] == 'I' && data[2] == 'F') {
+                        final android.graphics.Movie gif = android.graphics.Movie.decodeByteArray(data, 0, data.length);
+                        if (gif != null && gif.width() > 0 && gif.height() > 0 && (long) gif.width() * gif.height() <= 1280L * 1280L) {
+                            m.runOnUiThread(new Runnable() {
+                                public void run() {
+                                    if (dlg == null) return;
+                                    FrameLayout box = (FrameLayout) iv.getParent();
+                                    box.addView(new GifView(m, gif), new FrameLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
+                                    state.setVisibility(View.GONE);
+                                }
+                            });
+                            return;
+                        }
+                    }
                     BitmapFactory.Options op = new BitmapFactory.Options();
                     op.inJustDecodeBounds = true;
                     BitmapFactory.decodeByteArray(data, 0, data.length, op);

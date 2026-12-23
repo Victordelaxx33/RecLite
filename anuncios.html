@@ -117,8 +117,8 @@ input[type=color]{width:44px;height:36px;padding:2px;border-radius:12px}
 <section>
 <h2>Imagen, video y botones</h2>
 <small>Escribe el enlace como quieras: se completa solo (correo, teléfono con +, dominio, imagen de GitHub o Drive). Si dejas vacío el texto del botón, se pone uno según el enlace.</small>
-<label for="imagen">Imagen (enlace directo a .jpg o .png)</label><input id="imagen" placeholder="https://raw.githubusercontent.com/...">
-<div class="row"><button type="button" class="pri" id="upload">Subir imagen</button><button type="button" id="gallery">Elegir de la carpeta</button><button type="button" id="noimg">Quitar imagen</button></div>
+<label for="imagen">Imagen (.jpg, .png o .gif)</label><input id="imagen" placeholder="https://raw.githubusercontent.com/...">
+<div class="row"><button type="button" class="pri" id="upload">Subir imagen o GIF</button><button type="button" id="gallery">Elegir de la carpeta</button><button type="button" id="noimg">Quitar imagen</button></div>
 <input id="imgfile" type="file" accept="image/*" hidden>
 <small id="imgstate">Se guarda en la carpeta capturas_anuncios. Con tu token (pestaña Publicar) se sube sola.</small>
 <div id="thumbs" class="thumbs"></div>
@@ -263,6 +263,8 @@ function fixLink(u){
   if(m&&/\.(png|jpe?g|webp|gif)$/i.test(m[3]))return `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}`;
   m=/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/.exec(u);
   if(m)return 'https://drive.google.com/uc?export=view&id='+m[1];
+  m=/^https:\/\/(?:www\.)?giphy\.com\/gifs\/(?:[^\/?#]*-)?([a-z0-9]+)\/?(?:[?#].*)?$/i.exec(u);
+  if(m)return `https://i.giphy.com/${m[1]}.gif`;
   return u;
 }
 const okLink=u=>/^(https:\/\/|mailto:|tg:)/.test(u);
@@ -460,8 +462,10 @@ async function shrink(file){
 }
 async function upload(file){
   const st=$('imgstate');let data;
-  try{data=await shrink(file)}catch(e){st.textContent='Error: ese archivo no es una imagen que se pueda abrir.';return}
-  const name='img-'+Date.now().toString(36)+'.jpg',url=rawUrl(name),token=$('token').value.trim();
+  const gif=file.type==='image/gif';
+  if(gif&&file.size>6*1024*1024){st.textContent='Error: el GIF pesa más de 6 MB y la app no lo cargaría. Usa uno más pequeño.';return}
+  try{data=gif?await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)}):await shrink(file)}catch(e){st.textContent='Error: ese archivo no es una imagen que se pueda abrir.';return}
+  const name='img-'+Date.now().toString(36)+(gif?'.gif':'.jpg'),url=rawUrl(name),token=$('token').value.trim();
   local.set(url,data);
   if(token){
     st.textContent='Subiendo imagen…';$('upload').disabled=true;

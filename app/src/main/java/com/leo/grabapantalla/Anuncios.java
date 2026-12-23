@@ -87,6 +87,8 @@ public class Anuncios {
         if (g.find()) return "https://raw.githubusercontent.com/" + g.group(1) + "/" + g.group(2) + "/" + g.group(3);
         java.util.regex.Matcher d = java.util.regex.Pattern.compile("^https://drive\\.google\\.com/file/d/([A-Za-z0-9_-]+)").matcher(u);
         if (d.find()) return "https://drive.google.com/uc?export=view&id=" + d.group(1);
+        java.util.regex.Matcher y = java.util.regex.Pattern.compile("^https://(?:www\\.)?giphy\\.com/gifs/(?:[^/?#]*-)?([A-Za-z0-9]+)/?(?:[?#].*)?$").matcher(u);
+        if (y.find()) return "https://i.giphy.com/" + y.group(1) + ".gif";
         return u;
     }
 
