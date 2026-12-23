@@ -70,23 +70,41 @@ input[type=color]{width:44px;height:36px;padding:2px;border-radius:12px}
 .imgerr{border:2px dashed var(--red);color:var(--red);border-radius:14px;padding:18px 12px;margin:8px 0;text-align:center;font-size:13px;white-space:normal}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:8px}.thumbs button{padding:0;border-radius:12px;height:80px;overflow:hidden}.thumbs img{width:100%;height:100%;object-fit:cover}
 #imgstate a{color:var(--pri)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;max-width:none;margin:0;border-radius:0;border-top:1px solid var(--line);background:var(--s1);padding:6px 8px calc(6px + env(safe-area-inset-bottom));justify-content:center}
+nav button{flex-direction:column;gap:2px;font-size:12px;max-width:150px;border-radius:18px;padding:7px 4px}nav button[aria-selected=true]{background:var(--pric);color:var(--txt)}
+main{padding-bottom:150px}button{min-height:40px}
+#msg{bottom:calc(84px + env(safe-area-inset-bottom));z-index:12}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stats div{background:var(--s1);border-radius:18px;padding:12px;text-align:center}.stats b{display:block;font-size:26px}
+.big-btn{width:100%;margin-top:12px;min-height:54px;font-size:16px}
+.steps{display:flex;gap:6px;overflow-x:auto;margin-top:14px;padding-bottom:4px}.steps button{flex:none}
+.between{justify-content:space-between}
+.actions{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));display:flex;gap:6px;background:var(--bg);padding:10px 0;z-index:4}.actions button{flex:1;padding:10px 8px}
+.emojis button{padding:4px 8px;font-size:18px}
+#closepeek{display:none;width:100%;margin-bottom:10px}
+@media(max-width:879px){.side{display:none}.side.open{display:block;position:fixed;inset:0;z-index:10;overflow:auto;background:var(--bg);padding:0 12px 24px}.side.open #closepeek{display:flex}}
+@media(min-width:880px){#peek{display:none}}
 </style>
 </head>
 <body>
 <header>
 <div class="bar"><h1>Panel de anuncios<small id="state">Cargando…</small></h1><button id="theme" aria-label="Cambiar entre tema claro y oscuro">◐</button></div>
-<nav><button data-tab="t-list" aria-selected="true">Anuncios</button><button data-tab="t-edit">Editor</button><button data-tab="t-pub">Publicar</button><button data-tab="t-votes">Votos</button></nav>
 </header>
+<nav><button data-tab="t-list" aria-selected="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7M6 10v10h12V10"/></svg><span>Inicio</span></button><button data-tab="t-edit" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg><span>Crear</span></button><button data-tab="t-pub" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><span>Publicar</span></button><button data-tab="t-votes" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-11"/></svg><span>Votos</span></button></nav>
 <main>
 
 <div id="t-list" class="tab">
+<div class="stats" id="stats"></div>
+<button class="pri big-btn" id="create">＋ Crear anuncio nuevo</button>
+<button class="big-btn" id="publishhome" hidden>Publicar los cambios</button>
 <section>
 <h2>Crear desde plantilla</h2>
 <div class="row chips" id="templates" style="margin-top:0"></div>
+<div class="row chips" id="mine"></div>
 </section>
 <section>
 <h2>Tus anuncios</h2>
 <input id="search" type="search" placeholder="Buscar por título" aria-label="Buscar por título">
+<div class="row chips" id="filters"></div>
 <div id="list"></div>
 <div class="row"><button id="reload">Cargar de GitHub</button><button id="import">Importar archivo</button><button id="pauseall" class="danger">Pausar todos</button></div>
 <input id="file" type="file" accept=".json,application/json" hidden>
@@ -95,6 +113,7 @@ input[type=color]{width:44px;height:36px;padding:2px;border-radius:12px}
 
 <div id="t-edit" class="tab grid" hidden>
 <div>
+<div class="steps chips" id="steps"></div>
 <form id="form" autocomplete="off">
 <section>
 <h2>Contenido</h2>
@@ -103,6 +122,7 @@ input[type=color]{width:44px;height:36px;padding:2px;border-radius:12px}
 <div><label for="estilo">Forma de la ventana</label><select id="estilo"><option value="hoja">Hoja desde abajo</option><option value="centro">Centrada</option><option value="completo">Pantalla completa</option></select></div>
 </div>
 <label for="titulo">Título * <span id="c_titulo"></span></label><input id="titulo" maxlength="80">
+<div class="row chips emojis" id="emojis" aria-label="Insertar emoji en el último campo de texto"></div>
 <label for="mensaje">Mensaje <span id="c_mensaje"></span></label><textarea id="mensaje"></textarea>
 <label for="puntos">Lista con ✓ (una por línea)</label><textarea id="puntos"></textarea>
 <div id="pollbox">
@@ -118,7 +138,7 @@ input[type=color]{width:44px;height:36px;padding:2px;border-radius:12px}
 <h2>Imagen, video y botones</h2>
 <small>Escribe el enlace como quieras: se completa solo (correo, teléfono con +, dominio, imagen de GitHub o Drive). Si dejas vacío el texto del botón, se pone uno según el enlace.</small>
 <label for="imagen">Imagen (.jpg, .png o .gif)</label><input id="imagen" placeholder="https://raw.githubusercontent.com/...">
-<div class="row"><button type="button" class="pri" id="upload">Subir imagen o GIF</button><button type="button" id="gallery">Elegir de la carpeta</button><button type="button" id="noimg">Quitar imagen</button></div>
+<div class="row"><button type="button" class="pri" id="upload">Subir imagen o GIF</button><button type="button" id="gallery">Elegir de la carpeta</button><button type="button" id="noimg">Quitar imagen</button><button type="button" id="manage">Administrar carpeta</button></div>
 <input id="imgfile" type="file" accept="image/*" hidden>
 <small id="imgstate">Se guarda en la carpeta capturas_anuncios. Con tu token (pestaña Publicar) se sube sola.</small>
 <div id="thumbs" class="thumbs"></div>
@@ -172,18 +192,23 @@ input[type=color]{width:44px;height:36px;padding:2px;border-radius:12px}
 <div><label for="version_min">Versión mínima</label><input id="version_min" placeholder="3.1"></div>
 <div><label for="version_max">Versión máxima</label><input id="version_max"></div>
 </div>
+<div class="row chips" id="quickdates"></div>
 <label for="idiomas">Solo para idiomas</label><select id="idiomas"><option value="">Todos</option><option value="es">Español</option><option value="en">Inglés</option><option value="pt">Portugués</option><option value="es,pt">Español y portugués</option></select>
 </section>
 <section>
-<details><summary><b>Traducción al inglés y portugués</b></summary>
+<details open><summary><b>Traducción al inglés y portugués</b></summary>
 <small>Lo que dejes vacío se muestra en español. Las listas van en el mismo orden.</small>
 <div id="trans"></div>
 </details>
 </section>
 </form>
+<div class="row between"><button type="button" id="prevstep">‹ Anterior</button><button type="button" id="nextstep">Siguiente ›</button></div>
+<div class="row"><button type="button" id="savetpl">Guardar como plantilla mía</button></div>
+<div class="actions"><button type="button" id="peek">Ver vista previa</button><button type="button" id="save2">Guardar</button><button type="button" class="pri" id="savepub">Guardar y publicar</button></div>
 </div>
 <div class="side">
 <section>
+<button type="button" id="closepeek">✕ Cerrar vista previa</button>
 <div class="row chips" style="margin:0 0 10px" id="plang"></div>
 <div class="phone" id="phone"><div id="prev"><div id="phead"><div class="it"><div class="plate" id="picon"></div><div><span id="ptag"></span><div><small id="pdate"></small></div></div></div><div id="ptit"></div></div><div id="pbody"></div></div></div>
 <div id="warns"></div>
@@ -232,7 +257,7 @@ const PLAIN=['tipo','estilo','repetir','desde','hasta','version_min','version_ma
 const NAMES={titulo:'Título',mensaje:'Mensaje',etiqueta:'Etiqueta',boton:'Botón principal',boton2:'Segundo botón',boton3:'Tercer botón',boton4:'Cuarto botón',omitir_texto:'Omitir',pregunta:'Pregunta',puntos:'Lista ✓',opciones:'Opciones'};
 const TAGS={es:{novedad:'Novedad',importante:'Importante',encuesta:'Encuesta',cierre:'Aviso de cierre',send:'Enviar respuesta',skip:'Omitir',idea:'Escribe aquí qué te gustaría ver'},en:{novedad:'News',importante:'Important',encuesta:'Survey',cierre:'Closing notice',send:'Send answer',skip:'Skip',idea:'Write what you would like to see'},pt:{novedad:'Novidade',importante:'Importante',encuesta:'Enquete',cierre:'Aviso de encerramento',send:'Enviar resposta',skip:'Pular',idea:'Escreva o que você quer ver'}};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
-let items=[],editing=null,icon='',color='',lang='es',loaded=false,dirty=false,sha=null;
+let items=[],editing=null,icon='',color='',lang='es',loaded=false,dirty=false,sha=null,filter='Todos';
 
 function el(tag,props,...kids){const e=document.createElement(tag);Object.assign(e,props||{});e.append(...kids);return e}
 function svg(name,col){const d=ICONS[name]||ICONS.megafono,path=s=>s.replace(/O ([\d.]+) ([\d.]+) ([\d.]+)/g,(m,x,y,r)=>`M${x-(-r)} ${y} A${r} ${r} 0 1 1 ${x-r} ${y} A${r} ${r} 0 1 1 ${x-(-r)} ${y} Z`);
@@ -391,8 +416,11 @@ function change(fn,text){const before=JSON.stringify(items),was=dirty;fn();commi
 function render(){
   const q=$('search').value.toLowerCase(),l=$('list');l.replaceChildren();
   const order=[...items].sort((x,y)=>(y.prioridad||0)-(x.prioridad||0));
-  const shown=order.filter(a=>get(a.titulo,'es').toLowerCase().includes(q));
-  if(!shown.length)l.append(el('p',{className:'hint',textContent:!loaded&&!items.length?'Sin cargar.':q?'Nada coincide.':'No hay anuncios. Elige una plantilla para crear el primero.'}));
+  const shown=order.filter(a=>get(a.titulo,'es').toLowerCase().includes(q)&&(filter==='Todos'||status(a)[0]===filter));
+  const count=n=>items.filter(a=>status(a)[0]===n).length;
+  $('stats').replaceChildren(...[['Activos',count('Activo')],['Pausados',count('Pausado')],['Total',items.length]].map(([n,c])=>el('div',{},el('b',{textContent:c}),el('small',{textContent:n}))));
+  $('publishhome').hidden=!dirty;
+  if(!shown.length)l.append(el('p',{className:'hint',textContent:!loaded&&!items.length?'Sin cargar.':q||items.length?'Nada coincide.':'No hay anuncios. Elige una plantilla para crear el primero.'}));
   for(const a of shown){
     const [st,cls]=status(a),plate=el('div',{className:'plate'},svg(iconFor(a)));plate.style.setProperty('--ac',colorFor(a));
     const meta=el('small',{},el('span',{className:'badge '+cls,textContent:st}),el('span',{className:'badge',textContent:TAGS.es[a.tipo]||a.tipo}));
@@ -550,13 +578,54 @@ $('replay').onclick=replay;$('history').onclick=history_;
 const keepToken=()=>{const on=$('remember').checked;store.set('rl_remember',on?null:'no');store.set('rl_token',on&&$('token').value.trim()||null)};
 $('token').oninput=keepToken;$('remember').onchange=keepToken;
 $('mails').addEventListener('input',()=>store.set('rl_mails',$('mails').value||null));
-$('search').oninput=render;$('mails').oninput=votes;$('reload').onclick=load;$('publish').onclick=publish;
+$('search').oninput=render;
+/* ---------- pasos del editor ---------- */
+const STEPS=['Texto','Imagen y botones','Diseño','Programar','Idiomas'];let step=0;
+const panes=[...$('form').querySelectorAll(':scope>section')];
+function showStep(n){step=Math.max(0,Math.min(STEPS.length-1,n));panes.forEach((x,i)=>x.hidden=i!==step);
+  [...$('steps').children].forEach((x,i)=>x.setAttribute('aria-pressed',i===step));$('prevstep').disabled=step===0;$('nextstep').disabled=step===STEPS.length-1;store.set('rl_step',String(step))}
+STEPS.forEach((n,i)=>$('steps').append(el('button',{type:'button',textContent:(i+1)+'. '+n,onclick(){showStep(i)}})));
+$('prevstep').onclick=()=>{showStep(step-1);scrollTo(0,0)};$('nextstep').onclick=()=>{showStep(step+1);scrollTo(0,0)};
+showStep(+store.get('rl_step')||0);
+const peek=on=>{document.querySelector('.side').classList.toggle('open',on);if(on)replay()};
+$('peek').onclick=()=>peek(true);$('closepeek').onclick=()=>peek(false);
+$('create').onclick=()=>{open_({},true);showStep(0);changed()};
+$('save2').onclick=()=>$('save').onclick();
+$('savepub').onclick=async()=>{if(!$('save').onclick())return;if(!$('token').value.trim()){go('t-pub');return say('Guardado. Pega tu token para publicar.')}await publish()};
+$('publishhome').onclick=()=>{if(!$('token').value.trim()){go('t-pub');return say('Pega tu token para publicar.')}publish()};
+/* emojis en el ultimo campo de texto usado */
+let field=$('mensaje');$('form').addEventListener('focusin',e=>{if(e.target.matches('textarea,input:not([type]),input[type=text]'))field=e.target});
+for(const x of ['🎉','🔥','🚀','⭐','🎁','❤️','📢','⚠️','✅','📱'])$('emojis').append(el('button',{type:'button',textContent:x,onclick(){field.setRangeText(x,field.selectionStart??field.value.length,field.selectionEnd??field.value.length,'end');changed()}}));
+/* fechas rapidas */
+const day=n=>{const d=new Date(Date.now()+n*864e5);return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+for(const [n,f,t] of [['Solo hoy',0,0],['7 días',0,6],['30 días',0,29],['Desde mañana',1,null],['Sin fechas',null,null]])
+  $('quickdates').append(el('button',{type:'button',textContent:n,onclick(){$('desde').value=f===null?'':day(f);$('hasta').value=t===null?'':day(t);changed()}}));
+/* plantillas propias */
+const mine=()=>{try{return JSON.parse(store.get('rl_tpl'))||[]}catch(e){return[]}};
+function drawMine(){$('mine').replaceChildren(...mine().flatMap((t,i)=>[el('button',{type:'button',textContent:'★ '+t.name,onclick(){open_(Object.assign({},t.a),true);showStep(0);changed()}}),
+  el('button',{type:'button',textContent:'✕',title:'Borrar plantilla '+t.name,onclick(){if(!confirm('¿Borrar la plantilla «'+t.name+'»?'))return;const m=mine();m.splice(i,1);store.set('rl_tpl',JSON.stringify(m));drawMine()}})]))}
+$('savetpl').onclick=()=>{const name=(prompt('Nombre de la plantilla:')||'').trim();if(!name)return;const a=read();delete a.id;delete a.fecha;
+  store.set('rl_tpl',JSON.stringify([...mine(),{name,a}]));drawMine();say('Plantilla guardada. La verás en Inicio.')};
+drawMine();
+/* borrar imagenes de la carpeta */
+$('manage').onclick=async()=>{
+  const box=$('thumbs');if(!$('token').value.trim())return say('Para borrar imágenes necesitas el token.');box.textContent='Cargando…';
+  try{const r=await gh(DIR);if(!r.ok)throw 0;const files=(await r.json()).filter(f=>/\.(png|jpe?g|webp|gif)$/i.test(f.name));
+    box.replaceChildren(...files.map(f=>el('button',{type:'button',title:'Borrar '+f.name,async onclick(){
+      const used=items.some(a=>(a.imagen||'').endsWith('/'+f.name));
+      if(!confirm((used?'OJO: un anuncio usa esta imagen y se verá con error.\n':'')+'¿Borrar '+f.name+' de GitHub?'))return;
+      try{const d=await gh(DIR+'/'+encodeURIComponent(f.name),{method:'DELETE',body:JSON.stringify({message:'Borrar imagen '+f.name,sha:f.sha})});if(!d.ok)throw 0;this.remove();say('Imagen borrada.')}catch(e){say('No se pudo borrar la imagen.')}}},
+      el('img',{src:rawUrl(f.name),alt:f.name}))));
+    box.prepend(el('small',{textContent:'Toca una imagen para BORRARLA.',style:'grid-column:1/-1'}));
+  }catch(e){box.textContent='Error: no pude leer la carpeta.'}
+};
+for(const n of ['Todos','Activo','Pausado','Programado','Vencido']){const b=el('button',{type:'button',textContent:n==='Todos'?n:n+'s',onclick(){filter=n;for(const x of $('filters').children)x.setAttribute('aria-pressed',x===b);render()}});b.setAttribute('aria-pressed',n==='Todos');$('filters').append(b)}$('mails').oninput=votes;$('reload').onclick=load;$('publish').onclick=publish;
 $('save').onclick=()=>{
   const a=read(),bad=warnings(a).filter(w=>w[1]&&!w[0].startsWith('Bloquea'));
-  if(bad.length)return say(bad[0][0]);
+  if(bad.length){say(bad[0][0]);return false}
   const i=editing?items.findIndex(x=>x.id===a.id):-1;
   if(i<0)items.unshift(a);else items[i]=a;
-  editing=a;store.set('rl_draft',null);commit();go('t-list');say('Guardado. Falta publicarlo en «Publicar».');
+  editing=a;store.set('rl_draft',null);commit();go('t-list');say('Guardado. Falta publicarlo.');return true;
 };
 $('discard').onclick=()=>{store.set('rl_draft',null);editing=null;fill({});go('t-list')};
 $('pauseall').onclick=()=>change(()=>items.forEach(a=>a.activo=false),'Todos pausados. Publica para que desaparezcan de la app.');
