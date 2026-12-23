@@ -460,12 +460,20 @@ async function shrink(file){
   x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);
   return c.toDataURL('image/jpeg',.85);
 }
+/* Devuelve la extension si el archivo es animado (se sube tal cual para que no pierda el movimiento). */
+async function animated(file){
+  const s=new TextDecoder('latin1').decode(await file.arrayBuffer());
+  if(s.startsWith('GIF8'))return '.gif';
+  if(s.startsWith('RIFF')&&s.slice(8,12)==='WEBP'&&s.includes('ANIM'))return '.webp';
+  if(s.startsWith('\x89PNG')&&s.includes('acTL'))return '.png';
+  return '';
+}
 async function upload(file){
   const st=$('imgstate');let data;
-  const gif=file.type==='image/gif';
-  if(gif&&file.size>6*1024*1024){st.textContent='Error: el GIF pesa más de 6 MB y la app no lo cargaría. Usa uno más pequeño.';return}
-  try{data=gif?await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)}):await shrink(file)}catch(e){st.textContent='Error: ese archivo no es una imagen que se pueda abrir.';return}
-  const name='img-'+Date.now().toString(36)+(gif?'.gif':'.jpg'),url=rawUrl(name),token=$('token').value.trim();
+  const anim=await animated(file);
+  if(anim&&file.size>6*1024*1024){st.textContent='Error: la imagen animada pesa más de 6 MB y la app no lo cargaría. Usa una más pequeña.';return}
+  try{data=anim?await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)}):await shrink(file)}catch(e){st.textContent='Error: ese archivo no es una imagen que se pueda abrir.';return}
+  const name='img-'+Date.now().toString(36)+(anim||'.jpg'),url=rawUrl(name),token=$('token').value.trim();
   local.set(url,data);
   if(token){
     st.textContent='Subiendo imagen…';$('upload').disabled=true;

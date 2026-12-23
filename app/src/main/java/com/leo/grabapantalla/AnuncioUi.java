@@ -514,6 +514,31 @@ class AnuncioUi {
                             return;
                         }
                     }
+                    // stickers WebP animados (Android 9 o mas; en versiones anteriores se ve el primer cuadro)
+                    if (Build.VERSION.SDK_INT >= 28) {
+                        final android.graphics.drawable.Drawable d = android.graphics.ImageDecoder.decodeDrawable(
+                                android.graphics.ImageDecoder.createSource(java.nio.ByteBuffer.wrap(data)),
+                                new android.graphics.ImageDecoder.OnHeaderDecodedListener() {
+                                    public void onHeaderDecoded(android.graphics.ImageDecoder dec, android.graphics.ImageDecoder.ImageInfo info,
+                                                                android.graphics.ImageDecoder.Source src) {
+                                        int s = 1, w = info.getSize().getWidth(), h = info.getSize().getHeight();
+                                        while (w / s > 720 || h / s > 1280) s *= 2;
+                                        dec.setTargetSampleSize(s);
+                                    }
+                                });
+                        if (d instanceof android.graphics.drawable.AnimatedImageDrawable) {
+                            m.runOnUiThread(new Runnable() {
+                                public void run() {
+                                    if (dlg == null) return;
+                                    state.setVisibility(View.GONE);
+                                    iv.setImageDrawable(d);
+                                    iv.setVisibility(View.VISIBLE);
+                                    ((android.graphics.drawable.AnimatedImageDrawable) d).start();
+                                }
+                            });
+                            return;
+                        }
+                    }
                     BitmapFactory.Options op = new BitmapFactory.Options();
                     op.inJustDecodeBounds = true;
                     BitmapFactory.decodeByteArray(data, 0, data.length, op);
