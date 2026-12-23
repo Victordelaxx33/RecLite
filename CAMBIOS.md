@@ -1,3 +1,24 @@
+# RecLite 3.1 (parche imágenes de anuncios)
+
+Pedido del dueño. No se compiló ni se probó en un teléfono.
+
+- Si una imagen no carga, sale un cuadro de error que se puede tocar para reintentar.
+- Los enlaces de página de GitHub o Drive se convierten en enlace directo.
+- Carpeta `capturas_anuncios/`; el panel sube imágenes (reducidas a 1280 px) o deja elegirlas de la carpeta.
+
+---
+
+# RecLite 3.1 (parche anuncios 3)
+
+Pedido del dueño. No se compiló ni se probó en un teléfono.
+
+- Personalización: segundo color, cabecera, alineación, tamaño del título, esquinas, estilo de botones, emoji, animación de entrada, confeti, ocultar fecha.
+- Funciones: hasta 4 botones con icono y texto según el enlace, código para copiar, cuenta atrás, espera antes de omitir.
+- Enlaces: se completan solos (app y panel).
+- Panel: estilos rápidos, plantillas nuevas, historial para recuperar versiones, probar botones desde la vista previa.
+
+---
+
 # RecLite 3.1 (parche anuncios 2)
 
 Pedido del dueño. No se compiló ni se probó en un teléfono.

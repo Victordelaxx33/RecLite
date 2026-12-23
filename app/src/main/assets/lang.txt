@@ -701,3 +701,15 @@ Confirma el envío para que llegue tu respuesta	Confirm sending so your answer a
 No se pudo abrir la app para enviar	Couldn't open the app to send	Não foi possível abrir o app para enviar
 Ver video	Watch video	Ver vídeo
 Marcar todo como leído	Mark all as read	Marcar tudo como lido
+Abrir enlace	Open link	Abrir link
+Abrir Telegram	Open Telegram	Abrir Telegram
+Unirme a Discord	Join Discord	Entrar no Discord
+Escribir por WhatsApp	Message on WhatsApp	Falar no WhatsApp
+Ver en TikTok	Watch on TikTok	Ver no TikTok
+Enviar correo	Send email	Enviar e-mail
+¡Ya llegó el momento!	The time has come!	Chegou a hora!
+Faltan	Time left:	Faltam
+Copiar código	Copy code	Copiar código
+Código copiado	Code copied	Código copiado
+Cargando imagen…	Loading image…	Carregando imagem…
+Error: no se pudo cargar la imagen. Toca para reintentar.	Error: couldn't load the image. Tap to retry.	Erro: não foi possível carregar a imagem. Toque para tentar de novo.
