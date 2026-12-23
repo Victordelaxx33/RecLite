@@ -197,7 +197,7 @@ input[type=color]{width:44px;height:36px;padding:2px;border-radius:12px}
 <h2>Publicar directo</h2>
 <small>Sube la lista a GitHub con un toque. Necesitas un token de GitHub «fine-grained» limitado al repositorio RecLite, con permiso <b>Contents: Read and write</b> y fecha de caducidad. No lo compartas.</small>
 <label for="token">Token</label><input id="token" type="password" placeholder="github_pat_…" autocomplete="off">
-<label class="check" style="margin-top:8px"><input type="checkbox" id="remember">Recordarlo en este navegador (solo en tu teléfono o PC)</label>
+<label class="check" style="margin-top:8px"><input type="checkbox" id="remember" checked>Guardarlo en este navegador (solo en tu teléfono o PC)</label>
 <div class="row"><button class="pri" id="publish">Publicar en GitHub</button><button id="forget">Olvidar token</button><a class="btn" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crear token</a></div>
 </section>
 <section>
@@ -239,7 +239,7 @@ function svg(name,col){const d=ICONS[name]||ICONS.megafono,path=s=>s.replace(/O 
   const s=el('span');s.innerHTML=`<svg viewBox="0 0 24 24" width="28" height="28" style="color:${col||'currentColor'};display:block"><path d="${path(d[0])}" fill="currentColor" opacity=".27"/><path d="${path(d[2])}" fill="currentColor"/><path d="${path(d[1])}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;return s}
 let timer;
 function say(t,undo){const m=$('msg'),b=m.lastElementChild;m.firstElementChild.textContent=t;b.hidden=!undo;b.onclick=()=>{m.style.display='none';undo()};m.style.display='flex';clearTimeout(timer);timer=setTimeout(()=>m.style.display='none',undo?7000:4000)}
-function go(id){for(const t of document.querySelectorAll('.tab'))t.hidden=t.id!==id;for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',b.dataset.tab===id);scrollTo(0,0)}
+function go(id){store.set('rl_tab',id);for(const t of document.querySelectorAll('.tab'))t.hidden=t.id!==id;for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',b.dataset.tab===id);scrollTo(0,0)}
 const get=(v,l)=>v&&typeof v==='object'?(v[l]||''):(l==='es'?(v||''):'');
 const lines=id=>$(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
 const pack=(es,en,pt)=>{if(!en&&!pt)return es;const o={es};if(en)o.en=en;if(pt)o.pt=pt;return o};
@@ -442,7 +442,6 @@ async function publish(){
     const r=await api({method:'PUT',body:JSON.stringify({message:'Anuncios: actualizar desde el panel',content:b64($('out').value),sha:now||undefined})});
     if(!r.ok)throw r.status;
     sha=(await r.json()).content.sha;dirty=false;render();say('Publicado. La app puede tardar unos minutos en verlo.');
-    store.set('rl_token',$('remember').checked?t:null);
   }catch(e){say(e===401?'El token no es válido o caducó.':e===403||e===404?'El token no tiene permiso de escritura en RecLite.':'No se pudo publicar. Inténtalo otra vez.')}
   finally{$('publish').disabled=false}
 }
@@ -521,7 +520,7 @@ for(const v of ['',...Object.keys(ICONS)]){const b=el('button',{type:'button',ti
 for(const v of ['','#d0bcff','#80cbff','#86dca0','#ffd45c','#ff9a62','#ff6b63','#ff8fc7']){
   const b=el('button',{type:'button',className:'sw',textContent:v?'':'A',onclick(){color=v;changed()}});b.dataset.v=v;b.style.background=v;b.setAttribute('aria-label',v?'Color '+v:'Color según el tipo');$('colors').insertBefore(b,$('color'))}
 for(const [v,n] of [['es','Español'],['en','Inglés'],['pt','Portugués']]){
-  const b=el('button',{type:'button',textContent:n,onclick(){lang=v;for(const x of $('plang').children)x.setAttribute('aria-pressed',x===b);preview()}});b.setAttribute('aria-pressed',v==='es');$('plang').append(b)}
+  const b=el('button',{type:'button',textContent:n,onclick(){lang=v;store.set('rl_lang',v);for(const x of $('plang').children)x.setAttribute('aria-pressed',x===b);preview()}});b.setAttribute('aria-pressed',v==='es');$('plang').append(b)}
 const PRESETS={Limpio:{},Neón:{color:'#86dca0',color2:'#8c7bff',botones_estilo:'borde',esquinas:'suaves'},Fiesta:{color:'#ff8fc7',color2:'#ffd45c',alineacion:'centro',titulo_tam:'grande',animacion_tipo:'rebote',confeti:true},
   Océano:{color:'#80cbff',color2:'#86dca0',botones_estilo:'tonal'},Fuego:{color:'#ff9a62',color2:'#ff6b63',titulo_tam:'grande',animacion_tipo:'zoom'}};
 for(const [n,p] of Object.entries(PRESETS))$('presets').append(el('button',{type:'button',textContent:n,onclick(){
@@ -548,6 +547,9 @@ $('upload').onclick=()=>$('imgfile').click();
 $('imgfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)upload(f)};
 $('gallery').onclick=gallery;$('noimg').onclick=()=>{setImage('');$('thumbs').replaceChildren()};
 $('replay').onclick=replay;$('history').onclick=history_;
+const keepToken=()=>{const on=$('remember').checked;store.set('rl_remember',on?null:'no');store.set('rl_token',on&&$('token').value.trim()||null)};
+$('token').oninput=keepToken;$('remember').onchange=keepToken;
+$('mails').addEventListener('input',()=>store.set('rl_mails',$('mails').value||null));
 $('search').oninput=render;$('mails').oninput=votes;$('reload').onclick=load;$('publish').onclick=publish;
 $('save').onclick=()=>{
   const a=read(),bad=warnings(a).filter(w=>w[1]&&!w[0].startsWith('Bloquea'));
@@ -569,17 +571,23 @@ $('copy').onclick=async()=>{
   say('Copiado. Ahora toca «Abrir en GitHub».');
 };
 $('down').onclick=()=>{if(safe())el('a',{href:URL.createObjectURL(new Blob([$('out').value],{type:'application/json'})),download:'anuncios.json'}).click()};
-$('forget').onclick=()=>{store.set('rl_token',null);$('token').value='';$('remember').checked=false;say('Token olvidado.')};
+$('forget').onclick=()=>{store.set('rl_token',null);$('token').value='';say('Token olvidado.')};
 const theme=t=>{document.documentElement.dataset.theme=t;store.set('rl_theme',t)};
 theme(store.get('rl_theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
 $('theme').onclick=()=>theme(document.documentElement.dataset.theme==='light'?'dark':'light');
 addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
 (async()=>{
-  const t=store.get('rl_token');if(t){$('token').value=t;$('remember').checked=true}
+  const t=store.get('rl_token');if(t)$('token').value=t;
+  $('remember').checked=store.get('rl_remember')!=='no';
+  $('mails').value=store.get('rl_mails')||'';
+  const l=store.get('rl_lang'),tab=store.get('rl_tab');
   fill({});
   let pending=null,draft=null;try{pending=JSON.parse(store.get('rl_pending'));draft=JSON.parse(store.get('rl_draft'))}catch(e){}
   if(pending){items=pending.items;sha=pending.sha;loaded=true;dirty=true;render();say('Recuperé tus cambios sin publicar.')}else await load();
   if(draft&&draft.a){editing=items.find(x=>x.id===draft.id)||null;fill(draft.a)}
+  if(TAGS[l])$('plang').children[['es','en','pt'].indexOf(l)].click();
+  if(tab&&$(tab)){go(tab);preview()}
+  votes();
 })();
 </script>
 </body>
