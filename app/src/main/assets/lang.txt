@@ -699,3 +699,5 @@ Ya respondiste esta encuesta. ¡Gracias!	You already answered this poll. Thanks!
 Elige una opción o escribe tu idea	Pick an option or write your idea	Escolha uma opção ou escreva sua ideia
 Confirma el envío para que llegue tu respuesta	Confirm sending so your answer arrives	Confirme o envio para sua resposta chegar
 No se pudo abrir la app para enviar	Couldn't open the app to send	Não foi possível abrir o app para enviar
+Ver video	Watch video	Ver vídeo
+Marcar todo como leído	Mark all as read	Marcar tudo como lido

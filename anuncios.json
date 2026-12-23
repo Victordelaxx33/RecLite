@@ -1,36 +1,3 @@
 {
-  "anuncios": [
-    {
-      "id": "bienvenida-encuesta-1",
-      "activo": true,
-      "fecha": "22/12/2026",
-      "prioridad": 1,
-      "omitible": false,
-      "animacion": true,
-      "tipo": "cierre",
-      "estilo": "centro",
-      "icono": "cerrar",
-      "repetir": "siempre",
-      "imagen": "https://youtu.be/IcjuLVOEjR8?si=OMHg3TFJCtMbqFfy",
-      "enlace": "https://youtu.be/IcjuLVOEjR8?si=OMHg3TFJCtMbqFfy",
-      "enlace2": "https://youtu.be/IcjuLVOEjR8?si=OMHg3TFJCtMbqFfy",
-      "color": "#ff0000",
-      "titulo": {
-        "es": "ha sido hallado 🗣️🔥🔥🗣️🔥🗣️🔥🗣️🔥🗣️🔥🗣️🔥🗣️🗣️🔥🗣️🔥",
-        "en": "What do you want in RecLite?",
-        "pt": "O que você quer no RecLite?"
-      },
-      "mensaje": {
-        "es": "MAMATE UN GUEVO SAPO PAGA",
-        "en": "You can now get news right here. Help me choose what comes next.",
-        "pt": "Agora você pode ver as novidades aqui mesmo. Me ajude a escolher o que vem depois."
-      },
-      "omitir_texto": "Bfbfb",
-      "puntos": [
-        "Hehdjdbdvdbd",
-        "Deekeieedjene",
-        "Eejejrnr"
-      ]
-    }
-  ]
+  "anuncios": []
 }

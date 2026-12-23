@@ -9,13 +9,20 @@ y también queda en el botón del megáfono.
    (ver COMO_PUBLICAR_VERSION.md). Las versiones anteriores no muestran anuncios.
 
 ## Publicar un anuncio
-1. Abre `anuncios.html` (con GitHub Pages: https://victordelaxx33.github.io/RecLite/anuncios.html,
-   o descargado, en el navegador).
-2. Llena el formulario, mira la vista previa y pulsa **Guardar en la lista**.
-3. Pulsa **Copiar**, luego **Abrir en GitHub**, borra todo, pega y **Commit changes**.
+1. Abre `anuncios.html`.
+2. En **Anuncios**, elige una plantilla o edita uno. En **Editor**, pulsa **Guardar en la lista**.
+3. En **Publicar**:
+   - Directo: pega un token «fine-grained» de GitHub, limitado a este repositorio, con
+     *Contents: Read and write* y fecha de caducidad. No marques «recordar» en equipos ajenos.
+   - A mano: **Copiar**, **Abrir en GitHub**, pegar y **Commit changes**.
+
+Para quitar todo de la app: **Pausar todos** y publica.
 
 GitHub puede tardar unos minutos en servir el cambio, y la app revisa como mucho cada 10 minutos
 (al abrir el botón del megáfono revisa en el momento).
+
+El campo **Video** muestra la miniatura de YouTube (las versiones antiguas de la app no lo muestran).
+En **Votos** puedes pegar los correos de una encuesta y ver el recuento.
 
 ## Encuestas
 La app no tiene servidor, así que no cuenta votos sola. La respuesta te llega por correo

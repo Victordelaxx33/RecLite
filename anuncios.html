@@ -4,209 +4,417 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <title>RecLite · Panel de anuncios</title>
 <style>
-:root{--bg:#141218;--s1:#1d1b20;--s2:#2b2930;--s3:#36343b;--pri:#d0bcff;--onpri:#381e72;--pric:#4f378b;--txt:#e6e0e9;--txt2:#cac4d0;--line:#49454f;--ac:#d0bcff}
-*{box-sizing:border-box}
+:root{--bg:#121016;--s1:#1c1a21;--s2:#282530;--s3:#35313e;--pri:#d0bcff;--onpri:#321a6b;--pric:#46337a;--txt:#ece6f2;--txt2:#bdb6c9;--line:#413c4c;--red:#ff6b63;--warn:#ffc46b;--ok:#86dca0;--ac:#d0bcff}
+:root[data-theme=light]{--bg:#f6f3fb;--s1:#fff;--s2:#efeaf7;--s3:#e4ddf0;--pri:#6750a4;--onpri:#fff;--pric:#eaddff;--txt:#1d1a22;--txt2:#5c5666;--line:#d3ccde;--red:#b3261e;--warn:#8a5100;--ok:#216c3a}
+*{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 Nunito,system-ui,sans-serif}
-main{max-width:620px;margin:auto;padding:16px 16px 60px}
-h1{font-size:23px;margin:8px 0 2px} h2{font-size:17px;margin:0 0 6px}
-small,.hint{color:var(--txt2);font-size:13px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.bar{max-width:1080px;margin:auto;display:flex;align-items:center;gap:10px}
+.bar h1{font-size:19px;margin:0;flex:1;min-width:0}.bar h1 small{display:block;font-size:12px;font-weight:400}
+nav{max-width:1080px;margin:10px auto 0;display:flex;gap:6px;background:var(--s2);padding:4px;border-radius:30px}
+nav button{flex:1;background:none}nav button[aria-selected=true]{background:var(--pri);color:var(--onpri)}
+main{max-width:1080px;margin:auto;padding:0 16px 90px}
+h2{font-size:16px;margin:0 0 8px}small,.hint{color:var(--txt2);font-size:13px}
 section{background:var(--s1);border-radius:22px;padding:16px;margin-top:14px}
 label{display:block;font-size:13px;color:var(--txt2);margin:10px 0 4px}
 input,select,textarea{width:100%;background:var(--s2);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:11px 13px;font:inherit}
-textarea{min-height:76px;resize:vertical}
-input[type=color]{height:44px;padding:4px}
-input[type=checkbox]{width:auto;margin-right:8px}
+textarea{min-height:80px;resize:vertical}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+input[type=checkbox]{width:18px;height:18px;margin:0 8px 0 0;accent-color:var(--pri);flex:none}
 .check{display:flex;align-items:center;color:var(--txt);font-size:14px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button,a.btn{display:inline-block;border:0;border-radius:24px;padding:11px 18px;background:var(--s3);color:var(--txt);font:600 14px inherit;font-family:inherit;cursor:pointer;text-decoration:none;text-align:center}
-.pri{background:var(--pri);color:var(--onpri)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+button,a.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:24px;padding:10px 16px;background:var(--s3);color:var(--txt);font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer;text-decoration:none}
+.pri{background:var(--pri);color:var(--onpri)}.danger{color:var(--red)}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.item{display:flex;align-items:center;gap:8px;background:var(--s2);border-radius:16px;padding:10px 12px;margin-top:8px}
-.item b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.item button{padding:6px 12px}
-details summary{cursor:pointer;color:var(--pri);margin-top:12px}
-#prev{background:var(--s3);border-radius:28px;overflow:hidden}
-#phead{padding:20px;background:color-mix(in srgb,var(--ac) 24%,var(--s3))}
-#ptag{display:inline-block;background:var(--ac);color:#14121a;border-radius:12px;padding:3px 10px;font-size:11px;font-weight:700}
-#ptit{font-size:22px;font-weight:700;margin-top:10px;overflow-wrap:anywhere}
+.chips button{padding:7px 13px;font-size:13px}.chips button[aria-pressed=true]{background:var(--pric);box-shadow:inset 0 0 0 2px var(--pri)}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.icons button{border-radius:16px;height:52px;padding:0;background:var(--s2)}
+.icons button[aria-pressed=true]{background:var(--pric);box-shadow:inset 0 0 0 2px var(--pri)}
+.sw{width:36px;height:36px;border-radius:50%;padding:0}.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--s1),0 0 0 4px var(--txt)}
+input[type=color]{width:44px;height:36px;padding:2px;border-radius:12px}
+.item{background:var(--s2);border-radius:18px;padding:12px;margin-top:10px}
+.it{display:flex;gap:12px;align-items:center}.it>div:last-child{min-width:0;flex:1}
+.it b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plate{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none;background:color-mix(in srgb,var(--ac) 28%,var(--s3))}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:10px;padding:1px 8px;background:var(--s3);margin-right:4px}
+.badge.ok{color:var(--ok)}.badge.warn{color:var(--warn)}
+.item .row button{padding:7px 12px;font-size:13px}
+.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.grid{grid-template-columns:minmax(0,1fr) 360px}.side{position:sticky;top:120px;align-self:start}}
+.phone{border:8px solid #000;border-radius:36px;background:#0b0a0e;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.phone.centro{justify-content:center;padding:0 10px}.phone.completo{justify-content:flex-start}
+#prev{background:var(--s3);border-radius:28px 28px 0 0;overflow:hidden}.centro #prev{border-radius:28px}.completo #prev{border-radius:0;min-height:520px}
+#phead{padding:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 34%,var(--s3)),color-mix(in srgb,var(--ac) 10%,var(--s3)))}
+#phead .plate{width:52px;height:52px;border-radius:18px;background:var(--ac)}
+#ptag{display:inline-block;background:var(--ac);border-radius:12px;padding:3px 10px;font-size:11px;font-weight:700}
+#ptit{font-size:22px;font-weight:700;margin-top:12px;overflow-wrap:anywhere}
 #pbody{padding:8px 20px 18px;overflow-wrap:anywhere;white-space:pre-line}
-#pbody img{max-width:100%;border-radius:14px}
+#pbody img{max-width:100%;max-height:200px;border-radius:14px;display:block;margin:8px auto}
+.video{position:relative}.video:after{content:"▶";position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:#000c;color:#fff;display:flex;align-items:center;justify-content:center}
 .po{background:var(--s2);border-radius:16px;padding:10px 14px;margin-top:8px}
-.pb{background:var(--ac);color:#14121a;border-radius:24px;padding:11px;text-align:center;font-weight:700;margin-top:10px}
-#msg{position:fixed;left:16px;right:16px;bottom:16px;max-width:588px;margin:auto;background:var(--pric);border-radius:16px;padding:12px 16px;display:none}
+.pb{background:var(--ac);border-radius:24px;padding:11px;text-align:center;font-weight:700;margin-top:10px}
+#warns div{border-left:4px solid var(--warn);background:var(--s2);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:13px}
+#warns div.bad{border-color:var(--red)}
+.meter{height:10px;background:var(--s3);border-radius:5px;overflow:hidden}.meter i{display:block;height:100%;background:var(--pri)}
+#msg{position:fixed;left:16px;right:16px;bottom:16px;max-width:520px;margin:auto;background:var(--pric);border-radius:16px;padding:10px 14px;display:none;z-index:9;align-items:center;gap:10px}
+#msg span{flex:1}
 </style>
 </head>
 <body>
+<header>
+<div class="bar"><h1>Panel de anuncios<small id="state">Cargando…</small></h1><button id="theme" aria-label="Cambiar entre tema claro y oscuro">◐</button></div>
+<nav><button data-tab="t-list" aria-selected="true">Anuncios</button><button data-tab="t-edit">Editor</button><button data-tab="t-pub">Publicar</button><button data-tab="t-votes">Votos</button></nav>
+</header>
 <main>
-<h1>📣 Panel de anuncios</h1>
-<small>Crea el anuncio, guárdalo en la lista y súbelo a GitHub. A los usuarios les sale al abrir RecLite.</small>
 
+<div id="t-list" class="tab">
 <section>
-<h2>Anuncios publicados</h2>
-<div id="list"></div>
-<div class="row"><button id="new">＋ Nuevo</button><button id="reload">↻ Cargar de GitHub</button></div>
+<h2>Crear desde plantilla</h2>
+<div class="row chips" id="templates" style="margin-top:0"></div>
 </section>
-
-<section id="form">
-<h2>Editar anuncio</h2>
-<div class="two">
-<div><label>Tipo</label><select id="tipo"><option value="novedad">Novedad</option><option value="importante">Importante</option><option value="encuesta">Encuesta</option><option value="cierre">Cierre</option></select></div>
-<div><label>Forma de la ventana</label><select id="estilo"><option value="hoja">Hoja desde abajo</option><option value="centro">Centrada</option><option value="completo">Pantalla completa</option></select></div>
+<section>
+<h2>Tus anuncios</h2>
+<input id="search" type="search" placeholder="Buscar por título" aria-label="Buscar por título">
+<div id="list"></div>
+<div class="row"><button id="reload">Cargar de GitHub</button><button id="import">Importar archivo</button><button id="pauseall" class="danger">Pausar todos</button></div>
+<input id="file" type="file" accept=".json,application/json" hidden>
+</section>
 </div>
-<label>Título *</label><input id="titulo" maxlength="80">
-<label>Mensaje</label><textarea id="mensaje"></textarea>
-<label>Lista con ✓ (una por línea)</label><textarea id="puntos"></textarea>
 
+<div id="t-edit" class="tab grid" hidden>
+<div>
+<form id="form" autocomplete="off">
+<section>
+<h2>Contenido</h2>
+<div class="two">
+<div><label for="tipo">Tipo</label><select id="tipo"><option value="novedad">Novedad</option><option value="importante">Importante</option><option value="encuesta">Encuesta</option><option value="cierre">Cierre</option></select></div>
+<div><label for="estilo">Forma de la ventana</label><select id="estilo"><option value="hoja">Hoja desde abajo</option><option value="centro">Centrada</option><option value="completo">Pantalla completa</option></select></div>
+</div>
+<label for="titulo">Título * <span id="c_titulo"></span></label><input id="titulo" maxlength="80">
+<label for="mensaje">Mensaje <span id="c_mensaje"></span></label><textarea id="mensaje"></textarea>
+<label for="puntos">Lista con ✓ (una por línea)</label><textarea id="puntos"></textarea>
 <div id="pollbox">
-<label>Pregunta</label><input id="pregunta" placeholder="¿Qué quieres que agregue?">
-<label>Opciones (una por línea)</label><textarea id="opciones" placeholder="Editor de video&#10;Más temas&#10;Grabar con cámara"></textarea>
+<label for="pregunta">Pregunta</label><input id="pregunta" placeholder="¿Qué quieres que agregue?">
+<label for="opciones">Opciones (una por línea, máximo 12)</label><textarea id="opciones" placeholder="Editor de video&#10;Más temas"></textarea>
 <label class="check"><input type="checkbox" id="multiple">Puede elegir varias</label>
 <label class="check"><input type="checkbox" id="comentario">Dejar que escriba su idea</label>
-<label>¿Cómo te llega la respuesta?</label><select id="envio"><option value="correo">A tu correo (el usuario pulsa enviar)</option><option value="enlace">Abrir un enlace (formulario)</option></select>
-<label>Enlace del formulario (usa {voto}, {texto}, {id})</label><input id="envio_url" placeholder="https://docs.google.com/forms/...">
+<label for="envio">¿Cómo te llega la respuesta?</label><select id="envio"><option value="correo">A tu correo (el usuario pulsa enviar)</option><option value="enlace">Abrir un enlace (formulario)</option></select>
+<label for="envio_url">Enlace del formulario (usa {voto}, {texto}, {id})</label><input id="envio_url" placeholder="https://docs.google.com/forms/...">
 </div>
-
+</section>
+<section>
+<h2>Imagen, video y botones</h2>
+<label for="imagen">Imagen (enlace directo a .jpg o .png)</label><input id="imagen" placeholder="https://raw.githubusercontent.com/...">
+<label for="video">Video (YouTube u otro enlace)</label><input id="video" placeholder="https://youtu.be/...">
 <div class="two">
-<div><label>Botón principal</label><input id="boton" placeholder="Ver más"></div>
-<div><label>Enlace</label><input id="enlace" placeholder="https://"></div>
-<div><label>Segundo botón</label><input id="boton2"></div>
-<div><label>Enlace</label><input id="enlace2" placeholder="https://"></div>
+<div><label for="boton">Botón principal</label><input id="boton" placeholder="Ver más"></div>
+<div><label for="enlace">Enlace</label><input id="enlace" placeholder="https://"></div>
+<div><label for="boton2">Segundo botón</label><input id="boton2"></div>
+<div><label for="enlace2">Enlace</label><input id="enlace2" placeholder="https://"></div>
 </div>
-<label class="check" style="margin-top:12px"><input type="checkbox" id="omitible" checked>El usuario puede omitirlo</label>
-
-<details><summary>Más personalización</summary>
-<label class="check" style="margin-top:10px"><input type="checkbox" id="usecolor">Usar color propio</label><input type="color" id="color" value="#d0bcff">
+</section>
+<section>
+<h2>Apariencia</h2>
+<label>Ícono</label><div class="icons" id="icons"></div>
+<label>Color</label><div class="row" id="colors" style="margin-top:0"><input type="color" id="color" aria-label="Color propio"></div>
 <div class="two">
-<div><label>Ícono</label><select id="icono"><option value="">Según el tipo</option><option>megafono</option><option>estrella</option><option>rayo</option><option>info</option><option>campana</option><option>encuesta</option><option>juego</option><option>hoja</option><option>cerrar</option><option>descarga</option></select></div>
-<div><label>Etiqueta</label><input id="etiqueta" placeholder="NUEVO"></div>
-<div><label>¿Cuántas veces sale solo?</label><select id="repetir"><option value="una_vez">Una vez</option><option value="diario">Una vez al día</option><option value="siempre">Cada vez que abre</option></select></div>
-<div><label>Prioridad (mayor sale primero)</label><input id="prioridad" type="number" value="0"></div>
-<div><label>Desde</label><input id="desde" type="date"></div>
-<div><label>Hasta</label><input id="hasta" type="date"></div>
-<div><label>Versión mínima</label><input id="version_min" placeholder="3.1"></div>
-<div><label>Versión máxima</label><input id="version_max"></div>
-<div><label>Solo para idiomas</label><select id="idiomas"><option value="">Todos</option><option value="es">Español</option><option value="en">Inglés</option><option value="pt">Portugués</option></select></div>
-<div><label>Texto de «Omitir»</label><input id="omitir_texto"></div>
+<div><label for="etiqueta">Etiqueta</label><input id="etiqueta" placeholder="NUEVO"></div>
+<div><label for="omitir_texto">Texto de «Omitir»</label><input id="omitir_texto"></div>
 </div>
-<label>Imagen (enlace https)</label><input id="imagen" placeholder="https://raw.githubusercontent.com/...">
-<label class="check"><input type="checkbox" id="animacion" checked>Animaciones</label>
-<label class="check"><input type="checkbox" id="activo" checked>Activo (visible en la app)</label>
-</details>
-
-<details><summary>Traducción (inglés y portugués)</summary>
-<small>Si lo dejas vacío, se muestra en español. Las listas van en el mismo orden.</small>
+<label class="check" style="margin-top:12px"><input type="checkbox" id="animacion">Animaciones</label>
+</section>
+<section>
+<h2>Cuándo y a quién</h2>
+<label class="check"><input type="checkbox" id="activo">Activo (visible en la app)</label>
+<label class="check"><input type="checkbox" id="omitible">El usuario puede omitirlo</label>
+<div class="two">
+<div><label for="repetir">¿Cuántas veces sale solo?</label><select id="repetir"><option value="una_vez">Una vez</option><option value="diario">Una vez al día</option><option value="siempre">Cada vez que abre</option></select></div>
+<div><label for="prioridad">Prioridad (mayor sale primero)</label><input id="prioridad" type="number"></div>
+<div><label for="desde">Desde</label><input id="desde" type="date"></div>
+<div><label for="hasta">Hasta</label><input id="hasta" type="date"></div>
+<div><label for="version_min">Versión mínima</label><input id="version_min" placeholder="3.1"></div>
+<div><label for="version_max">Versión máxima</label><input id="version_max"></div>
+</div>
+<label for="idiomas">Solo para idiomas</label><select id="idiomas"><option value="">Todos</option><option value="es">Español</option><option value="en">Inglés</option><option value="pt">Portugués</option><option value="es,pt">Español y portugués</option></select>
+</section>
+<section>
+<details><summary><b>Traducción al inglés y portugués</b></summary>
+<small>Lo que dejes vacío se muestra en español. Las listas van en el mismo orden.</small>
 <div id="trans"></div>
 </details>
-<div class="row"><button class="pri" id="save">Guardar en la lista</button></div>
 </section>
-
-<section><h2>Vista previa</h2><div id="prev"><div id="phead"><span id="ptag"></span><div id="ptit"></div></div><div id="pbody"></div></div></section>
-
+</form>
+</div>
+<div class="side">
 <section>
-<h2>Publicar</h2>
-<small>1. Copia el archivo. 2. Abre GitHub, borra todo, pega y pulsa «Commit changes».</small>
-<div class="row"><button class="pri" id="copy">1. Copiar</button><a class="btn" id="gh" target="_blank" rel="noopener">2. Abrir en GitHub</a><button id="down">Descargar archivo</button></div>
-<textarea id="out" readonly style="margin-top:10px;font:12px monospace"></textarea>
+<div class="row chips" style="margin:0 0 10px" id="plang"></div>
+<div class="phone" id="phone"><div id="prev"><div id="phead"><div class="it"><div class="plate" id="picon"></div><div><span id="ptag"></span><div><small id="pdate"></small></div></div></div><div id="ptit"></div></div><div id="pbody"></div></div></div>
+<div id="warns"></div>
+<div class="row"><button class="pri" id="save">Guardar en la lista</button><button id="discard" class="danger">Descartar borrador</button></div>
 </section>
+</div>
+</div>
+
+<div id="t-pub" class="tab" hidden>
+<section>
+<h2>Publicar directo</h2>
+<small>Sube la lista a GitHub con un toque. Necesitas un token de GitHub «fine-grained» limitado al repositorio RecLite, con permiso <b>Contents: Read and write</b> y fecha de caducidad. No lo compartas.</small>
+<label for="token">Token</label><input id="token" type="password" placeholder="github_pat_…" autocomplete="off">
+<label class="check" style="margin-top:8px"><input type="checkbox" id="remember">Recordarlo en este navegador (solo en tu teléfono o PC)</label>
+<div class="row"><button class="pri" id="publish">Publicar en GitHub</button><button id="forget">Olvidar token</button><a class="btn" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crear token</a></div>
+</section>
+<section>
+<h2>Publicar a mano</h2>
+<small>Copia, abre GitHub, borra todo, pega y pulsa «Commit changes».</small>
+<div class="row"><button id="copy">1. Copiar</button><a class="btn" id="gh" target="_blank" rel="noopener">2. Abrir en GitHub</a><button id="down">Descargar archivo</button></div>
+<textarea id="out" readonly aria-label="Contenido de anuncios.json" style="margin-top:10px;font:12px monospace;min-height:220px"></textarea>
+</section>
+</div>
+
+<div id="t-votes" class="tab" hidden>
+<section>
+<h2>Contar votos</h2>
+<small>Pega el texto de los correos de la encuesta, uno detrás de otro. Se cuentan las líneas «Voto:» y «Comentario:». Nada se envía a ningún sitio.</small>
+<textarea id="mails" style="min-height:160px" placeholder="Voto: Más temas&#10;Comentario: ..."></textarea>
+<div id="result"></div>
+</section>
+</div>
 </main>
-<div id="msg" role="status"></div>
+<div id="msg" role="status"><span></span><button hidden>Deshacer</button></div>
 <script>
-const REPO='Victordelaxx33/RecLite';
+const REPO='Victordelaxx33/RecLite', API='https://api.github.com/repos/'+REPO+'/contents/anuncios.json';
+const ICONS={"megafono": ["M4 10 L9 10 L18 5 L18 18 L9 13 L4 13 Z", "M4 10 L9 10 L18 5 L18 18 L9 13 L4 13 Z M7 13.5 L8.5 19.5 L11.5 19.5 L10.2 13.6 M21 9.5 L21 13.5", ""], "estrella": ["M11 3 C12 8 14 10 19 11 C14 12 12 14 11 19 C10 14 8 12 3 11 C8 10 10 8 11 3 Z", "M11 3 C12 8 14 10 19 11 C14 12 12 14 11 19 C10 14 8 12 3 11 C8 10 10 8 11 3 Z M19 16 L19 21 M16.5 18.5 L21.5 18.5", ""], "rayo": ["M13 2.5 L5 13.5 L11 13.5 L10 21.5 L19 10 L13 10 Z", "M13 2.5 L5 13.5 L11 13.5 L10 21.5 L19 10 L13 10 Z", ""], "info": ["O 12 12 9", "O 12 12 9 M12 11 L12 16.5", "O 12 7.8 1.3"], "campana": ["M6 17 L6 10 C6 6.5 8.5 4.5 12 4.5 C15.5 4.5 18 6.5 18 10 L18 17 Z", "M6 17 L6 10 C6 6.5 8.5 4.5 12 4.5 C15.5 4.5 18 6.5 18 10 L18 17 M4 17 L20 17 M10 20.5 C11 21.5 13 21.5 14 20.5 M12 2.5 L12 4.5", ""], "encuesta": ["M5 12 L9 12 L9 20 L5 20 Z M10 4 L14 4 L14 20 L10 20 Z M15 9 L19 9 L19 20 L15 20 Z", "M5 12 L9 12 L9 20 L5 20 Z M10 4 L14 4 L14 20 L10 20 Z M15 9 L19 9 L19 20 L15 20 Z", ""], "juego": ["M7 7 L17 7 C21 7 22.5 18 19.5 18.5 C17.5 19 16.5 15.5 15 15.5 L9 15.5 C7.500 15.5 6.5 19 4.5 18.5 C1.5 18 3 7 7 7 Z", "M7 7 L17 7 C21 7 22.5 18 19.5 18.5 C17.5 19 16.5 15.5 15 15.5 L9 15.5 C7.5 15.5 6.5 19 4.5 18.5 C1.5 18 3 7 7 7 Z M8 9.5 L8 13.5 M6 11.5 L10 11.5", "O 15.5 10.5 1.2 O 17.5 12.8 1.2"], "hoja": ["M5 19 C4 9 10 5 20 4 C20 14 15 20 5 19 Z", "M5 19 C4 9 10 5 20 4 C20 14 15 20 5 19 Z M5 19 L13.5 10.5", ""], "cerrar": ["O 12 13 8", "M8 6.5 C5.5 8 4 10.3 4 13 C4 17.4 7.6 21 12 21 C16.4 21 20 17.4 20 13 C20 10.3 18.5 8 16 6.5 M12 3 L12 12", ""], "descarga": ["M4 15 L20 15 L20 20 L4 20 Z", "M12 3.5 L12 14 M7.5 10 L12 14.5 L16.5 10 M4 15 L4 20 L20 20 L20 15", ""], "regalo": ["M5 11 L19 11 L19 20 L5 20 Z", "M5 11 L19 11 L19 20 L5 20 Z M3.5 7.5 L20.5 7.5 L20.5 11 L3.5 11 Z M12 7.5 L12 20 M12 7.5 C9 7.5 7 6 7.5 4.5 C8.5 2.5 11.5 4 12 7.5 C12.5 4 15.5 2.5 16.5 4.5 C17 6 15 7.5 12 7.5", ""], "cohete": ["M12 3 C16 5.5 17 10 15.5 16 L8.5 16 C7 10 8 5.5 12 3 Z", "M12 3 C16 5.5 17 10 15.5 16 L8.5 16 C7 10 8 5.5 12 3 Z M8.3 12 L5 15 L5 18.5 L8.7 16 M15.7 12 L19 15 L19 18.5 L15.3 16 M12 18.5 L12 21.5", "O 12 9.5 1.8"], "corazon": ["M12 20 C5 15.5 3 12 3 9 C3 6 5.2 4.5 7.5 4.5 C9.5 4.5 11 5.5 12 7.5 C13 5.5 14.5 4.5 16.5 4.5 C18.8 4.5 21 6 21 9 C21 12 19 15.5 12 20 Z", "M12 20 C5 15.5 3 12 3 9 C3 6 5.2 4.5 7.5 4.5 C9.5 4.5 11 5.5 12 7.5 C13 5.5 14.5 4.5 16.5 4.5 C18.8 4.5 21 6 21 9 C21 12 19 15.5 12 20 Z", ""], "alerta": ["M12 3.5 L21.5 20 L2.5 20 Z", "M12 3.5 L21.5 20 L2.5 20 Z M12 9.5 L12 14", "O 12 17 1.2"], "herramienta": ["O 15.5 8.5 5", "M14 3.700 C10.5 4.5 9.5 8 10.7 10.7 L3.8 17.6 C2.8 19 5 21.2 6.4 20.2 L13.3 13.3 C16 14.5 19.5 13.500 20.3 10 L16.8 12 L13 11 L12 7.2 Z", ""]};
 const $=id=>document.getElementById(id);
-const TXT=['titulo','mensaje','etiqueta','boton','boton2','omitir_texto','pregunta'], LISTS=['puntos','opciones'];
-const PLAIN=['tipo','estilo','icono','repetir','desde','hasta','version_min','version_max','idiomas','imagen','enlace','enlace2','envio','envio_url'];
+const TXT=['titulo','mensaje','etiqueta','boton','boton2','omitir_texto','pregunta'],LISTS=['puntos','opciones'];
+const PLAIN=['tipo','estilo','repetir','desde','hasta','version_min','version_max','idiomas','imagen','video','enlace','enlace2','envio','envio_url'];
 const NAMES={titulo:'Título',mensaje:'Mensaje',etiqueta:'Etiqueta',boton:'Botón principal',boton2:'Segundo botón',omitir_texto:'Omitir',pregunta:'Pregunta',puntos:'Lista ✓',opciones:'Opciones'};
-let items=[],cur=-1,loaded=false,dirty=false;
-$('gh').href='https://github.com/'+REPO+'/edit/main/anuncios.json';
-for(const [l,n] of [['en','Inglés'],['pt','Portugués']]) for(const f of [...TXT,...LISTS]){
-  const lb=document.createElement('label');lb.textContent=n+' · '+NAMES[f];
-  const e=document.createElement(f==='mensaje'||LISTS.includes(f)?'textarea':'input');e.id=f+'_'+l;
-  $('trans').append(lb,e);
-}
-function say(t){const m=$('msg');m.textContent=t;m.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>m.style.display='none',3500)}
+const TAGS={es:{novedad:'Novedad',importante:'Importante',encuesta:'Encuesta',cierre:'Aviso de cierre',send:'Enviar respuesta',skip:'Omitir',idea:'Escribe aquí qué te gustaría ver'},en:{novedad:'News',importante:'Important',encuesta:'Survey',cierre:'Closing notice',send:'Send answer',skip:'Skip',idea:'Write what you would like to see'},pt:{novedad:'Novidade',importante:'Importante',encuesta:'Enquete',cierre:'Aviso de encerramento',send:'Enviar resposta',skip:'Pular',idea:'Escreva o que você quer ver'}};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+let items=[],editing=null,icon='',color='',lang='es',loaded=false,dirty=false,sha=null;
+
+function el(tag,props,...kids){const e=document.createElement(tag);Object.assign(e,props||{});e.append(...kids);return e}
+function svg(name,col){const d=ICONS[name]||ICONS.megafono,path=s=>s.replace(/O ([\d.]+) ([\d.]+) ([\d.]+)/g,(m,x,y,r)=>`M${x-(-r)} ${y} A${r} ${r} 0 1 1 ${x-r} ${y} A${r} ${r} 0 1 1 ${x-(-r)} ${y} Z`);
+  const s=el('span');s.innerHTML=`<svg viewBox="0 0 24 24" width="28" height="28" style="color:${col||'currentColor'};display:block"><path d="${path(d[0])}" fill="currentColor" opacity=".27"/><path d="${path(d[2])}" fill="currentColor"/><path d="${path(d[1])}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;return s}
+let timer;
+function say(t,undo){const m=$('msg'),b=m.lastElementChild;m.firstElementChild.textContent=t;b.hidden=!undo;b.onclick=()=>{m.style.display='none';undo()};m.style.display='flex';clearTimeout(timer);timer=setTimeout(()=>m.style.display='none',undo?7000:4000)}
+function go(id){for(const t of document.querySelectorAll('.tab'))t.hidden=t.id!==id;for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',b.dataset.tab===id);scrollTo(0,0)}
 const get=(v,l)=>v&&typeof v==='object'?(v[l]||''):(l==='es'?(v||''):'');
 const lines=id=>$(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
-function pack(es,en,pt){if(!en&&!pt)return es;const o={es};if(en)o.en=en;if(pt)o.pt=pt;return o}
+const pack=(es,en,pt)=>{if(!en&&!pt)return es;const o={es};if(en)o.en=en;if(pt)o.pt=pt;return o};
+const ytid=u=>(/^https:\/\/(?:www\.|m\.)?(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|live\/))([\w-]{11})/.exec(u||'')||[])[1];
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const newId=()=>'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const iconFor=a=>ICONS[a.icono]?a.icono:({encuesta:'encuesta',importante:'alerta',cierre:'cerrar'}[a.tipo]||'megafono');
+const colorFor=a=>/^#[0-9a-f]{6}$/i.test(a.color||'')?a.color:({importante:'#ffb95c',cierre:'#ff6b63'}[a.tipo]||'#d0bcff');
+const onColor=c=>{const n=parseInt(c.slice(1),16);return((n>>16&255)*299+(n>>8&255)*587+(n&255)*114)/1000>140?'#14121a':'#fff'};
+
+/* ---------- formulario ---------- */
 function read(){
-  const a={id:(cur>=0&&items[cur].id)||'a'+Date.now().toString(36),activo:$('activo').checked,
-    fecha:(cur>=0&&items[cur].fecha)||new Date().toLocaleDateString('es-VE'),
-    prioridad:parseInt($('prioridad').value,10)||0,omitible:$('omitible').checked,animacion:$('animacion').checked,
-    multiple:$('multiple').checked,comentario:$('comentario').checked};
+  const a={id:editing?editing.id:newId(),activo:$('activo').checked,fecha:editing&&editing.fecha||new Date().toLocaleDateString('es-VE'),
+    prioridad:parseInt($('prioridad').value,10)||0,omitible:$('omitible').checked,animacion:$('animacion').checked,multiple:$('multiple').checked,comentario:$('comentario').checked};
   for(const f of PLAIN){const v=$(f).value.trim();if(v)a[f]=v}
-  if($('usecolor').checked)a.color=$('color').value;
+  if(icon)a.icono=icon;if(color)a.color=color;
   for(const f of TXT){const v=pack($(f).value.trim(),$(f+'_en').value.trim(),$(f+'_pt').value.trim());if(v)a[f]=v}
   for(const f of LISTS){const es=lines(f),en=lines(f+'_en'),pt=lines(f+'_pt');if(es.length)a[f]=es.map((s,i)=>pack(s,en[i]||'',pt[i]||''))}
   if(a.tipo!=='encuesta')for(const k of ['pregunta','opciones','multiple','comentario','envio','envio_url'])delete a[k];
   return a;
 }
 function fill(a){
-  for(const f of PLAIN){const e=$(f);e.value=a[f]||(e.tagName==='SELECT'?e.options[0].value:'')}
+  for(const f of PLAIN){const e=$(f),v=a[f]||(e.tagName==='SELECT'?e.options[0].value:'');
+    if(e.tagName==='SELECT'&&![...e.options].some(o=>o.value===v))e.add(new Option(v,v));e.value=v}
   for(const f of ['activo','omitible','animacion'])$(f).checked=a[f]!==false;
   for(const f of ['multiple','comentario'])$(f).checked=!!a[f];
-  $('usecolor').checked=!!a.color;$('color').value=a.color||'#d0bcff';$('prioridad').value=a.prioridad||0;
+  icon=a.icono||'';color=a.color||'';$('prioridad').value=a.prioridad||0;
   for(const f of TXT)for(const l of ['es','en','pt'])$(l==='es'?f:f+'_'+l).value=get(a[f],l);
   for(const f of LISTS)for(const l of ['es','en','pt'])$(l==='es'?f:f+'_'+l).value=(a[f]||[]).map(v=>get(v,l)).join('\n');
   preview();
 }
-function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-function preview(){
-  const a=read(),es=v=>get(v,'es');
-  $('pollbox').hidden=a.tipo!=='encuesta';
-  $('prev').style.setProperty('--ac',a.color||({importante:'#ffb95c',cierre:'#ff5449'}[a.tipo]||'#d0bcff'));
-  $('ptag').textContent=es(a.etiqueta)||{novedad:'Novedad',importante:'Importante',encuesta:'Encuesta',cierre:'Aviso de cierre'}[a.tipo];
-  $('ptit').textContent=es(a.titulo)||'Tu título';
-  const b=$('pbody');b.textContent='';
-  if(/^https:\/\//.test(a.imagen||'')){const i=el('img');i.src=a.imagen;i.alt='';b.append(i)}
-  if(a.mensaje)b.append(el('div','',es(a.mensaje)));
-  for(const p of a.puntos||[])b.append(el('div','','✓ '+es(p)));
-  if(a.pregunta)b.append(el('h2','',es(a.pregunta)));
-  for(const o of a.opciones||[])b.append(el('div','po',es(o)));
-  if(a.comentario)b.append(el('div','po','Escribe aquí qué te gustaría ver'));
-  if(a.tipo==='encuesta')b.append(el('div','pb','Enviar respuesta'));
-  if(a.boton&&a.enlace)b.append(el('div','pb',es(a.boton)));
-  if(a.boton2&&a.enlace2)b.append(el('div','po',es(a.boton2)));
-  if(a.omitible)b.append(el('div','po',es(a.omitir_texto)||'Omitir'));
+function open_(a,isNew){editing=isNew?null:a;fill(a);go('t-edit')}
+function warnings(a){
+  const w=[],bad=t=>w.push([t,true]),warn=t=>w.push([t]);
+  if(!a.titulo||!get(a.titulo,'es'))bad('Falta el título en español.');
+  for(const f of ['enlace','enlace2','envio_url','imagen','video'])if(a[f]&&!/^https:\/\//.test(a[f]))bad('Los enlaces deben empezar con https:// ('+f+').');
+  if(ytid(a.imagen))bad('El enlace de imagen es un video de YouTube: ponlo en «Video».');
+  else if(a.imagen&&!/\.(png|jpe?g|webp|gif)(\?|$)/i.test(a.imagen))warn('La imagen no termina en .jpg o .png: comprueba que se vea en la vista previa.');
+  if(!a.omitible)bad('Bloquea la app: nadie podrá cerrar esta ventana.');
+  if(!a.omitible||a.repetir==='siempre')warn('Saldrá cada vez que abran la app.');
+  if(!!get(a.boton,'es')!==!!a.enlace||!!get(a.boton2,'es')!==!!a.enlace2)warn('Un botón necesita texto y enlace; si falta uno, no sale.');
+  if(a.tipo==='encuesta'&&!(a.opciones||[]).length&&!a.comentario)warn('La encuesta no tiene opciones ni campo para escribir.');
+  if(a.desde&&a.hasta&&a.desde>a.hasta)bad('La fecha «Desde» es posterior a «Hasta».');
+  if(a.titulo&&get(a.titulo,'es')&&!get(a.titulo,'en'))warn('Sin traducción al inglés: saldrá en español.');
+  return w;
 }
-function output(){$('out').value=JSON.stringify({anuncios:items},null,2)+'\n'}
+function preview(){
+  const a=read(),t=v=>get(v,lang)||get(v,'es'),ac=colorFor(a),T=TAGS[lang];
+  $('pollbox').hidden=a.tipo!=='encuesta';
+  $('c_titulo').textContent=`(${$('titulo').value.length}/80)`;$('c_mensaje').textContent=`(${$('mensaje').value.length})`;
+  for(const b of $('icons').children)b.setAttribute('aria-pressed',b.dataset.v===icon);
+  for(const b of document.querySelectorAll('.sw'))b.setAttribute('aria-pressed',b.dataset.v===color);
+  $('color').value=ac;
+  $('phone').className='phone '+a.estilo;$('phone').style.setProperty('--ac',ac);
+  $('picon').replaceChildren(svg(iconFor(a),onColor(ac)));
+  $('ptag').textContent=t(a.etiqueta)||T[a.tipo];$('ptag').style.color=onColor(ac);
+  $('pdate').textContent=a.fecha;$('ptit').textContent=t(a.titulo)||'Tu título';
+  const b=$('pbody');b.replaceChildren();
+  const img=(src,cls)=>{const i=el('img',{src,alt:''});i.onerror=()=>i.parentNode.remove();b.append(el('div',{className:cls||''},i))};
+  if(ytid(a.imagen)){a.video=a.video||a.imagen;delete a.imagen}
+  if(/^https:\/\//.test(a.imagen||''))img(a.imagen);
+  if(a.video){const y=ytid(a.video);if(y&&!a.imagen)img(`https://img.youtube.com/vi/${y}/mqdefault.jpg`,'video');else b.append(el('div',{className:'po',textContent:'Ver video'}))}
+  if(a.mensaje)b.append(el('div',{textContent:t(a.mensaje)}));
+  for(const p of a.puntos||[])b.append(el('div',{textContent:'✓ '+t(p)}));
+  if(a.pregunta)b.append(el('h2',{textContent:t(a.pregunta)}));
+  for(const o of a.opciones||[])b.append(el('div',{className:'po',textContent:t(o)}));
+  if(a.comentario)b.append(el('div',{className:'po',textContent:T.idea}));
+  const main=(text)=>{const e=el('div',{className:'pb',textContent:text});e.style.color=onColor(ac);b.append(e)};
+  if(a.tipo==='encuesta'&&((a.opciones||[]).length||a.comentario))main(T.send);
+  if(a.boton&&a.enlace)main(t(a.boton));
+  if(a.boton2&&a.enlace2)b.append(el('div',{className:'po',textContent:t(a.boton2)}));
+  if(a.omitible)b.append(el('div',{className:'po',textContent:t(a.omitir_texto)||T.skip}));
+  $('warns').replaceChildren(...warnings(read()).map(([x,bad])=>el('div',{className:bad?'bad':'',textContent:x})));
+}
+const changed=()=>{preview();store.set('rl_draft',JSON.stringify({a:read(),id:editing&&editing.id}))};
+
+/* ---------- lista ---------- */
+function status(a){
+  if(a.activo===false)return['Pausado',''];
+  if(a.hasta&&a.hasta<today())return['Vencido',''];
+  if(a.desde&&a.desde>today())return['Programado','warn'];
+  return['Activo','ok'];
+}
+function commit(undoText){dirty=true;render();if(undoText)say(undoText.text,undoText.undo)}
+function change(fn,text){const before=JSON.stringify(items),was=dirty;fn();commit({text,undo(){items=JSON.parse(before);dirty=was;render()}})}
 function render(){
-  const l=$('list');l.textContent='';
-  if(!items.length)l.append(el('small','',loaded?'No hay anuncios todavía.':'Sin cargar.'));
-  items.forEach((a,i)=>{
-    const r=el('div','item'),ed=el('button','','Editar'),rm=el('button','','Borrar');
-    r.append(el('b','',(a.activo===false?'⏸ ':'')+get(a.titulo,'es')),ed,rm);
-    ed.onclick=()=>{cur=i;fill(a);$('form').scrollIntoView({behavior:'smooth'})};
-    rm.onclick=()=>{if(confirm('¿Borrar este anuncio?')){items.splice(i,1);cur=-1;dirty=true;fill({});render()}};
-    l.append(r);
-  });
-  output();
+  const q=$('search').value.toLowerCase(),l=$('list');l.replaceChildren();
+  const order=[...items].sort((x,y)=>(y.prioridad||0)-(x.prioridad||0));
+  const shown=order.filter(a=>get(a.titulo,'es').toLowerCase().includes(q));
+  if(!shown.length)l.append(el('p',{className:'hint',textContent:!loaded&&!items.length?'Sin cargar.':q?'Nada coincide.':'No hay anuncios. Elige una plantilla para crear el primero.'}));
+  for(const a of shown){
+    const [st,cls]=status(a),plate=el('div',{className:'plate'},svg(iconFor(a)));plate.style.setProperty('--ac',colorFor(a));
+    const meta=el('small',{},el('span',{className:'badge '+cls,textContent:st}),el('span',{className:'badge',textContent:TAGS.es[a.tipo]||a.tipo}));
+    if(a.omitible===false)meta.append(el('span',{className:'badge warn',textContent:'Bloquea'}));
+    const btn=(textContent,onclick,className='')=>el('button',{type:'button',textContent,onclick,className});
+    const move=dir=>{const i=order.indexOf(a),j=i+dir;if(j<0||j>=order.length)return;change(()=>{[order[i],order[j]]=[order[j],order[i]];order.forEach((x,k)=>x.prioridad=order.length-k);items=order},'Orden cambiado.')};
+    l.append(el('div',{className:'item'},el('div',{className:'it'},plate,el('div',{},el('b',{textContent:get(a.titulo,'es')}),meta)),
+      el('div',{className:'row'},btn('Editar',()=>open_(a)),
+        btn(a.activo===false?'Activar':'Pausar',()=>change(()=>a.activo=a.activo===false,'Listo. Falta publicar.')),
+        btn('Duplicar',()=>open_(Object.assign(JSON.parse(JSON.stringify(a)),{id:newId(),fecha:'',activo:true}),true)),
+        btn('↑',()=>move(-1)),btn('↓',()=>move(1)),
+        btn('Borrar',()=>change(()=>items.splice(items.indexOf(a),1),'Anuncio borrado.'),'danger'))));
+  }
+  $('out').value=JSON.stringify({anuncios:items},null,2)+'\n';
+  $('state').textContent=dirty?'Hay cambios sin publicar':loaded?'Igual que en GitHub':'Sin conexión con GitHub';
+  store.set('rl_pending',dirty?JSON.stringify({items,sha}):null);
+}
+
+/* ---------- GitHub ---------- */
+const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function api(opts){
+  const h={Accept:'application/vnd.github+json'},t=$('token').value.trim();if(t)h.Authorization='Bearer '+t;
+  return fetch(API,Object.assign({headers:h,cache:'no-store'},opts));
 }
 async function load(){
   if(dirty&&!confirm('Se perderán los cambios que no has publicado. ¿Cargar?'))return;
   try{
-    const r=await fetch('https://raw.githubusercontent.com/'+REPO+'/HEAD/anuncios.json?t='+Date.now(),{cache:'no-store'});
-    if(r.status===404){items=[]}else{if(!r.ok)throw 0;items=(await r.json()).anuncios||[]}
-    loaded=true;dirty=false;cur=-1;render();
-  }catch(e){say('No pude leer anuncios.json de GitHub. Revisa tu conexión o que el archivo esté bien escrito.')}
+    let r=await api();
+    if(r.ok){const j=await r.json();items=JSON.parse(unb64(j.content)).anuncios||[];sha=j.sha}
+    else if(r.status===404){items=[];sha=null}
+    else{r=await fetch('https://raw.githubusercontent.com/'+REPO+'/HEAD/anuncios.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;items=(await r.json()).anuncios||[];sha=null}
+    loaded=true;dirty=false;render();
+  }catch(e){say('No pude leer anuncios.json de GitHub. Revisa la conexión, el token o el archivo.');render()}
 }
-$('form').addEventListener('input',preview);
-$('new').onclick=()=>{cur=-1;fill({});$('form').scrollIntoView({behavior:'smooth'})};
-$('reload').onclick=load;
-$('save').onclick=()=>{
-  if(!$('titulo').value.trim())return say('Ponle un título al anuncio.');
-  for(const f of ['enlace','enlace2','envio_url','imagen'])if($(f).value.trim()&&!/^https:\/\//.test($(f).value.trim()))return say('Los enlaces deben empezar con https://');
-  const a=read();if(cur>=0)items[cur]=a;else{items.unshift(a);cur=0}
-  dirty=true;render();say('Guardado en la lista. Ahora publícalo abajo.');
+const blockers=()=>items.filter(a=>a.activo!==false&&a.omitible===false);
+const safe=()=>!blockers().length||prompt('Hay un anuncio que BLOQUEA la app a todos:\n«'+get(blockers()[0].titulo,'es')+'»\nEscribe BLOQUEAR para continuar.')==='BLOQUEAR';
+async function publish(){
+  const t=$('token').value.trim();if(!t)return say('Pega tu token primero.');
+  if(!loaded)return say('Primero carga los anuncios de GitHub, para no borrar los que ya hay.');
+  if(!safe())return;
+  $('publish').disabled=true;
+  try{
+    const cur=await api();if(!cur.ok&&cur.status!==404)throw cur.status;
+    const now=cur.ok?(await cur.json()).sha:null;
+    if(now!==sha&&!confirm(sha?'El archivo cambió en GitHub desde que lo cargaste. ¿Reemplazarlo con tu lista?':'No pude comparar con GitHub. ¿Reemplazar anuncios.json con tu lista?'))return;
+    const r=await api({method:'PUT',body:JSON.stringify({message:'Anuncios: actualizar desde el panel',content:b64($('out').value),sha:now||undefined})});
+    if(!r.ok)throw r.status;
+    sha=(await r.json()).content.sha;dirty=false;render();say('Publicado. La app puede tardar unos minutos en verlo.');
+    store.set('rl_token',$('remember').checked?t:null);
+  }catch(e){say(e===401?'El token no es válido o caducó.':e===403||e===404?'El token no tiene permiso de escritura en RecLite.':'No se pudo publicar. Inténtalo otra vez.')}
+  finally{$('publish').disabled=false}
+}
+
+/* ---------- votos ---------- */
+function votes(){
+  const count=new Map(),notes=[];let n=0;
+  const known=items.flatMap(a=>(a.opciones||[]).map(o=>get(o,'es')));
+  for(const line of $('mails').value.split('\n')){
+    let m=/^[>\s]*Voto:\s*(.*)$/i.exec(line);
+    if(m&&m[1].trim()){n++;let rest=m[1].trim();const found=known.filter(o=>(', '+rest+', ').includes(', '+o+', '));
+      for(const v of found.length?new Set(found):rest.split(', '))count.set(v,(count.get(v)||0)+1)}
+    m=/^[>\s]*Comentario:\s*(.+)$/i.exec(line);if(m&&m[1].trim())notes.push(m[1].trim());
+  }
+  const out=$('result');out.replaceChildren();
+  if(n)out.append(el('p',{className:'hint',textContent:n+' respuesta(s) con voto'}));
+  for(const [v,c] of [...count].sort((a,b)=>b[1]-a[1])){const bar=el('i');bar.style.width=c/n*100+'%';out.append(el('label',{textContent:`${v} — ${c} (${Math.round(c/n*100)}%)`}),el('div',{className:'meter'},bar))}
+  if(notes.length)out.append(el('h2',{textContent:'Comentarios',style:'margin-top:14px'}),...notes.map(x=>el('div',{className:'po',textContent:x})));
+}
+
+/* ---------- arranque ---------- */
+for(const [l,n] of [['en','Inglés'],['pt','Portugués']])for(const f of [...TXT,...LISTS]){
+  $('trans').append(el('label',{textContent:n+' · '+NAMES[f],htmlFor:f+'_'+l}),el(f==='mensaje'||LISTS.includes(f)?'textarea':'input',{id:f+'_'+l}));
+}
+for(const v of ['',...Object.keys(ICONS)]){const b=el('button',{type:'button',title:v||'Según el tipo',onclick(){icon=v;changed()}},v?svg(v):'Auto');b.dataset.v=v;b.setAttribute('aria-label',v||'Según el tipo');$('icons').append(b)}
+for(const v of ['','#d0bcff','#80cbff','#86dca0','#ffd45c','#ff9a62','#ff6b63','#ff8fc7']){
+  const b=el('button',{type:'button',className:'sw',textContent:v?'':'A',onclick(){color=v;changed()}});b.dataset.v=v;b.style.background=v;b.setAttribute('aria-label',v?'Color '+v:'Color según el tipo');$('colors').insertBefore(b,$('color'))}
+for(const [v,n] of [['es','Español'],['en','Inglés'],['pt','Portugués']]){
+  const b=el('button',{type:'button',textContent:n,onclick(){lang=v;for(const x of $('plang').children)x.setAttribute('aria-pressed',x===b);preview()}});b.setAttribute('aria-pressed',v==='es');$('plang').append(b)}
+const TEMPLATES={
+  'En blanco':{},
+  'Nueva versión':{tipo:'novedad',icono:'cohete',titulo:{es:'Nueva versión disponible',en:'New version available',pt:'Nova versão disponível'},mensaje:{es:'Actualiza para tener las últimas mejoras.',en:'Update to get the latest improvements.',pt:'Atualize para ter as melhorias mais recentes.'},boton:{es:'Descargar',en:'Download',pt:'Baixar'},enlace:'https://github.com/'+REPO+'/releases'},
+  'Encuesta':{tipo:'encuesta',titulo:{es:'¿Qué quieres en RecLite?',en:'What do you want in RecLite?',pt:'O que você quer no RecLite?'},opciones:[{es:'Editor de video',en:'Video editor',pt:'Editor de vídeo'},{es:'Más temas',en:'More themes',pt:'Mais temas'}],comentario:true},
+  'Aviso importante':{tipo:'importante',estilo:'centro',titulo:{es:'Aviso importante',en:'Important notice',pt:'Aviso importante'}},
+  'Video':{tipo:'novedad',icono:'estrella',titulo:{es:'Mira el video',en:'Watch the video',pt:'Veja o vídeo'}},
+  'Apóyame':{tipo:'novedad',icono:'corazon',color:'#ff8fc7',titulo:{es:'Apoya a RecLite',en:'Support RecLite',pt:'Apoie o RecLite'}}
 };
+for(const [n,t] of Object.entries(TEMPLATES))$('templates').append(el('button',{type:'button',textContent:n,onclick(){open_(Object.assign({},t),true);changed()}}));
+document.querySelector('nav').onclick=e=>{if(e.target.dataset.tab){go(e.target.dataset.tab);preview()}};
+$('form').oninput=e=>{if(e.target.id==='color')color=e.target.value;changed()};
+$('form').onsubmit=e=>e.preventDefault();
+$('search').oninput=render;$('mails').oninput=votes;$('reload').onclick=load;$('publish').onclick=publish;
+$('save').onclick=()=>{
+  const a=read(),bad=warnings(a).filter(w=>w[1]&&!w[0].startsWith('Bloquea'));
+  if(bad.length)return say(bad[0][0]);
+  const i=editing?items.findIndex(x=>x.id===a.id):-1;
+  if(i<0)items.unshift(a);else items[i]=a;
+  editing=a;store.set('rl_draft',null);commit();go('t-list');say('Guardado. Falta publicarlo en «Publicar».');
+};
+$('discard').onclick=()=>{store.set('rl_draft',null);editing=null;fill({});go('t-list')};
+$('pauseall').onclick=()=>change(()=>items.forEach(a=>a.activo=false),'Todos pausados. Publica para que desaparezcan de la app.');
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const j=JSON.parse(await f.text());if(!Array.isArray(j.anuncios))throw 0;change(()=>items=j.anuncios,'Archivo importado.')}catch(x){say('Ese archivo no es un anuncios.json válido.')}};
+$('gh').href='https://github.com/'+REPO+'/edit/main/anuncios.json';
 $('copy').onclick=async()=>{
   if(!loaded&&!confirm('No se cargaron los anuncios de GitHub: publicar podría borrar los anteriores. ¿Seguir?'))return;
-  try{await navigator.clipboard.writeText($('out').value);say('Copiado. Ahora toca «Abrir en GitHub».')}
-  catch(e){$('out').select();document.execCommand('copy');say('Copiado.')}
+  if(!safe())return;
+  try{await navigator.clipboard.writeText($('out').value)}catch(e){$('out').select();document.execCommand('copy')}
+  say('Copiado. Ahora toca «Abrir en GitHub».');
 };
-$('down').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([$('out').value],{type:'application/json'}));a.download='anuncios.json';a.click()};
+$('down').onclick=()=>{if(safe())el('a',{href:URL.createObjectURL(new Blob([$('out').value],{type:'application/json'})),download:'anuncios.json'}).click()};
+$('forget').onclick=()=>{store.set('rl_token',null);$('token').value='';$('remember').checked=false;say('Token olvidado.')};
+const theme=t=>{document.documentElement.dataset.theme=t;store.set('rl_theme',t)};
+theme(store.get('rl_theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+$('theme').onclick=()=>theme(document.documentElement.dataset.theme==='light'?'dark':'light');
 addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
-fill({});render();load();
+(async()=>{
+  const t=store.get('rl_token');if(t){$('token').value=t;$('remember').checked=true}
+  fill({});
+  let pending=null,draft=null;try{pending=JSON.parse(store.get('rl_pending'));draft=JSON.parse(store.get('rl_draft'))}catch(e){}
+  if(pending){items=pending.items;sha=pending.sha;loaded=true;dirty=true;render();say('Recuperé tus cambios sin publicar.')}else await load();
+  if(draft&&draft.a){editing=items.find(x=>x.id===draft.id)||null;fill(draft.a)}
+})();
 </script>
 </body>
 </html>

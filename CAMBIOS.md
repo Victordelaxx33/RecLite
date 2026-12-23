@@ -1,3 +1,14 @@
+# RecLite 3.1 (parche anuncios 2)
+
+Pedido del dueño. No se compiló ni se probó en un teléfono.
+
+- Iconos de anuncios nuevos en dos tonos (`AnuncioIcon.java`), 15 en total; el panel usa la misma geometría.
+- Anuncios con video: miniatura de YouTube con botón de reproducir.
+- Buzón: vista previa del mensaje, fecha y «Marcar todo como leído».
+- Panel `anuncios.html` rehecho (ver ANUNCIOS.md).
+
+---
+
 # RecLite 3.1 (parche tarjeta de Grabar)
 
 Pedido del dueño. No se compiló ni se probó en un teléfono.

@@ -68,14 +68,20 @@ class AnuncioUi {
         return lum > 140 ? 0xFF14121A : 0xFFFFFFFF;
     }
 
-    static int iconOf(Anuncios.A a) {
-        String[] names = {"megafono", "estrella", "rayo", "info", "campana", "encuesta", "juego", "hoja", "cerrar", "descarga"};
-        int[] ids = {IconView.ANNOUNCE, IconView.STAR, IconView.BOLT, IconView.INFO, IconView.BELL, IconView.STACK, IconView.GAME, IconView.LEAF, IconView.CLOSE, IconView.DOWNLOAD};
-        for (int i = 0; i < names.length; i++) if (names[i].equals(a.icono)) return ids[i];
-        if (a.tipo.equals("encuesta")) return IconView.STACK;
-        if (a.tipo.equals("importante")) return IconView.INFO;
-        if (a.tipo.equals("cierre")) return IconView.BELL;
-        return IconView.ANNOUNCE;
+    static String iconOf(Anuncios.A a) {
+        if (AnuncioIcon.has(a.icono)) return a.icono;
+        if (a.tipo.equals("encuesta")) return "encuesta";
+        if (a.tipo.equals("importante")) return "alerta";
+        if (a.tipo.equals("cierre")) return "cerrar";
+        return "megafono";
+    }
+
+    /** Icono del anuncio dentro de una placa redondeada. */
+    private FrameLayout plate(Anuncios.A a, int size, int icon, int fill, int color) {
+        FrameLayout f = new FrameLayout(m);
+        f.setBackground(m.shape(fill, size / 3));
+        f.addView(new AnuncioIcon(m, iconOf(a), color), new FrameLayout.LayoutParams(m.dp(icon), m.dp(icon), Gravity.CENTER));
+        return f;
     }
 
     static String typeName(Anuncios.A a) {
@@ -154,10 +160,7 @@ class AnuncioUi {
         LinearLayout top = m.hbox();
         FrameLayout badge = new FrameLayout(m);
         if (fx) badge.addView(new Rings(m, ac, 0.6f, 2), new FrameLayout.LayoutParams(m.dp(72), m.dp(72), Gravity.CENTER));
-        FrameLayout plate = new FrameLayout(m);
-        plate.setBackground(m.shape(ac, 18));
-        plate.addView(new IconView(m, iconOf(a), on(ac)), new FrameLayout.LayoutParams(m.dp(28), m.dp(28), Gravity.CENTER));
-        badge.addView(plate, new FrameLayout.LayoutParams(m.dp(52), m.dp(52), Gravity.CENTER));
+        badge.addView(plate(a, 54, 32, ac, on(ac)), new FrameLayout.LayoutParams(m.dp(52), m.dp(52), Gravity.CENTER));
         top.addView(badge, new LinearLayout.LayoutParams(m.dp(72), m.dp(72)));
         LinearLayout tags = m.column();
         TextView tag = a.etiqueta.length() > 0 ? raw(a.etiqueta, 11, on(ac), 1) : m.t(typeName(a), 11, on(ac), 1);
@@ -181,6 +184,29 @@ class AnuncioUi {
             iv.setVisibility(View.GONE);
             body.addView(iv, m.lp(MainActivity.MATCH, MainActivity.WRAP, 10));
             image(a.imagen, iv);
+        }
+        final String yt = Anuncios.youtube(a.video);
+        if (a.video.toLowerCase().startsWith("https://")) {
+            if (yt.length() > 0 && a.imagen.length() == 0) {
+                FrameLayout cover = new FrameLayout(m);
+                ImageView iv = new ImageView(m);
+                iv.setAdjustViewBounds(true);
+                iv.setMaxHeight(m.dp(200));
+                iv.setVisibility(View.GONE);
+                cover.addView(iv, new FrameLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
+                cover.addView(m.circle(IconView.PLAY, 56, 28, 0xCC000000, 0xFFFFFFFF), new FrameLayout.LayoutParams(m.dp(56), m.dp(56), Gravity.CENTER));
+                cover.setMinimumHeight(m.dp(72));
+                cover.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { m.openLink(a.video); }
+                });
+                m.press(cover);
+                body.addView(cover, m.lp(MainActivity.MATCH, MainActivity.WRAP, 10));
+                image("https://img.youtube.com/vi/" + yt + "/mqdefault.jpg", iv);
+            } else {
+                body.addView(wideButton("Ver video", false, Theme.SURF2, Theme.TXT, new View.OnClickListener() {
+                    public void onClick(View v) { m.openLink(a.video); }
+                }), m.lp(MainActivity.MATCH, m.dp(46), 10));
+            }
         }
         if (a.mensaje.length() > 0) {
             TextView msg = raw(a.mensaje, 14, Theme.TXT2, 0);
@@ -396,9 +422,17 @@ class AnuncioUi {
         sv.setVerticalScrollBarEnabled(false);
         sv.addView(list, new ViewGroup.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
         box.addView(sv, m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
+        box.addView(wideButton("Marcar todo como leído", false, 0, Theme.TXT2, new View.OnClickListener() {
+            public void onClick(View v) {
+                ArrayList<Anuncios.A> all = Anuncios.cached(m);
+                Anuncios.markAllSeen(m, all);
+                fill(list, all);
+                m.anunDot();
+            }
+        }), m.lp(MainActivity.MATCH, m.dp(40), 10));
         box.addView(wideButton("Cerrar", false, Theme.SURF2, Theme.TXT, new View.OnClickListener() {
             public void onClick(View v) { inbox.dismiss(); }
-        }), m.lp(MainActivity.MATCH, m.dp(46), 14));
+        }), m.lp(MainActivity.MATCH, m.dp(46), 6));
 
         inbox = window(box, "hoja", true);
         inbox.setOnDismissListener(new DialogInterface.OnDismissListener() {
@@ -431,10 +465,19 @@ class AnuncioUi {
             final LinearLayout r = m.hbox();
             r.setPadding(m.dp(12), m.dp(12), m.dp(14), m.dp(12));
             r.setBackground(m.rip(Theme.SURF2, 20));
-            r.addView(m.circle(iconOf(a), 40, 21, Theme.mix(Theme.SURF2, ac, 0.30f), Theme.TXT));
+            r.addView(plate(a, 46, 28, Theme.mix(Theme.SURF2, ac, 0.28f), Theme.TXT), new LinearLayout.LayoutParams(m.dp(46), m.dp(46)));
             LinearLayout tx = m.column();
             tx.addView(raw(a.titulo, 15, Theme.TXT, 1));
-            tx.addView(a.etiqueta.length() > 0 ? raw(a.etiqueta, 12, Theme.TXT2, 0) : m.t(typeName(a), 12, Theme.TXT2, 0));
+            if (a.mensaje.length() > 0) {
+                TextView pre = raw(a.mensaje.replace('\n', ' '), 12, Theme.TXT2, 0);
+                pre.setSingleLine(true);
+                pre.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                tx.addView(pre);
+            }
+            LinearLayout meta = m.hbox();
+            meta.addView(a.etiqueta.length() > 0 ? raw(a.etiqueta, 11, ac, 1) : m.t(typeName(a), 11, ac, 1));
+            if (a.fecha.length() > 0) meta.addView(raw("  ·  " + a.fecha, 11, Theme.TXT2, 0));
+            tx.addView(meta);
             LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1);
             p.leftMargin = m.dp(12);
             r.addView(tx, p);

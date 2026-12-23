@@ -28,7 +28,7 @@ public class Anuncios {
     public static class A {
         public String id = "", tipo = "novedad", color = "", icono = "", imagen = "", estilo = "hoja", repetir = "una_vez",
                 envio = "correo", envioUrl = "", titulo = "", mensaje = "", etiqueta = "", boton = "", enlace = "",
-                boton2 = "", enlace2 = "", omitirTexto = "", pregunta = "", fecha = "";
+                boton2 = "", enlace2 = "", video = "", omitirTexto = "", pregunta = "", fecha = "";
         public boolean omitible = true, animacion = true, multiple, comentario;
         public int prioridad;
         public ArrayList<String> puntos = new ArrayList<String>();
@@ -57,6 +57,17 @@ public class Anuncios {
         return l.startsWith("https://") || l.startsWith("http://");
     }
 
+    /** Id del video si es un enlace de YouTube, o "". */
+    static String youtube(String u) {
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("^https://(?:www\\.|m\\.)?(?:youtu\\.be/|youtube\\.com/(?:watch\\?v=|shorts/|live/))([A-Za-z0-9_-]{11})").matcher(u);
+        return m.find() ? m.group(1) : "";
+    }
+
+    public static void markAllSeen(Context c, ArrayList<A> l) {
+        for (int i = 0; i < l.size(); i++) markSeen(c, l.get(i));
+    }
+
     static ArrayList<A> parse(Context c, String json) throws Exception {
         ArrayList<A> out = new ArrayList<A>();
         JSONArray arr = new JSONObject(json).optJSONArray("anuncios");
@@ -83,6 +94,9 @@ public class Anuncios {
             a.color = o.optString("color", "");
             a.icono = o.optString("icono", "");
             a.imagen = o.optString("imagen", "");
+            a.video = o.optString("video", "");
+            // un enlace de YouTube puesto como imagen se trata como video
+            if (youtube(a.imagen).length() > 0) { if (a.video.length() == 0) a.video = a.imagen; a.imagen = ""; }
             a.estilo = o.optString("estilo", "hoja");
             a.repetir = o.optString("repetir", "una_vez");
             a.fecha = o.optString("fecha", "");
