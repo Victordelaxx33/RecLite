@@ -1,6 +1,34 @@
 {
   "anuncios": [
     {
+      "id": "amxzfagdbwmq",
+      "activo": true,
+      "fecha": "22/12/2026",
+      "prioridad": 0,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "enlace": "https://github.com/Victordelaxx33/RecLite/releases",
+      "icono": "cohete",
+      "titulo": {
+        "es": "Nueva versión disponible",
+        "en": "New version available",
+        "pt": "Nova versão disponível"
+      },
+      "mensaje": {
+        "es": "Actualiza para tener las últimas mejoras.",
+        "en": "Update to get the latest improvements.",
+        "pt": "Atualize para ter as melhorias mais recentes."
+      },
+      "boton": {
+        "es": "Descargar",
+        "en": "Download",
+        "pt": "Baixar"
+      }
+    },
+    {
       "id": "amxzf1c7uuqs",
       "activo": true,
       "fecha": "22/12/2026",
