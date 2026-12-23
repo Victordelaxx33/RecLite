@@ -1,3 +1,22 @@
 {
-  "anuncios": []
+  "anuncios": [
+    {
+      "id": "amxzf1c7uuqs",
+      "activo": true,
+      "fecha": "22/12/2026",
+      "prioridad": 0,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "video": "https://www.youtube.com/live/buwmcfkI3KU?is=hk8X6yTei6X8TaUg",
+      "icono": "estrella",
+      "titulo": {
+        "es": "Mira el video",
+        "en": "Watch the video",
+        "pt": "Veja o vídeo"
+      }
+    }
+  ]
 }
