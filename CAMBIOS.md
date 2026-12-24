@@ -1,3 +1,14 @@
+# RecLite 3.1 (parche rediseño de anuncios)
+
+Pedido del dueño. La app no se compiló ni se probó en un teléfono.
+
+- Panel rediseñado: inicio con revisión de errores, vista previa interactiva, deshacer/rehacer, soltar o pegar imágenes.
+- Antes de publicar se comprueba que las imágenes existan.
+- Corregido: tocar el icono del menú no cambiaba de pestaña.
+- App: cuenta atrás en vivo, tocar una imagen para verla en grande, botón Compartir.
+
+---
+
 # RecLite 3.1 (parche GIF)
 
 Pedido del dueño. No se compiló ni se probó en un teléfono.

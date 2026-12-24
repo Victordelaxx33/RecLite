@@ -31,7 +31,7 @@ public class Anuncios {
                 video = "",
                 color2 = "", cabecera = "", alineacion = "", esquinas = "", tituloTam = "", botonesEstilo = "", emoji = "",
                 animacionTipo = "", codigo = "", cuentaAtras = "", omitirTexto = "", pregunta = "", fecha = "";
-        public boolean omitible = true, animacion = true, mostrarFecha = true, multiple, comentario, confeti;
+        public boolean omitible = true, animacion = true, mostrarFecha = true, multiple, comentario, confeti, compartir;
         public int prioridad, espera;
         public ArrayList<String[]> botones = new ArrayList<String[]>();   // {texto (puede ir vacio), enlace}
         public ArrayList<String> puntos = new ArrayList<String>();
@@ -142,6 +142,7 @@ public class Anuncios {
             a.codigo = o.optString("codigo", "").trim();
             a.cuentaAtras = o.optString("cuenta_atras", "");
             a.confeti = o.optBoolean("confeti", false);
+            a.compartir = o.optBoolean("compartir", false);
             a.mostrarFecha = o.optBoolean("mostrar_fecha", true);
             a.espera = Math.max(0, Math.min(15, o.optInt("espera", 0)));
             a.omitirTexto = txt(o.opt("omitir_texto"), lang);

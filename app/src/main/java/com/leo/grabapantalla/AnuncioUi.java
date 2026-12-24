@@ -153,8 +153,43 @@ class AnuncioUi {
             long left = new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm", java.util.Locale.US).parse(when).getTime() - System.currentTimeMillis();
             if (left <= 0) return L.tr("¡Ya llegó el momento!");
             long min = left / 60000L, d = min / 1440, h = min / 60 % 24;
-            return L.tr("Faltan") + " " + (d > 0 ? d + " d " : "") + (d > 0 || h > 0 ? h + " h " : "") + min % 60 + " min";
+            return L.tr("Faltan") + " " + (d > 0 ? d + " d " : "") + (d > 0 || h > 0 ? h + " h " : "") + min % 60 + " min " + left / 1000 % 60 + " s";
         } catch (Exception e) { return ""; }
+    }
+
+    /** Actualiza la cuenta atras cada segundo mientras la ventana siga a la vista. */
+    private void tick(final TextView v, final String when) {
+        v.postDelayed(new Runnable() {
+            public void run() {
+                if (v.getWindowToken() == null) return;
+                v.setText(new SpannedString(countdown(when)));
+                tick(v, when);
+            }
+        }, 1000);
+    }
+
+    /** Menu de compartir de Android con el titulo, el mensaje y el primer enlace. */
+    private void share(Anuncios.A a) {
+        String text = a.titulo + (a.mensaje.length() > 0 ? "\n\n" + a.mensaje : "")
+                + (a.botones.size() > 0 ? "\n\n" + a.botones.get(0)[1] : "");
+        try {
+            Intent i = new Intent(Intent.ACTION_SEND);
+            i.setType("text/plain");
+            i.putExtra(Intent.EXTRA_TEXT, text);
+            m.startActivity(Intent.createChooser(i, L.tr("Compartir")));
+        } catch (Exception e) { Diag.err("anuncio compartir", e); }
+    }
+
+    /** La imagen en grande; se cierra al tocarla. */
+    private void zoom(Bitmap bm) {
+        final Dialog z = new Dialog(m, android.R.style.Theme_Black_NoTitleBar);
+        ImageView v = new ImageView(m);
+        v.setImageBitmap(bm);
+        v.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View x) { z.dismiss(); }
+        });
+        z.setContentView(v);
+        try { z.show(); } catch (Exception e) { Diag.err("anuncio zoom", e); }
     }
 
     /** Cuenta atras del boton Omitir: hasta que acaba no se puede cerrar la ventana. */
@@ -323,6 +358,7 @@ class AnuncioUi {
             cd.setPadding(m.dp(12), m.dp(12), m.dp(12), m.dp(12));
             cd.setBackground(m.shape(Theme.mix(Theme.SURF3, ac, 0.22f), 18));
             body.addView(cd, m.lp(MainActivity.MATCH, MainActivity.WRAP, 14));
+            tick(cd, a.cuentaAtras);
         }
         if (a.codigo.length() > 0) {
             TextView code = raw(a.codigo, 20, Theme.TXT, 1);
@@ -419,6 +455,9 @@ class AnuncioUi {
             foot.addView(linkButton(a.botones.get(i), a.botonesEstilo, first, ac),
                     m.lp(MainActivity.MATCH, m.dp(first ? 50 : 46), first ? 0 : 8));
         }
+        if (a.compartir) foot.addView(wideButton("Compartir", false, Theme.SURF2, Theme.TXT, new View.OnClickListener() {
+            public void onClick(View v) { share(a); }
+        }), m.lp(MainActivity.MATCH, m.dp(44), 8));
         TextView skip = null;
         String skipLabel = a.omitirTexto.length() > 0 ? a.omitirTexto : L.tr("Omitir");
         if (a.omitible) {
@@ -554,6 +593,9 @@ class AnuncioUi {
                             if (bm == null) { imageError(state); return; }   // el enlace no es una imagen
                             bmp = bm;
                             state.setVisibility(View.GONE);
+                            if (!url.startsWith("https://img.youtube.com/")) iv.setOnClickListener(new View.OnClickListener() {
+                                public void onClick(View v) { zoom(bm); }
+                            });
                             iv.setImageBitmap(bm);
                             iv.setVisibility(View.VISIBLE);
                         }
