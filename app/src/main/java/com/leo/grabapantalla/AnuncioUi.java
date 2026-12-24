@@ -322,7 +322,7 @@ class AnuncioUi {
         if (a.video.toLowerCase().startsWith("https://")) {
             if (yt.length() > 0 && a.imagen.length() == 0) {
                 FrameLayout cover = new FrameLayout(m);
-                cover.addView(imageBox("https://img.youtube.com/vi/" + yt + "/mqdefault.jpg"), new FrameLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
+                cover.addView(imageBox(Anuncios.thumbnail(yt)), new FrameLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
                 cover.addView(m.circle(IconView.PLAY, 56, 28, 0xCC000000, 0xFFFFFFFF), new FrameLayout.LayoutParams(m.dp(56), m.dp(56), Gravity.CENTER));
                 cover.setMinimumHeight(m.dp(72));
                 cover.setOnClickListener(new View.OnClickListener() {
@@ -524,25 +524,31 @@ class AnuncioUi {
         new Thread(new Runnable() {
             public void run() {
                 try {
-                    HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
-                    c.setConnectTimeout(8000);
-                    c.setReadTimeout(8000);
-                    c.setRequestProperty("User-Agent", "RecLite");
-                    if (c.getResponseCode() != 200) throw new Exception("HTTP " + c.getResponseCode());
-                    InputStream in = c.getInputStream();
-                    ByteArrayOutputStream o = new ByteArrayOutputStream();
-                    byte[] b = new byte[4096];
-                    int n;
-                    while ((n = in.read(b)) > 0) {
-                        o.write(b, 0, n);
-                        if (o.size() > 6 * 1024 * 1024) throw new Exception("imagen muy grande");
+                    // si ya esta guardada en el telefono no se vuelve a descargar
+                    byte[] data = ImgCache.get(m, url);
+                    final boolean saved = data != null;
+                    if (!saved) {
+                        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                        c.setConnectTimeout(8000);
+                        c.setReadTimeout(8000);
+                        c.setRequestProperty("User-Agent", "RecLite");
+                        if (c.getResponseCode() != 200) throw new Exception("HTTP " + c.getResponseCode());
+                        InputStream in = c.getInputStream();
+                        ByteArrayOutputStream o = new ByteArrayOutputStream();
+                        byte[] b = new byte[4096];
+                        int n;
+                        while ((n = in.read(b)) > 0) {
+                            o.write(b, 0, n);
+                            if (o.size() > 6 * 1024 * 1024) throw new Exception("imagen muy grande");
+                        }
+                        in.close();
+                        c.disconnect();
+                        data = o.toByteArray();
                     }
-                    in.close();
-                    c.disconnect();
-                    byte[] data = o.toByteArray();
                     if (data.length > 3 && data[0] == 'G' && data[1] == 'I' && data[2] == 'F') {
                         final android.graphics.Movie gif = android.graphics.Movie.decodeByteArray(data, 0, data.length);
                         if (gif != null && gif.width() > 0 && gif.height() > 0 && (long) gif.width() * gif.height() <= 1280L * 1280L) {
+                            if (!saved) ImgCache.put(m, url, data);
                             m.runOnUiThread(new Runnable() {
                                 public void run() {
                                     if (dlg == null) return;
@@ -567,6 +573,7 @@ class AnuncioUi {
                                     }
                                 });
                         if (d instanceof android.graphics.drawable.AnimatedImageDrawable) {
+                            if (!saved) ImgCache.put(m, url, data);
                             m.runOnUiThread(new Runnable() {
                                 public void run() {
                                     if (dlg == null) return;
@@ -588,6 +595,9 @@ class AnuncioUi {
                     op.inSampleSize = s;
                     op.inPreferredConfig = Bitmap.Config.RGB_565;
                     final Bitmap bm = BitmapFactory.decodeByteArray(data, 0, data.length, op);
+                    // solo se guarda lo que de verdad es una imagen; una copia danada se borra para bajarla de nuevo
+                    if (bm == null) ImgCache.remove(m, url);
+                    else if (!saved) ImgCache.put(m, url, data);
                     m.runOnUiThread(new Runnable() {
                         public void run() {
                             if (dlg == null) return;

@@ -1,3 +1,12 @@
+# RecLite 3.1 (parche imágenes guardadas)
+
+Pedido del dueño. La app no se compiló ni se probó en un teléfono.
+
+- Imágenes, GIF y stickers de anuncios se guardan en el teléfono (`ImgCache.java`) y se descargan una sola vez.
+- Se borran cuando ningún anuncio publicado los usa (tras leer la lista nueva con internet).
+
+---
+
 # RecLite 3.1 (parche efectos)
 
 Pedido del dueño. La app no se compiló ni se probó en un teléfono.

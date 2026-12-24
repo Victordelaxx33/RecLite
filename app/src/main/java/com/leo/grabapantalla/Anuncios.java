@@ -191,8 +191,9 @@ public class Anuncios {
                 boolean ok = false;
                 try {
                     String s = Updater.get(URL_JSON);
-                    parse(a, s);   // si el archivo esta mal escrito no se pisa la copia buena
+                    ArrayList<A> fresh = parse(a, s);   // si el archivo esta mal escrito no se pisa la copia buena
                     p.edit().putString("json", s).putLong("t", System.currentTimeMillis()).apply();
+                    cleanImages(a, fresh);
                     ok = true;
                 } catch (Throwable e) { Diag.err("anuncios", e); }
                 final boolean online = ok;
@@ -200,6 +201,20 @@ public class Anuncios {
             }
         }, "rl-anun").start();
     }
+
+    /** Borra las imagenes guardadas de anuncios que ya no estan (quitados, pausados, vencidos o cambiados). */
+    private static void cleanImages(Context c, ArrayList<A> list) {
+        ArrayList<String> urls = new ArrayList<String>();
+        for (int i = 0; i < list.size(); i++) {
+            A a = list.get(i);
+            if (a.imagen.length() > 0) urls.add(a.imagen);
+            String yt = youtube(a.video);
+            if (yt.length() > 0) urls.add(thumbnail(yt));
+        }
+        ImgCache.keep(c, urls);
+    }
+
+    static String thumbnail(String youtubeId) { return "https://img.youtube.com/vi/" + youtubeId + "/mqdefault.jpg"; }
 
     public static boolean seen(Context c, A a) { return prefs(c).contains("v_" + a.id); }
 
