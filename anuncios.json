@@ -1,6 +1,35 @@
 {
   "anuncios": [
     {
+      "id": "prueba-gif-20261223",
+      "activo": true,
+      "fecha": "23/12/2026",
+      "prioridad": 1,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "centro",
+      "repetir": "una_vez",
+      "icono": "estrella",
+      "alineacion": "centro",
+      "etiqueta": {
+        "es": "PRUEBA",
+        "en": "TEST",
+        "pt": "TESTE"
+      },
+      "titulo": {
+        "es": "Anuncio de prueba",
+        "en": "Test announcement",
+        "pt": "Anúncio de teste"
+      },
+      "mensaje": {
+        "es": "Probando el GIF. ¿Se ve bailando? 🐱",
+        "en": "Testing the GIF. Is it dancing? 🐱",
+        "pt": "Testando o GIF. Está dançando? 🐱"
+      },
+      "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/gato-bailando.gif"
+    },
+    {
       "id": "amy0jmog5u5s",
       "activo": true,
       "fecha": "23/12/2026",
