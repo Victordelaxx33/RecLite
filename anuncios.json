@@ -10,13 +10,10 @@
       "tipo": "novedad",
       "estilo": "centro",
       "repetir": "una_vez",
-      "icono": "estrella",
+      "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/gato-bailando.gif",
       "alineacion": "centro",
-      "etiqueta": {
-        "es": "PRUEBA",
-        "en": "TEST",
-        "pt": "TESTE"
-      },
+      "confeti": true,
+      "icono": "estrella",
       "titulo": {
         "es": "Anuncio de prueba",
         "en": "Test announcement",
@@ -27,7 +24,11 @@
         "en": "Testing the GIF. Is it dancing? 🐱",
         "pt": "Testando o GIF. Está dançando? 🐱"
       },
-      "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/gato-bailando.gif"
+      "etiqueta": {
+        "es": "PRUEBA",
+        "en": "TEST",
+        "pt": "TESTE"
+      }
     },
     {
       "id": "amy0jmog5u5s",
