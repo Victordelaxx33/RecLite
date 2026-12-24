@@ -267,7 +267,9 @@ class AnuncioUi {
 
     void show(final Anuncios.A a) {
         if (dlg != null || m.isFinishing()) return;
-        final boolean fx = a.animacion && !Cfg.lowEnd(m);
+        // lo que eliges en el anuncio se respeta tambien en telefonos modestos; ahi solo se quitan los adornos extra
+        final boolean fx = a.animacion;
+        final boolean modest = Cfg.lowEnd(m);
         final boolean full = a.estilo.equals("completo");
         final int ac = accent(a);
         final LinearLayout box = surface(a.estilo, radius(a));
@@ -285,7 +287,7 @@ class AnuncioUi {
         }
         LinearLayout top = m.hbox();
         FrameLayout badge = new FrameLayout(m);
-        if (fx) badge.addView(new Rings(m, ac, 0.6f, 2), new FrameLayout.LayoutParams(m.dp(72), m.dp(72), Gravity.CENTER));
+        if (fx && !modest) badge.addView(new Rings(m, ac, 0.6f, 2), new FrameLayout.LayoutParams(m.dp(72), m.dp(72), Gravity.CENTER));
         badge.addView(plate(a, 54, 32, ac, on(ac)), new FrameLayout.LayoutParams(m.dp(52), m.dp(52), Gravity.CENTER));
         top.addView(badge, new LinearLayout.LayoutParams(m.dp(72), m.dp(72)));
         LinearLayout tags = m.column();
@@ -469,10 +471,9 @@ class AnuncioUi {
         box.addView(foot, new LinearLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
 
         View root = box;
-        if (fx && a.confeti) {
-            FrameLayout f = new FrameLayout(m);
+        if (fx && a.efecto.length() > 0) {
+            EffectLayout f = new EffectLayout(m, a.efecto, ac, hex(a.color2, Theme.PRI), modest);
             f.addView(box, new FrameLayout.LayoutParams(MainActivity.MATCH, full ? MainActivity.MATCH : MainActivity.WRAP));
-            f.addView(new Confetti(m, ac, hex(a.color2, Theme.PRI)), new FrameLayout.LayoutParams(1, 1));
             root = f;
         }
         dlg = window(root, a.estilo, a.omitible);
@@ -554,7 +555,7 @@ class AnuncioUi {
                         }
                     }
                     // stickers WebP animados (Android 9 o mas; en versiones anteriores se ve el primer cuadro)
-                    if (Build.VERSION.SDK_INT >= 28) {
+                    if (Build.VERSION.SDK_INT >= 28 && data.length > 12 && data[0] == 'R' && data[8] == 'W') {
                         final android.graphics.drawable.Drawable d = android.graphics.ImageDecoder.decodeDrawable(
                                 android.graphics.ImageDecoder.createSource(java.nio.ByteBuffer.wrap(data)),
                                 new android.graphics.ImageDecoder.OnHeaderDecodedListener() {

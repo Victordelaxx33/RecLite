@@ -1,3 +1,13 @@
+# RecLite 3.1 (parche efectos)
+
+Pedido del dueño. La app no se compiló ni se probó en un teléfono.
+
+- Corregido: el confeti (y las animaciones de entrada) no salían en teléfonos modestos.
+- El efecto se dibuja en `EffectLayout.java` (reemplaza a `Confetti.java`). Efectos: confeti, nieve, corazones, estrellas.
+- Las imágenes que no son WebP ya no se decodifican dos veces en Android 9+.
+
+---
+
 # RecLite 3.1 (parche rediseño de anuncios)
 
 Pedido del dueño. La app no se compiló ni se probó en un teléfono.

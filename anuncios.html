@@ -196,7 +196,7 @@ nav button{flex:none;max-width:none;flex-direction:row;justify-content:flex-star
 </div>
 <label class="check"><input type="checkbox" id="animacion">Animaciones</label>
 <label class="check"><input type="checkbox" id="compartir">Botón «Compartir»</label>
-<label class="check"><input type="checkbox" id="confeti">Lluvia de confeti</label>
+<label for="efecto">Efecto al abrir</label><select id="efecto"><option value="">Ninguno</option><option value="confeti">Confeti 🎉</option><option value="nieve">Nieve ❄️</option><option value="corazones">Corazones ❤️</option><option value="estrellas">Estrellas ⭐</option></select>
 <label class="check"><input type="checkbox" id="mostrar_fecha">Mostrar la fecha</label>
 <div class="two">
 <div><label for="codigo">Código para copiar</label><input id="codigo" placeholder="RECLITE2027"></div>
@@ -330,7 +330,7 @@ function read(){
     prioridad:parseInt($('prioridad').value,10)||0,omitible:$('omitible').checked,animacion:$('animacion').checked,multiple:$('multiple').checked,comentario:$('comentario').checked};
   for(const f of PLAIN){const v=$(f).value.trim();if(v)a[f]=v}
   for(const f of LINKS)if(a[f])a[f]=fixLink(a[f]);
-  if($('confeti').checked)a.confeti=true;
+  if($('efecto').value){a.efecto=$('efecto').value;if(a.efecto==='confeti')a.confeti=true}
   if($('compartir').checked)a.compartir=true;
   if(!$('mostrar_fecha').checked)a.mostrar_fecha=false;
   const wait=Math.max(0,Math.min(15,parseInt($('espera').value,10)||0));if(wait)a.espera=wait;
@@ -344,7 +344,8 @@ function fill(a){
   for(const f of PLAIN){const e=$(f),v=a[f]||(e.tagName==='SELECT'?e.options[0].value:'');
     if(e.tagName==='SELECT'&&![...e.options].some(o=>o.value===v))e.add(new Option(v,v));e.value=v}
   for(const f of ['activo','omitible','animacion'])$(f).checked=a[f]!==false;
-  for(const f of ['multiple','comentario','confeti','compartir'])$(f).checked=!!a[f];
+  for(const f of ['multiple','comentario','compartir'])$(f).checked=!!a[f];
+  $('efecto').value=a.efecto||(a.confeti?'confeti':'');
   $('mostrar_fecha').checked=a.mostrar_fecha!==false;$('espera').value=a.espera||0;
   icon=a.icono||'';color=a.color||'';$('prioridad').value=a.prioridad||0;
   for(const f of TXT)for(const l of ['es','en','pt'])$(l==='es'?f:f+'_'+l).value=get(a[f],l);
@@ -428,7 +429,12 @@ function style_(a,ac){
 function replay(){
   const a=read(),box=$('prev');box.className='';void box.offsetWidth;
   if(a.animacion===false)return;box.className=a.animacion_tipo||'subir';
-  if(a.confeti)for(let i=0;i<40;i++){const c=el('i',{className:'conf'});c.style.left=Math.random()*100+'%';c.style.background=[colorFor(a),a.color2||'#d0bcff','#ffd45c','#86dca0'][i%4];c.style.animationDelay=Math.random()*.5+'s';c.onanimationend=()=>c.remove();$('phone').append(c)}
+  const fx=a.efecto,glyph={nieve:'●',corazones:'♥',estrellas:'★'}[fx];
+  for(const x of $('phone').querySelectorAll('.conf'))x.remove();
+  if(fx)for(let i=0;i<40;i++){const c=el('i',{className:'conf',textContent:glyph||''});c.style.left=Math.random()*100+'%';c.style.animationDelay=Math.random()*.8+'s';
+    if(glyph){c.style.width=c.style.height='auto';c.style.fontStyle='normal';c.style.fontSize=(fx==='nieve'?7:14)+i%4*3+'px';c.style.color={nieve:'#fff',corazones:'#ff6b8a',estrellas:'#ffd45c'}[fx]}
+    else c.style.background=[colorFor(a),a.color2||'#d0bcff','#ffd45c','#86dca0'][i%4];
+    c.onanimationend=()=>c.remove();$('phone').append(c)}
 }
 async function history_(){
   const box=$('versions');box.textContent='Cargando…';
@@ -621,7 +627,7 @@ for(const [v,n] of [['es','Español'],['en','Inglés'],['pt','Portugués']]){
 const PRESETS={Limpio:{},Neón:{color:'#86dca0',color2:'#8c7bff',botones_estilo:'borde',esquinas:'suaves'},Fiesta:{color:'#ff8fc7',color2:'#ffd45c',alineacion:'centro',titulo_tam:'grande',animacion_tipo:'rebote',confeti:true},
   Océano:{color:'#80cbff',color2:'#86dca0',botones_estilo:'tonal'},Fuego:{color:'#ff9a62',color2:'#ff6b63',titulo_tam:'grande',animacion_tipo:'zoom'}};
 for(const [n,p] of Object.entries(PRESETS))$('presets').append(el('button',{type:'button',textContent:n,onclick(){
-  const a=read();for(const k of ['color','color2','botones_estilo','esquinas','alineacion','titulo_tam','animacion_tipo','confeti','cabecera'])delete a[k];
+  const a=read();for(const k of ['color','color2','botones_estilo','esquinas','alineacion','titulo_tam','animacion_tipo','confeti','efecto','cabecera'])delete a[k];
   fill(Object.assign(a,p));changed();replay()}}));
 const TEMPLATES={
   'Cuenta atrás':{tipo:'novedad',icono:'regalo',color:'#ffd45c',alineacion:'centro',titulo:{es:'Algo grande llega pronto',en:'Something big is coming',pt:'Algo grande está chegando'},cuenta_atras:'2026-12-31T23:59'},
@@ -640,7 +646,7 @@ $('form').oninput=e=>{if(e.target.id==='color')color=e.target.value;changed()};
 $('form').onsubmit=e=>e.preventDefault();
 $('form').addEventListener('change',e=>{if(LINKS.includes(e.target.id)){const u=fixLink(e.target.value);if(u!==e.target.value){e.target.value=u;say('Enlace corregido.')}
   if(e.target.id==='imagen'&&ytid(u)&&!$('video').value){$('video').value=u;e.target.value=''}changed()}
-  if(['animacion_tipo','confeti'].includes(e.target.id))replay()});
+  if(['animacion_tipo','efecto'].includes(e.target.id))replay()});
 $('upload').onclick=()=>$('imgfile').click();
 $('imgfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)upload(f)};
 $('gallery').onclick=gallery;$('noimg').onclick=()=>{setImage('');$('thumbs').replaceChildren()};
