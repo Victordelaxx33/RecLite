@@ -30,10 +30,11 @@
       "animacion": true,
       "tipo": "novedad",
       "estilo": "centro",
-      "repetir": "una_vez",
+      "repetir": "siempre",
       "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/gato-bailando.gif",
       "alineacion": "centro",
       "confeti": true,
+      "compartir": true,
       "icono": "estrella",
       "titulo": {
         "es": "Anuncio de prueba",
@@ -41,7 +42,7 @@
         "pt": "Anúncio de teste"
       },
       "mensaje": {
-        "es": "Probando el GIF. ¿Se ve bailando? 🐱",
+        "es": "Probando el GIF. ¿Se ve bailando? 🐱✅",
         "en": "Testing the GIF. Is it dancing? 🐱",
         "pt": "Testando o GIF. Está dançando? 🐱"
       },
@@ -50,29 +51,6 @@
         "en": "TEST",
         "pt": "TESTE"
       }
-    },
-    {
-      "id": "amy0jmog5u5s",
-      "activo": true,
-      "fecha": "23/12/2026",
-      "prioridad": 0,
-      "omitible": true,
-      "animacion": true,
-      "tipo": "importante",
-      "estilo": "completo",
-      "repetir": "una_vez",
-      "cabecera": "solido",
-      "confeti": true,
-      "icono": "alerta",
-      "titulo": {
-        "es": "Aviso importante",
-        "en": "Important notice",
-        "pt": "Aviso importante"
-      },
-      "mensaje": "PAGAME 🗣️🔥🔥🔥",
-      "puntos": [
-        "Bfbfb"
-      ]
     }
   ]
 }
