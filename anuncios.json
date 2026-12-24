@@ -1,6 +1,27 @@
 {
   "anuncios": [
     {
+      "id": "amy0ywrkd2yz",
+      "activo": true,
+      "fecha": "23/12/2026",
+      "prioridad": 0,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/gato-bailando.gif",
+      "alineacion": "centro",
+      "cuenta_atras": "2026-12-31T23:59",
+      "icono": "regalo",
+      "color": "#ffd45c",
+      "titulo": {
+        "es": "Algo grande llega pronto",
+        "en": "Something big is coming",
+        "pt": "Algo grande está chegando"
+      }
+    },
+    {
       "id": "prueba-gif-20261223",
       "activo": true,
       "fecha": "23/12/2026",
@@ -40,9 +61,7 @@
       "tipo": "importante",
       "estilo": "completo",
       "repetir": "una_vez",
-      "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/img-my0jmg5g.jpg",
       "cabecera": "solido",
-      "cuenta_atras": "2026-12-23T15:39",
       "confeti": true,
       "icono": "alerta",
       "titulo": {
