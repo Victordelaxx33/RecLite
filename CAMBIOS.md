@@ -1,3 +1,12 @@
+# RecLite 3.1 (cambio de licencia)
+
+Pedido del dueño. No se compiló ni se probó en un teléfono.
+
+- Licencia: de CC BY-NC-ND 4.0 a PolyForm Strict 1.0.0. Nuevo `PERMISOS.md` y plantilla para pedir permiso.
+- Actualizados: pantalla de licencia en la app (con botón «Pedir permiso»), README, web y cabeceras del código.
+
+---
+
 # RecLite 3.1 (parche rendimiento y grabaciones anteriores)
 
 Pedido del dueño. La app no se compiló ni se probó en un teléfono.

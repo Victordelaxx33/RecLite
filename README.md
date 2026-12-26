@@ -155,14 +155,16 @@ El proyecto está hecho para abrirse y compilarse en **CodeAssist** en un dispos
 
 ## 📄 Licencia
 
-**RecLite** y su código fuente están bajo la licencia [**CC BY-NC-ND 4.0**](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) (Creative Commons Atribución-NoComercial-SinDerivadas).
+**© 2026 Victordelaxx33.** RecLite está bajo [**PolyForm Strict 1.0.0**](LICENSE): el código es visible, pero **no es código abierto**.
 
-- ✅ Puedes ver, copiar y compartir la app y su código tal como están.
-- ✅ Debes dar crédito a **Victordelaxx33** como autor.
-- ❌ No puedes usarla con fines comerciales (vender, cobrar o ganar dinero con ella).
-- ❌ No puedes modificarla ni distribuir versiones modificadas.
+| ✅ Sin pedir permiso | 🔒 Con permiso escrito |
+|:--|:--|
+| Usarla para fines no comerciales | Compartir o resubir el APK o el código |
+| Leer y estudiar el código | Modificarla, traducirla o usar partes |
+| Publicar tus grabaciones, incluso monetizadas | Cualquier uso comercial |
+| Compartir el enlace a este repositorio | Usar el nombre o el icono |
 
-Texto completo en el archivo [LICENSE](LICENSE). También se puede ver dentro de la app, en **Ajustes → Licencia**.
+👉 [Ver todos los permisos](PERMISOS.md) · [Pedir permiso](https://github.com/Victordelaxx33/RecLite/issues/new?template=pedir-permiso.md)
 
 <br>
 

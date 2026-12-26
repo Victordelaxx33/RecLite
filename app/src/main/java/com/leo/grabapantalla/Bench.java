@@ -1,7 +1,7 @@
 /*
  * RecLite - Copyright (c) 2026 Victordelaxx33
- * Licencia CC BY-NC-ND 4.0 (atribucion, sin uso comercial, sin obras derivadas).
- * Ver el archivo LICENSE o https://creativecommons.org/licenses/by-nc-nd/4.0/
+ * Licencia PolyForm Strict 1.0.0: codigo visible; copiar, compartir o modificar requiere permiso escrito.
+ * Ver LICENSE y PERMISOS.md o https://polyformproject.org/licenses/strict/1.0.0
  */
 package com.leo.grabapantalla;
 

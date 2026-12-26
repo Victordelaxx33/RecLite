@@ -1,7 +1,7 @@
 /*
  * RecLite - Copyright (c) 2026 Victordelaxx33
- * Licencia CC BY-NC-ND 4.0 (atribucion, sin uso comercial, sin obras derivadas).
- * Ver el archivo LICENSE o https://creativecommons.org/licenses/by-nc-nd/4.0/
+ * Licencia PolyForm Strict 1.0.0: codigo visible; copiar, compartir o modificar requiere permiso escrito.
+ * Ver LICENSE y PERMISOS.md o https://polyformproject.org/licenses/strict/1.0.0
  */
 package com.leo.grabapantalla;
 
@@ -3923,8 +3923,8 @@ public class MainActivity extends Activity {
     // ---------- pagina AJUSTES ----------
 
     // ---------- licencia ----------
-    static final String LICENSE_DEED = "https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es";
-    static final String LICENSE_FULL = "https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.";
+    static final String LICENSE_FULL = "https://polyformproject.org/licenses/strict/1.0.0";
+    static final String LICENSE_ASK = "https://github.com/Victordelaxx33/RecLite/issues/new?template=pedir-permiso.md";
     Dialog licDlg;
 
     static final int LIC_OK = 0xFF43A866, LIC_NO = 0xFFE5534B, LIC_WARN = 0xFFE0A030;
@@ -3985,7 +3985,7 @@ public class MainActivity extends Activity {
         tag.addView(tg, tgp);
         head.addView(tag, new LinearLayout.LayoutParams(WRAP, WRAP));
         head.addView(t("Licencia de RecLite", 26, Theme.ON_PRI_C, 1), lp(WRAP, WRAP, 12));
-        TextView sub = t("CC BY-NC-ND 4.0 · Código visible, con créditos, sin uso comercial y sin cambios", 13, Theme.ON_PRI_C, 0);
+        TextView sub = t("PolyForm Strict 1.0.0 · Código visible; compartir o modificar requiere permiso", 13, Theme.ON_PRI_C, 0);
         sub.setAlpha(0.85f);
         head.addView(sub, lp(MATCH, WRAP, 4));
         box.addView(head, new LinearLayout.LayoutParams(MATCH, WRAP));
@@ -3996,48 +3996,35 @@ public class MainActivity extends Activity {
         // resumen
         LinearLayout res = licCard(list, "Resumen", Theme.PRI);
         res.addView(t("RecLite © 2026 Victordelaxx33", 14, Theme.TXT, 1), lp(MATCH, WRAP, 8));
-        res.addView(t("Esta aplicación y su código fuente se publican bajo la licencia Creative Commons Atribución-NoComercial-SinDerivadas 4.0 Internacional (CC BY-NC-ND 4.0). En pocas palabras: el código es visible y se puede compartir tal cual, siempre con créditos, pero nadie puede venderlo, ganar dinero con él ni publicar versiones modificadas.", 13, Theme.TXT2, 0), lp(MATCH, WRAP, 6));
+        res.addView(t("RecLite usa la licencia PolyForm Strict 1.0.0. El código está a la vista para leerlo y aprender, pero no es código abierto: para compartirlo, modificarlo o usarlo comercialmente necesitas permiso escrito del autor.", 13, Theme.TXT2, 0), lp(MATCH, WRAP, 6));
         FlowLayout chips = new FlowLayout(this, dp(8), dp(8));
-        chips.addView(chipTxt("Atribución", Theme.ON_PRI_C, Theme.PRI_C));
         chips.addView(chipTxt("No comercial", Theme.ON_PRI_C, Theme.PRI_C));
-        chips.addView(chipTxt("Sin derivadas", Theme.ON_PRI_C, Theme.PRI_C));
+        chips.addView(chipTxt("Sin redistribuir", Theme.ON_PRI_C, Theme.PRI_C));
+        chips.addView(chipTxt("Sin cambios", Theme.ON_PRI_C, Theme.PRI_C));
         res.addView(chips, lp(MATCH, WRAP, 12));
 
-        // si se puede
         LinearLayout yes = licCard(list, "Lo que SÍ puedes hacer", LIC_OK);
-        licRow(yes, "\u2713", LIC_OK, "Descargar, instalar y usar RecLite gratis, sin límites, para uso personal.");
-        licRow(yes, "\u2713", LIC_OK, "Grabar tu pantalla y publicar tus videos y capturas donde quieras, incluso en canales monetizados. Lo que grabas es tuyo: la licencia no se aplica a él.");
-        licRow(yes, "\u2713", LIC_OK, "Leer, estudiar y aprender del código fuente.");
-        licRow(yes, "\u2713", LIC_OK, "Copiar y compartir el código o el APK original, sin cambios, de forma gratuita y con créditos.");
-        licRow(yes, "\u2713", LIC_OK, "Recomendar, mencionar y hacer reseñas o videos sobre RecLite.");
-        licRow(yes, "\u2713", LIC_OK, "Hacer cambios solo para ti, en tu propio teléfono, siempre que no los compartas con nadie.");
+        licRow(yes, "\u2713", LIC_OK, "Usar RecLite para fines no comerciales.");
+        licRow(yes, "\u2713", LIC_OK, "Leer y estudiar el código fuente.");
+        licRow(yes, "\u2713", LIC_OK, "Grabar y publicar tus videos y capturas, incluso monetizados. Lo que grabas es tuyo.");
+        licRow(yes, "\u2713", LIC_OK, "Compartir el enlace oficial de GitHub y hacer reseñas sobre RecLite.");
 
-        // debes
-        LinearLayout must = licCard(list, "Lo que DEBES hacer al compartirla", Theme.PRI);
-        licRow(must, "\u2022", Theme.PRI, "Dar crédito a Victordelaxx33 como autor.");
-        licRow(must, "\u2022", Theme.PRI, "Incluir el enlace a la licencia (creativecommons.org/licenses/by-nc-nd/4.0) y conservar el archivo LICENSE y los avisos de copyright.");
-        licRow(must, "\u2022", Theme.PRI, "No dar a entender que el autor te apoya, te patrocina o participa en tu uso de la app.");
+        LinearLayout no = licCard(list, "Necesitas permiso escrito para", LIC_NO);
+        licRow(no, "\u2715", LIC_NO, "Compartir o volver a subir el APK o el código, completo o en partes.");
+        licRow(no, "\u2715", LIC_NO, "Modificar la app: mods, forks con cambios, APK editados o vueltos a firmar.");
+        licRow(no, "\u2715", LIC_NO, "Usar su código, diseño o textos en otra app o proyecto.");
+        licRow(no, "\u2715", LIC_NO, "Traducirla o adaptarla.");
+        licRow(no, "\u2715", LIC_NO, "Cualquier uso comercial: vender, cobrar, anuncios, suscripciones o acortadores.");
+        licRow(no, "\u2715", LIC_NO, "Usar el nombre «RecLite» o su icono.");
 
-        // no
-        LinearLayout no = licCard(list, "Lo que NO puedes hacer", LIC_NO);
-        licRow(no, "\u2715", LIC_NO, "Vender la app, el APK o el código, ni cobrar por descargarlos, instalarlos o recibir soporte.");
-        licRow(no, "\u2715", LIC_NO, "Ganar dinero con ellos de forma indirecta: anuncios, suscripciones, donaciones obligatorias, acortadores de enlaces o paquetes de pago.");
-        licRow(no, "\u2715", LIC_NO, "Modificar la app o el código y publicar o distribuir el resultado: mods, forks con cambios, APK editados o vueltos a firmar.");
-        licRow(no, "\u2715", LIC_NO, "Usar partes del código, del diseño o de los textos para crear otra app o proyecto que compartas.");
-        licRow(no, "\u2715", LIC_NO, "Quitar o cambiar los créditos, el nombre del autor o los avisos de licencia, ni decir que la obra es tuya.");
-        licRow(no, "\u2715", LIC_NO, "Traducirla o adaptarla para publicarla: una traducción también es una obra derivada.");
-
-        // faq
         LinearLayout faq = licCard(list, "Preguntas frecuentes", Theme.PRI);
-        licQA(faq, "¿Puedo ganar dinero con videos grabados con RecLite?", "Sí. Tus videos son tuyos y puedes monetizarlos. Lo que no puedes es cobrar por la app en sí.");
-        licQA(faq, "¿Puedo usarla en mi trabajo, negocio o escuela?", "Si es solo para grabar tus propias pantallas, normalmente sí. Si la repartes o la integras en un producto o servicio de pago, es uso comercial. Ante la duda, pide permiso.");
-        licQA(faq, "¿Puedo subir una copia del código a mi GitHub?", "Puedes compartirla tal cual, con créditos y la licencia. Si le haces cambios, no puedes publicar esa versión.");
-        licQA(faq, "¿Puedo pedir un permiso especial?", "Sí. El autor puede dar permisos aparte, por escrito, para usos concretos (por ejemplo, una versión modificada o un uso comercial). Escríbele por TikTok @victor.delaxx33 o por GitHub.");
-        licQA(faq, "¿Qué pasa si no cumplo la licencia?", "Tus permisos terminan automáticamente. Si corriges el problema en un plazo de 30 días desde que lo descubres, se restablecen.");
+        licQA(faq, "¿Cómo pido permiso?", "Toca «Pedir permiso» o escribe a TikTok @victor.delaxx33. Solo vale si el autor responde que sí por escrito.");
+        licQA(faq, "¿Puedo pasarle el APK a un amigo?", "Sin permiso, no. Envíale el enlace oficial para que lo descargue.");
+        licQA(faq, "¿Qué pasa si no cumplo la licencia?", "La primera vez que te avisen por escrito tienes 32 días para corregirlo. Si no, pierdes todos los permisos.");
 
         // terceros
         LinearLayout third = licCard(list, "Componentes de terceros", LIC_WARN);
-        licRow(third, "\u2022", LIC_WARN, "Fuente Nunito (carpeta assets/fonts): © The Nunito Project Authors, bajo la licencia SIL Open Font License 1.1. Esta fuente NO está bajo CC BY-NC-ND y conserva su propia licencia (openfontlicense.org).");
+        licRow(third, "\u2022", LIC_WARN, "Fuente Nunito (carpeta assets/fonts): © The Nunito Project Authors, bajo la licencia SIL Open Font License 1.1. Esta fuente conserva su propia licencia (openfontlicense.org).");
         licRow(third, "\u2022", LIC_WARN, "RecLite no usa otras librerías externas: solo las funciones propias de Android.");
         third.addView(t("Cada componente de terceros se rige por su propia licencia. La de RecLite solo cubre el código, diseño y textos creados por su autor.", 12, Theme.TXT2, 0), lp(MATCH, WRAP, 12));
 
@@ -4059,9 +4046,14 @@ public class MainActivity extends Activity {
 
         LinearLayout foot = hbox();
         foot.setPadding(dp(18), dp(10), dp(18), dp(16));
-        foot.addView(newsBtn("Texto completo", false, new View.OnClickListener() {
-            public void onClick(View v) { openLink(LICENSE_FULL + (L.lang == 1 ? "en" : (L.lang == 2 ? "pt" : "es"))); }
+        foot.addView(newsBtn("Pedir permiso", false, new View.OnClickListener() {
+            public void onClick(View v) { openLink(LICENSE_ASK); }
         }), new LinearLayout.LayoutParams(0, dp(44), 1));
+        LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(0, dp(44), 1);
+        fp.leftMargin = dp(8);
+        foot.addView(newsBtn("Texto completo", false, new View.OnClickListener() {
+            public void onClick(View v) { openLink(LICENSE_FULL); }
+        }), fp);
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, dp(44), 1);
         cp.leftMargin = dp(8);
         foot.addView(newsBtn("Cerrar", true, new View.OnClickListener() {
@@ -4131,7 +4123,7 @@ public class MainActivity extends Activity {
             public void run() { openSupport(); }
         }));
         divider(help);
-        help.addView(actionRow("Licencia", "CC BY-NC-ND 4.0 · Qué puedes y qué no puedes hacer con RecLite", IconView.INFO, new Runnable() {
+        help.addView(actionRow("Licencia", "PolyForm Strict 1.0.0 · Qué puedes hacer y para qué pedir permiso", IconView.INFO, new Runnable() {
             public void run() { showLicense(); }
         }));
         c.addView(help, lp(MATCH, WRAP, 8));
