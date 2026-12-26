@@ -155,16 +155,20 @@ El proyecto está hecho para abrirse y compilarse en **CodeAssist** en un dispos
 
 ## 📄 Licencia
 
-**© 2026 Victordelaxx33.** RecLite está bajo [**PolyForm Strict 1.0.0**](LICENSE): el código es visible, pero **no es código abierto**.
+**© 2026 Victordelaxx33.** RecLite está bajo [**PolyForm Strict 1.0.0**](LICENSE) con [permisos extra](PERMISOS.md): el código es visible, pero **no es código abierto**.
 
 | ✅ Sin pedir permiso | 🔒 Con permiso escrito |
 |:--|:--|
-| Usarla para fines no comerciales | Compartir o resubir el APK o el código |
-| Leer y estudiar el código | Modificarla, traducirla o usar partes |
-| Publicar tus grabaciones, incluso monetizadas | Cualquier uso comercial |
-| Compartir el enlace a este repositorio | Usar el nombre o el icono |
+| Usar RecLite gratis para fines no comerciales, en todos tus teléfonos. | Subir el APK a tiendas, webs de descargas u otros repositorios. |
+| Pasarle a tus amigos o grupos el APK oficial, sin modificar y gratis. | Compartir un APK modificado, mods o versiones vueltas a firmar. |
+| Compartir el enlace oficial de GitHub y recomendar la app. | Copiar o publicar el código, completo o en partes. |
+| Hacerle publicidad gratis en TikTok, YouTube, WhatsApp u otras redes. | Usar su código, diseño o textos en otra app o proyecto. |
+| Hacer reseñas y tutoriales sobre RecLite, aunque tu canal esté monetizado. | Traducirla o adaptarla. |
+| Grabar y publicar tus videos y capturas, y ganar dinero con ellos. Lo que grabas es tuyo. | Venderla o cobrar por instalarla, descargarla o dar soporte. |
+| Usarla en clases, proyectos escolares y organizaciones sin fines de lucro. | Ponerle anuncios, suscripciones o acortadores de enlaces a la app o su descarga. |
+| Leer y estudiar el código fuente para aprender. | Usar el nombre «RecLite» o su icono para otra cosa, o decir que la app es tuya. |
 
-👉 [Ver todos los permisos](PERMISOS.md) · [Pedir permiso](https://github.com/Victordelaxx33/RecLite/issues/new?template=pedir-permiso.md)
+👉 [Ver todos los permisos](PERMISOS.md) · [Pedir permiso por TikTok](https://www.tiktok.com/@victor.delaxx33)
 
 <br>
 

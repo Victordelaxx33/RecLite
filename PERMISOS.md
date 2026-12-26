@@ -5,27 +5,38 @@ El código está a la vista para leerlo y aprender. **No es código abierto.**
 
 Este archivo explica la licencia y cómo pedir permiso. Si algo difiere, manda el archivo [LICENSE](LICENSE).
 
+## Permisos extra del autor
+
+Además de lo que ya permite la licencia [PolyForm Strict 1.0.0](LICENSE), el autor autoriza a cualquiera a:
+
+1. Compartir gratis el APK oficial publicado en los [Releases](https://github.com/Victordelaxx33/RecLite/releases), completo y sin modificar.
+2. Promocionar RecLite y hacer reseñas, videos y tutoriales sobre ella, incluso en canales monetizados, usando su nombre e icono solo para referirse a ella.
+
 ## Puedes, sin pedir permiso
 
-- Descargar, instalar y usar RecLite para fines no comerciales.
-- Leer y estudiar el código.
-- Grabar y publicar tus videos y capturas, incluso monetizados: lo que grabas es tuyo.
-- Hablar de RecLite, hacer reseñas y compartir el **enlace** a este repositorio o a sus Releases.
-- Lo que la ley permita como uso legítimo.
+- Usar RecLite gratis para fines no comerciales, en todos tus teléfonos.
+- Pasarle a tus amigos o grupos el APK oficial, sin modificar y gratis.
+- Compartir el enlace oficial de GitHub y recomendar la app.
+- Hacerle publicidad gratis en TikTok, YouTube, WhatsApp u otras redes.
+- Hacer reseñas y tutoriales sobre RecLite, aunque tu canal esté monetizado.
+- Grabar y publicar tus videos y capturas, y ganar dinero con ellos. Lo que grabas es tuyo.
+- Usarla en clases, proyectos escolares y organizaciones sin fines de lucro.
+- Leer y estudiar el código fuente para aprender.
 
 ## Necesitas permiso escrito para
 
-1. Compartir o volver a subir el APK (tiendas, webs de APK, grupos, canales).
-2. Copiar, publicar o distribuir el código, completo o en partes.
-3. Modificar la app: mods, forks con cambios, APK editados o vueltos a firmar.
-4. Usar su código, diseño o textos en otra app o proyecto.
-5. Traducirla o adaptarla.
-6. Cualquier uso comercial: vender, cobrar, poner anuncios, suscripciones o acortadores.
-7. Usar el nombre «RecLite» o su icono (no se conceden derechos de marca).
+- Subir el APK a tiendas, webs de descargas u otros repositorios.
+- Compartir un APK modificado, mods o versiones vueltas a firmar.
+- Copiar o publicar el código, completo o en partes.
+- Usar su código, diseño o textos en otra app o proyecto.
+- Traducirla o adaptarla.
+- Venderla o cobrar por instalarla, descargarla o dar soporte.
+- Ponerle anuncios, suscripciones o acortadores de enlaces a la app o su descarga.
+- Usar el nombre «RecLite» o su icono para otra cosa, o decir que la app es tuya.
 
 ## Cómo pedir permiso
 
-Abre una [solicitud de permiso](https://github.com/Victordelaxx33/RecLite/issues/new?template=pedir-permiso.md) o escribe a TikTok [@victor.delaxx33](https://www.tiktok.com/@victor.delaxx33).
+Escribe por TikTok a [@victor.delaxx33](https://www.tiktok.com/@victor.delaxx33).
 
 - El permiso solo vale si el autor responde que **sí, por escrito**. Sin respuesta significa que no.
 - Vale únicamente para la persona y el uso indicados.
@@ -38,4 +49,4 @@ Abre una [solicitud de permiso](https://github.com/Victordelaxx33/RecLite/issues
 
 ## English
 
-RecLite is source-available under PolyForm Strict 1.0.0, not open source. You may use it for noncommercial purposes and study the code. Sharing the APK or code, modifying, translating, reusing parts, commercial use, or using the name or icon requires written permission.
+RecLite is source-available under PolyForm Strict 1.0.0 with extra permissions, not open source. You may use it for noncommercial purposes, study the code, share the official unmodified APK for free, and review or promote the app (monetized videos included). Modifying, translating, copying the code, commercial use of the app, or using its name or icon for anything else requires written permission.

@@ -1,3 +1,12 @@
+# RecLite 3.1 (permisos extra)
+
+Pedido del dueño. No se compiló ni se probó en un teléfono.
+
+- Se permite compartir el APK oficial sin modificar y promocionar la app.
+- «Pedir permiso» abre TikTok. Pantalla de licencia con 8 permisos y 8 restricciones.
+
+---
+
 # RecLite 3.1 (cambio de licencia)
 
 Pedido del dueño. No se compiló ni se probó en un teléfono.

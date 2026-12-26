@@ -3924,7 +3924,7 @@ public class MainActivity extends Activity {
 
     // ---------- licencia ----------
     static final String LICENSE_FULL = "https://polyformproject.org/licenses/strict/1.0.0";
-    static final String LICENSE_ASK = "https://github.com/Victordelaxx33/RecLite/issues/new?template=pedir-permiso.md";
+    static final String LICENSE_ASK = "https://www.tiktok.com/@victor.delaxx33";
     Dialog licDlg;
 
     static final int LIC_OK = 0xFF43A866, LIC_NO = 0xFFE5534B, LIC_WARN = 0xFFE0A030;
@@ -3985,7 +3985,7 @@ public class MainActivity extends Activity {
         tag.addView(tg, tgp);
         head.addView(tag, new LinearLayout.LayoutParams(WRAP, WRAP));
         head.addView(t("Licencia de RecLite", 26, Theme.ON_PRI_C, 1), lp(WRAP, WRAP, 12));
-        TextView sub = t("PolyForm Strict 1.0.0 · Código visible; compartir o modificar requiere permiso", 13, Theme.ON_PRI_C, 0);
+        TextView sub = t("PolyForm Strict 1.0.0 + permisos extra · Comparte el APK original; modificar requiere permiso", 13, Theme.ON_PRI_C, 0);
         sub.setAlpha(0.85f);
         head.addView(sub, lp(MATCH, WRAP, 4));
         box.addView(head, new LinearLayout.LayoutParams(MATCH, WRAP));
@@ -3996,30 +3996,36 @@ public class MainActivity extends Activity {
         // resumen
         LinearLayout res = licCard(list, "Resumen", Theme.PRI);
         res.addView(t("RecLite © 2026 Victordelaxx33", 14, Theme.TXT, 1), lp(MATCH, WRAP, 8));
-        res.addView(t("RecLite usa la licencia PolyForm Strict 1.0.0. El código está a la vista para leerlo y aprender, pero no es código abierto: para compartirlo, modificarlo o usarlo comercialmente necesitas permiso escrito del autor.", 13, Theme.TXT2, 0), lp(MATCH, WRAP, 6));
+        res.addView(t("RecLite usa la licencia PolyForm Strict 1.0.0 con permisos extra del autor. Puedes usarla, recomendarla y compartir el APK oficial gratis. El código está a la vista para aprender, pero no es código abierto: para modificarlo, copiarlo o usarlo comercialmente necesitas permiso escrito.", 13, Theme.TXT2, 0), lp(MATCH, WRAP, 6));
         FlowLayout chips = new FlowLayout(this, dp(8), dp(8));
         chips.addView(chipTxt("No comercial", Theme.ON_PRI_C, Theme.PRI_C));
-        chips.addView(chipTxt("Sin redistribuir", Theme.ON_PRI_C, Theme.PRI_C));
+        chips.addView(chipTxt("APK original: sí", Theme.ON_PRI_C, Theme.PRI_C));
         chips.addView(chipTxt("Sin cambios", Theme.ON_PRI_C, Theme.PRI_C));
         res.addView(chips, lp(MATCH, WRAP, 12));
 
         LinearLayout yes = licCard(list, "Lo que SÍ puedes hacer", LIC_OK);
-        licRow(yes, "\u2713", LIC_OK, "Usar RecLite para fines no comerciales.");
-        licRow(yes, "\u2713", LIC_OK, "Leer y estudiar el código fuente.");
-        licRow(yes, "\u2713", LIC_OK, "Grabar y publicar tus videos y capturas, incluso monetizados. Lo que grabas es tuyo.");
-        licRow(yes, "\u2713", LIC_OK, "Compartir el enlace oficial de GitHub y hacer reseñas sobre RecLite.");
+        licRow(yes, "\u2713", LIC_OK, "Usar RecLite gratis para fines no comerciales, en todos tus teléfonos.");
+        licRow(yes, "\u2713", LIC_OK, "Pasarle a tus amigos o grupos el APK oficial, sin modificar y gratis.");
+        licRow(yes, "\u2713", LIC_OK, "Compartir el enlace oficial de GitHub y recomendar la app.");
+        licRow(yes, "\u2713", LIC_OK, "Hacerle publicidad gratis en TikTok, YouTube, WhatsApp u otras redes.");
+        licRow(yes, "\u2713", LIC_OK, "Hacer reseñas y tutoriales sobre RecLite, aunque tu canal esté monetizado.");
+        licRow(yes, "\u2713", LIC_OK, "Grabar y publicar tus videos y capturas, y ganar dinero con ellos. Lo que grabas es tuyo.");
+        licRow(yes, "\u2713", LIC_OK, "Usarla en clases, proyectos escolares y organizaciones sin fines de lucro.");
+        licRow(yes, "\u2713", LIC_OK, "Leer y estudiar el código fuente para aprender.");
 
         LinearLayout no = licCard(list, "Necesitas permiso escrito para", LIC_NO);
-        licRow(no, "\u2715", LIC_NO, "Compartir o volver a subir el APK o el código, completo o en partes.");
-        licRow(no, "\u2715", LIC_NO, "Modificar la app: mods, forks con cambios, APK editados o vueltos a firmar.");
+        licRow(no, "\u2715", LIC_NO, "Subir el APK a tiendas, webs de descargas u otros repositorios.");
+        licRow(no, "\u2715", LIC_NO, "Compartir un APK modificado, mods o versiones vueltas a firmar.");
+        licRow(no, "\u2715", LIC_NO, "Copiar o publicar el código, completo o en partes.");
         licRow(no, "\u2715", LIC_NO, "Usar su código, diseño o textos en otra app o proyecto.");
         licRow(no, "\u2715", LIC_NO, "Traducirla o adaptarla.");
-        licRow(no, "\u2715", LIC_NO, "Cualquier uso comercial: vender, cobrar, anuncios, suscripciones o acortadores.");
-        licRow(no, "\u2715", LIC_NO, "Usar el nombre «RecLite» o su icono.");
+        licRow(no, "\u2715", LIC_NO, "Venderla o cobrar por instalarla, descargarla o dar soporte.");
+        licRow(no, "\u2715", LIC_NO, "Ponerle anuncios, suscripciones o acortadores de enlaces a la app o su descarga.");
+        licRow(no, "\u2715", LIC_NO, "Usar el nombre «RecLite» o su icono para otra cosa, o decir que la app es tuya.");
 
         LinearLayout faq = licCard(list, "Preguntas frecuentes", Theme.PRI);
-        licQA(faq, "¿Cómo pido permiso?", "Toca «Pedir permiso» o escribe a TikTok @victor.delaxx33. Solo vale si el autor responde que sí por escrito.");
-        licQA(faq, "¿Puedo pasarle el APK a un amigo?", "Sin permiso, no. Envíale el enlace oficial para que lo descargue.");
+        licQA(faq, "¿Cómo pido permiso?", "Toca «Pedir permiso» y escríbeme por TikTok @victor.delaxx33. Solo vale si respondo que sí.");
+        licQA(faq, "¿Puedo pasarle el APK a un amigo?", "Sí, el APK oficial, sin modificar y sin cobrar. Un APK modificado no.");
         licQA(faq, "¿Qué pasa si no cumplo la licencia?", "La primera vez que te avisen por escrito tienes 32 días para corregirlo. Si no, pierdes todos los permisos.");
 
         // terceros
