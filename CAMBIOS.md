@@ -1,8 +1,5 @@
-# RecLite 3.2 (votación)
+# RecLite 3.1 (idioma en la web)
 
-No se compiló ni se probó en un teléfono.
-
-- Encuestas que se votan dentro de la app y se anotan en una hoja de Google (`encuestas/`).
 - Botón de idioma (ES / EN / PT) en la web.
 
 ---

@@ -624,10 +624,6 @@ class AnuncioUi {
         StringBuilder v = new StringBuilder();
         for (int i = 0; i < pick.length; i++) if (pick[i]) v.append(v.length() > 0 ? ", " : "").append(a.claves.get(i));
         if (v.length() == 0 && note.length() == 0) { m.toast("Elige una opción o escribe tu idea"); return false; }
-        if (a.envio.equals("google") && a.envioUrl.startsWith("https://")) {
-            sendSheet(a, v.toString(), note);
-            return true;
-        }
         try {
             Intent i;
             if (a.envio.equals("enlace") && Anuncios.web(a.envioUrl)) {
@@ -647,72 +643,6 @@ class AnuncioUi {
             m.toast("No se pudo abrir la app para enviar");
             return false;
         }
-    }
-
-    private static final java.util.HashSet<String> sending = new java.util.HashSet<String>();
-
-    /** Voto directo a la hoja de Google del autor (ver encuestas/LEEME.md). No abre otra app. */
-    private void sendSheet(final Anuncios.A a, final String vote, final String note) {
-        if (!sending.add(a.id)) return;
-        m.toast("Enviando tu voto…");
-        final String version = Updater.current(m), device = deviceCode();
-        new Thread(new Runnable() {
-            public void run() {
-                boolean ok = false;
-                HttpURLConnection c = null;
-                try {
-                    byte[] data = ("id=" + Uri.encode(a.id) + "&voto=" + Uri.encode(vote) + "&texto=" + Uri.encode(note)
-                            + "&version=" + Uri.encode(version) + "&equipo=" + Uri.encode(device)).getBytes("UTF-8");
-                    c = (HttpURLConnection) new URL(a.envioUrl).openConnection();
-                    c.setConnectTimeout(15000);
-                    c.setReadTimeout(30000);
-                    c.setDoOutput(true);
-                    c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
-                    c.setFixedLengthStreamingMode(data.length);
-                    java.io.OutputStream out = c.getOutputStream();
-                    out.write(data);
-                    out.close();
-                    int code = c.getResponseCode();
-                    // Apps Script responde con una redireccion a la pagina que trae el texto
-                    if (code == 302 || code == 303) {
-                        String next = c.getHeaderField("Location");
-                        c.disconnect();
-                        c = (HttpURLConnection) new URL(next).openConnection();
-                        c.setConnectTimeout(15000);
-                        c.setReadTimeout(30000);
-                        code = c.getResponseCode();
-                    }
-                    if (code == 200) {
-                        InputStream in = c.getInputStream();
-                        byte[] buf = new byte[16];
-                        int n = 0, r;
-                        while (n < buf.length && (r = in.read(buf, n, buf.length - n)) > 0) n += r;
-                        in.close();
-                        ok = new String(buf, 0, n, "UTF-8").trim().equals("ok");
-                    }
-                } catch (Throwable e) { Diag.err("voto", e); }
-                finally { if (c != null) c.disconnect(); }
-                final boolean sent = ok;
-                m.runOnUiThread(new Runnable() {
-                    public void run() {
-                        sending.remove(a.id);
-                        if (sent) Anuncios.markVoted(m, a);
-                        m.toast(sent ? "¡Voto enviado! Gracias" : "No se pudo enviar tu voto. Revisa tu internet e inténtalo otra vez");
-                    }
-                });
-            }
-        }, "rl-voto").start();
-    }
-
-    /** Codigo al azar de esta instalacion, solo para contar un voto por telefono. */
-    private String deviceCode() {
-        android.content.SharedPreferences p = Anuncios.prefs(m);
-        String id = p.getString("equipo", "");
-        if (id.length() == 0) {
-            id = java.util.UUID.randomUUID().toString();
-            p.edit().putString("equipo", id).apply();
-        }
-        return id;
     }
 
     // ---------- buzon ----------

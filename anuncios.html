@@ -152,8 +152,8 @@ nav button{flex:none;max-width:none;flex-direction:row;justify-content:flex-star
 <label for="opciones">Opciones (una por línea, máximo 12)</label><textarea id="opciones" placeholder="Editor de video&#10;Más temas"></textarea>
 <label class="check"><input type="checkbox" id="multiple">Puede elegir varias</label>
 <label class="check"><input type="checkbox" id="comentario">Dejar que escriba su idea</label>
-<label for="envio">¿Cómo te llega la respuesta?</label><select id="envio"><option value="correo">A tu correo (el usuario pulsa enviar)</option><option value="enlace">Abrir un enlace (formulario)</option><option value="google">A tu hoja de Google (vota dentro de la app)</option></select>
-<label for="envio_url">Enlace del formulario (usa {voto}, {texto}, {id}) o URL /exec de tu hoja</label><input id="envio_url" placeholder="https://docs.google.com/forms/...">
+<label for="envio">¿Cómo te llega la respuesta?</label><select id="envio"><option value="correo">A tu correo (el usuario pulsa enviar)</option><option value="enlace">Abrir un enlace (formulario)</option></select>
+<label for="envio_url">Enlace del formulario (usa {voto}, {texto}, {id})</label><input id="envio_url" placeholder="https://docs.google.com/forms/...">
 </div>
 </section>
 <section>
@@ -359,10 +359,6 @@ function warnings(a){
   for(const f of LINKS)if(a[f]&&!okLink(a[f]))bad('Ese enlace no es válido ('+f+').');
   if(a.envio==='enlace'&&ytid(a.envio_url))bad('Los votos van a un video de YouTube y no te llegarán: elige «A tu correo» o pon un formulario.');
   if(a.envio==='enlace'&&a.envio_url&&!a.envio_url.includes('{voto}'))warn('El enlace del formulario no tiene {voto}: no recibirás la opción elegida.');
-  if(a.envio==='google'){
-    if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(a.envio_url||''))bad('Falta la URL de tu hoja: empieza por https://script.google.com/ y termina en /exec.');
-    if(!a.version_min)warn('Pon 3.2 en la versión mínima: los APK anteriores no envían votos a la hoja.');
-  }
   if(ytid(a.imagen))bad('El enlace de imagen es un video de YouTube: ponlo en «Video».');
   else if(a.imagen&&!/\.(png|jpe?g|webp|gif)(\?|$)/i.test(a.imagen))warn('La imagen no termina en .jpg o .png: comprueba que se vea en la vista previa.');
   if(!a.omitible)bad('Bloquea la app: nadie podrá cerrar esta ventana.');
