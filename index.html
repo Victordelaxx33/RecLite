@@ -65,6 +65,17 @@ nav::before{content:"";position:absolute;inset:0 -100vw;background:rgba(7,5,15,.
 /* boton Informacion: solo el icono */
 .links a.info-link svg.i{color:#fff;stroke-width:2.2}
 
+/* idioma */
+@media(max-width:420px){.links{gap:6px}.links a{padding:8px 11px}#langBtn{padding:8px 10px}}
+header.wrap{position:relative;z-index:30}
+.lang{position:relative;display:flex}
+#langBtn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.84rem;color:var(--text);padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);cursor:pointer}
+#langBtn:hover{border-color:var(--p2);background:rgba(154,124,242,.18)}
+.langmenu{position:absolute;right:0;top:calc(100% + 8px);display:flex;flex-direction:column;gap:2px;min-width:150px;padding:6px;border:1px solid var(--line);border-radius:16px;background:#130f22;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.langmenu[hidden]{display:none}
+.langmenu button{font:inherit;font-size:.88rem;text-align:left;color:var(--text);background:none;border:0;border-radius:10px;padding:10px 12px;cursor:pointer}
+.langmenu button:hover,.langmenu button.on{background:rgba(154,124,242,.22)}
+
 /* hero */
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center;padding:40px 0 70px;min-height:80vh}
 .tag{display:inline-flex;align-items:center;gap:9px;font-size:.78rem;color:var(--muted);padding:6px 13px;border:1px solid var(--line);border-radius:99px;background:var(--card);margin-bottom:20px}
@@ -361,6 +372,14 @@ html.idle *,html.idle *::before,html.idle *::after{animation-play-state:paused!i
       <a class="info-link" href="#proyecto" aria-label="Informacion del proyecto"><svg class="i"><use href="#i-info"/></svg><span>Informacion</span></a>
       <a class="gh-link" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-gh"/></svg><span>GitHub</span></a>
       <a class="tt-link" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-tt"/></svg><span>TikTok</span></a>
+      <div class="lang" translate="no">
+        <button type="button" id="langBtn" aria-label="Idioma / Language" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M4 5h9M9 3v2M11 5c-.8 4.5-3.5 8-7 10M6.5 9c1.3 2.6 3.3 4.6 6 6M12.5 21l4.5-10 4.5 10M14 18h6"/></svg><b id="langNow">ES</b></button>
+        <div class="langmenu" id="langMenu" hidden>
+          <button type="button" data-l="es">Español</button>
+          <button type="button" data-l="en">English</button>
+          <button type="button" data-l="pt">Português</button>
+        </div>
+      </div>
     </div>
   </nav>
 </header>
@@ -428,7 +447,7 @@ html.idle *,html.idle *::before,html.idle *::after{animation-play-state:paused!i
   </section>
 
   <section id="proyecto">
-    <div class="title rv"><span class="kicker">Codigo abierto</span><h2>El proyecto, en vivo</h2><p>Esta seccion se lee directo desde GitHub: archivos, versiones y descripcion.</p></div>
+    <div class="title rv"><span class="kicker">Codigo visible</span><h2>El proyecto, en vivo</h2><p>Esta seccion se lee directo desde GitHub: archivos, versiones y descripcion.</p></div>
     <div class="gh rv">
       <div class="ghhead">
         <div class="gi"><svg class="i"><use href="#i-gh"/></svg></div>
@@ -468,18 +487,9 @@ html.idle *,html.idle *::before,html.idle *::after{animation-play-state:paused!i
       </div>
     </div>
   </section>
-  <section id="licencia">
-    <div class="title rv"><span class="kicker">Licencia</span><h2>Codigo abierto, con su nombre protegido</h2><p>GNU GPL v3. El nombre RecLite y su logo son del creador.</p></div>
-    <div class="steps">
-      <div class="step rv" style="display:block"><b>Puedes</b><p>&#10003; Usar RecLite gratis para lo que quieras, también en tu negocio.</p><p>&#10003; Leer y estudiar todo el código fuente.</p><p>&#10003; Modificar el código y adaptarlo a lo que necesites.</p><p>&#10003; Compartir el APK oficial, sin modificar, con su nombre y logo.</p><p>&#10003; Publicar tu propia versión con otro nombre y logo, con su código.</p><p>&#10003; Usar partes del código en otros proyectos con licencia GPL v3.</p><p>&#10003; Hacerle publicidad, reseñas y tutoriales, incluso monetizados.</p><p>&#10003; Grabar y publicar tus videos y capturas, y ganar dinero con ellos.</p></div>
-      <div class="step rv" style="display:block"><b>No puedes</b><p>&#10007; Usar el nombre «RecLite» en tu versión o en otra app.</p><p>&#10007; Usar el logo o el icono de RecLite en tu versión.</p><p>&#10007; Quitar o cambiar los créditos de Victordelaxx33.</p><p>&#10007; Decir que tú creaste RecLite.</p><p>&#10007; Publicar una versión modificada sin entregar su código.</p><p>&#10007; Cerrar el código o cambiarle la licencia.</p><p>&#10007; Hacer pasar tu versión por la oficial o aprobada por el creador.</p><p>&#10007; Publicar cambios sin avisar que es una versión modificada.</p></div>
-    </div>
-    <p class="rv" style="text-align:center;margin-top:22px">Para pedir permiso, ve al <a class="tt-link" href="#" target="_blank" rel="noopener" style="color:var(--p2)">TikTok del creador</a> y escribele por privado.</p>
-  </section>
 </main>
 
-<footer>RecLite &copy; <span id="yr"></span>. Hecho por <a class="tt-link" href="#" target="_blank" rel="noopener">@victor.delaxx33</a><p>Codigo abierto · <a href="https://github.com/Victordelaxx33/RecLite/blob/main/LICENSE">GNU GPL v3</a> · <a href="https://github.com/Victordelaxx33/RecLite/blob/main/MARCA.md">Nombre y logo</a></p>
-</footer>
+<footer>RecLite &copy; <span id="yr"></span>. Hecho por <a class="tt-link" href="#" target="_blank" rel="noopener">@victor.delaxx33</a><br><a href="https://github.com/Victordelaxx33/RecLite/blob/main/LICENSE" target="_blank" rel="noopener" style="color:inherit">Licencia PolyForm Strict 1.0.0</a></footer>
 
 <script>
 /* ===== CONFIGURACION ===== */
@@ -557,7 +567,10 @@ $$(".tab").forEach(t => t.addEventListener("click", () => {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ico = n => '<svg class="i"><use href="#i-' + n + '"/></svg>';
 const API = "https://api.github.com/repos/" + OWNER + "/" + REPO;
-const fmtDate = d => new Date(d).toLocaleDateString("es", { year: "numeric", month: "short", day: "numeric" });
+let LANG = "es";
+try { LANG = localStorage.getItem("rl:lang") || "es"; } catch (e) {}
+const dateText = d => new Date(d).toLocaleDateString(LANG, { year: "numeric", month: "short", day: "numeric" });
+const fmtDate = d => '<span data-date="' + String(d).replace(/[^0-9TZ:.+-]/g, "") + '">' + dateText(d) + "</span>";
 const fmtSize = b => b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
 const fail = (id, txt) => { $(id).innerHTML = '<div class="msg">' + txt + ' <a href="' + REPO_URL + '" target="_blank" rel="noopener" style="color:var(--p1)">Abrir en GitHub</a></div>'; };
 
@@ -696,6 +709,42 @@ async function gj(u, mode) {
   gj(RAW + "README.md", "txt").catch(() => gj(API + "/readme", "raw")).then(t => { $("#p-read").innerHTML = md(t, "rm-"); })
     .catch(() => fail("#p-read", "Este repositorio no tiene README visible."));
 })();
+
+/* ===== Idioma (ES / EN / PT) ===== */
+const TXT = {"Version": ["Version", "Versão"], "disponible para Android": ["available for Android", "disponível para Android"], "Graba tu pantalla": ["Record your screen", "Grave sua tela"], "sin lag": ["lag-free", "sem lag"], "RecLite es un grabador de pantalla ligero, fluido y con una interfaz limpia. Calidad ajustable, audio interno y muy poco consumo de recursos.": ["RecLite is a light, smooth screen recorder with a clean interface. Adjustable quality, internal audio and very low resource use.", "RecLite é um gravador de tela leve, fluido e com interface limpa. Qualidade ajustável, áudio interno e pouquíssimo consumo de recursos."], "Descargar APK": ["Download APK", "Baixar APK"], "Cargando...": ["Loading...", "Carregando..."], "Descarga iniciada": ["Download started", "Download iniciado"], "Ver en GitHub": ["View on GitHub", "Ver no GitHub"], "Seguir": ["Follow", "Seguir"], "Android 7.0 o superior": ["Android 7.0 or later", "Android 7.0 ou superior"], "Autor:": ["Author:", "Autor:"], "Informacion": ["Info", "Informações"], "Informacion del proyecto": ["Project information", "Informações do projeto"], "Calidad alta": ["High quality", "Alta qualidade"], "Audio interno": ["Internal audio", "Áudio interno"], "Activado": ["On", "Ativado"], "Sin lag": ["No lag", "Sem lag"], "Motor optimizado": ["Optimized engine", "Motor otimizado"], "Grabando pantalla": ["Recording screen", "Gravando a tela"], "Funciones": ["Features", "Funções"], "Hecho para grabar mejor": ["Built to record better", "Feito para gravar melhor"], "Simple por fuera, potente por dentro.": ["Simple outside, powerful inside.", "Simples por fora, potente por dentro."], "Ligero y rapido": ["Light and fast", "Leve e rápido"], "Optimizado para consumir pocos recursos y evitar el lag mientras juegas o usas otras apps.": ["Optimized to use few resources and avoid lag while you play or use other apps.", "Otimizado para consumir poucos recursos e evitar lag enquanto você joga ou usa outros apps."], "Perfiles de calidad": ["Quality profiles", "Perfis de qualidade"], "Varias resoluciones y tasas de fotogramas para que elijas segun tu equipo.": ["Several resolutions and frame rates to match your device.", "Várias resoluções e taxas de quadros para escolher conforme o seu aparelho."], "Audio interno y microfono": ["Internal audio and microphone", "Áudio interno e microfone"], "Graba el sonido del sistema, tu voz, o ambos.": ["Record system sound, your voice, or both.", "Grave o som do sistema, sua voz ou os dois."], "Permisos claros": ["Clear permissions", "Permissões claras"], "Te guia al iniciar y trae un mini tutorial.": ["It guides you at startup and includes a mini tutorial.", "Orienta você no início e traz um mini tutorial."], "Tu estilo,": ["Your style,", "Seu estilo,"], "tus colores": ["your colors", "suas cores"], "RecLite cambia al instante: elige Claro, Oscuro o AMOLED (negro puro) y un color como Lavanda, Oceano, Menta, Coral o Ambar. Con Automatico toma los colores de tu telefono.": ["RecLite changes instantly: pick Light, Dark or AMOLED (pure black) and a color such as Lavender, Ocean, Mint, Coral or Amber. Automatic takes your phone's colors.", "O RecLite muda na hora: escolha Claro, Escuro ou AMOLED (preto puro) e uma cor como Lavanda, Oceano, Menta, Coral ou Âmbar. Em Automático, usa as cores do seu celular."], "Material You: modos Claro, Oscuro y AMOLED, y colores Automatico, Lavanda, Oceano, Menta, Coral y Ambar": ["Material You: Light, Dark and AMOLED modes, and Automatic, Lavender, Ocean, Mint, Coral and Amber colors", "Material You: modos Claro, Escuro e AMOLED, e cores Automático, Lavanda, Oceano, Menta, Coral e Âmbar"], "Codigo visible": ["Source available", "Código visível"], "El proyecto, en vivo": ["The project, live", "O projeto, ao vivo"], "Esta seccion se lee directo desde GitHub: archivos, versiones y descripcion.": ["This section is read straight from GitHub: files, releases and description.", "Esta seção é lida direto do GitHub: arquivos, versões e descrição."], "Cargando informacion del repositorio...": ["Loading repository information...", "Carregando informações do repositório..."], "Grabador de pantalla ligero para Android.": ["Light screen recorder for Android.", "Gravador de tela leve para Android."], "Repositorio de RecLite en GitHub.": ["RecLite repository on GitHub.", "Repositório do RecLite no GitHub."], "Visitar mi GitHub": ["Visit my GitHub", "Visitar meu GitHub"], "Archivos": ["Files", "Arquivos"], "Versiones": ["Releases", "Versões"], "estrellas": ["stars", "estrelas"], "Actualizado": ["Updated", "Atualizado"], "carpeta": ["folder", "pasta"], "Ultima": ["Latest", "Última"], "Sin archivos.": ["No files.", "Sem arquivos."], "No se pudo leer la lista de archivos (el repositorio puede ser privado).": ["Could not read the file list (the repository may be private).", "Não foi possível ler a lista de arquivos (o repositório pode ser privado)."], "Aun no hay versiones publicadas.": ["No releases published yet.", "Ainda não há versões publicadas."], "No se pudieron leer las versiones.": ["Could not read the releases.", "Não foi possível ler as versões."], "Este repositorio no tiene README visible.": ["This repository has no visible README.", "Este repositório não tem README visível."], "Abrir en GitHub": ["Open on GitHub", "Abrir no GitHub"], "Instalacion": ["Installation", "Instalação"], "Listo en menos de un minuto": ["Ready in under a minute", "Pronto em menos de um minuto"], "Descarga el APK": ["Download the APK", "Baixe o APK"], "Pulsa el boton Descargar. El archivo empieza a bajar automaticamente.": ["Tap the Download button. The file starts downloading automatically.", "Toque no botão Baixar. O arquivo começa a baixar automaticamente."], "Permite la instalacion": ["Allow installation", "Permita a instalação"], "Si Android lo pide, activa instalar apps desde esta fuente en los ajustes.": ["If Android asks, enable installing apps from this source in settings.", "Se o Android pedir, ative a instalação de apps desta fonte nos ajustes."], "Abre e instala": ["Open and install", "Abra e instale"], "Abre el archivo descargado, pulsa Instalar y empieza a grabar.": ["Open the downloaded file, tap Install and start recording.", "Abra o arquivo baixado, toque em Instalar e comece a gravar."], "Empieza a grabar hoy": ["Start recording today", "Comece a gravar hoje"], "Descarga RecLite gratis y sigue al autor en TikTok para enterarte de cada actualizacion.": ["Download RecLite for free and follow the author on TikTok to hear about every update.", "Baixe o RecLite grátis e siga o autor no TikTok para saber de cada atualização."], "Seguir en TikTok": ["Follow on TikTok", "Seguir no TikTok"], ". Hecho por": [". Made by", ". Feito por"], "Licencia PolyForm Strict 1.0.0": ["PolyForm Strict 1.0.0 license", "Licença PolyForm Strict 1.0.0"]};
+/* de cualquier idioma vuelve a la clave en espanol */
+const KEY = new Map();
+for (const k in TXT) [k, ...TXT[k]].forEach(v => { if (!KEY.has(v) || v === k) KEY.set(v, k); });
+const tr = s => {
+  const t = s.replace(/\s+/g, " ").trim(), k = KEY.get(t);
+  if (!k) return s;
+  const out = LANG === "en" ? TXT[k][0] : LANG === "pt" ? TXT[k][1] : k;
+  return out === t ? s : s.match(/^\s*/)[0] + out + s.match(/\s*$/)[0];
+};
+const skip = el => el && el.closest("#p-read, .body.md, script, style, [translate=no]");
+function translate(root) {
+  if (root.nodeType === 3) { if (!skip(root.parentElement)) { const v = tr(root.nodeValue); if (v !== root.nodeValue) root.nodeValue = v; } return; }
+  if (root.nodeType !== 1 || skip(root)) return;
+  ["alt", "aria-label"].forEach(a => { if (root.hasAttribute(a)) root.setAttribute(a, tr(root.getAttribute(a))); });
+  if (root.hasAttribute("data-date")) { root.textContent = dateText(root.getAttribute("data-date")); return; }
+  [...root.childNodes].forEach(translate);
+}
+const menu = $("#langMenu"), langBtn = $("#langBtn");
+const openMenu = on => { menu.hidden = !on; langBtn.setAttribute("aria-expanded", on); };
+function setLang(l) {
+  LANG = l === "en" || l === "pt" ? l : "es";
+  try { localStorage.setItem("rl:lang", LANG); } catch (e) {}
+  document.documentElement.lang = LANG;
+  $("#langNow").textContent = LANG.toUpperCase();
+  $$("[data-l]", menu).forEach(b => b.classList.toggle("on", b.dataset.l === LANG));
+  translate(document.body);
+}
+langBtn.addEventListener("click", e => { e.stopPropagation(); openMenu(menu.hidden); });
+$$("[data-l]", menu).forEach(b => b.addEventListener("click", () => { setLang(b.dataset.l); openMenu(false); }));
+document.addEventListener("click", e => { if (!menu.contains(e.target)) openMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") openMenu(false); });
+new MutationObserver(ms => { if (LANG !== "es") ms.forEach(m => m.addedNodes.forEach(translate)); }).observe(document.body, { childList: true, subtree: true });
+setLang(LANG);
 
 /* Particulas */
 const cv = $("#fx"), cx = cv.getContext("2d"); let W, H; const P = [];

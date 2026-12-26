@@ -1,10 +1,18 @@
-# RecLite 3.1 (código abierto)
+# RecLite 3.2 (votación)
+
+No se compiló ni se probó en un teléfono.
+
+- Encuestas que se votan dentro de la app y se anotan en una hoja de Google (`encuestas/`).
+- Botón de idioma (ES / EN / PT) en la web.
+
+---
+
+# RecLite 3.1 (vuelta a PolyForm)
 
 Pedido del dueño. No se compiló ni se probó en un teléfono.
 
-- Licencia: GNU GPL v3 con términos adicionales; nombre y logo reservados (`MARCA.md`).
-- Sin botón «Pedir permiso»: el texto indica escribir al TikTok del creador.
-- Web: sección de licencia bajo la descarga. Anuncio de encuesta en borrador (inactivo, falta el enlace).
+- Licencia: se vuelve de GPL-3.0 a PolyForm Strict 1.0.0 con permisos extra. Sin botón «Pedir permiso»: se pide por privado en TikTok.
+- Nuevas preguntas en la pantalla de licencia.
 
 ---
 

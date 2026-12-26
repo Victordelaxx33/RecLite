@@ -1,13 +1,11 @@
 {
   "anuncios": [
     {
-      "id": "encuesta-actualizacion-20261226",
       "activo": false,
       "fecha": "26/12/2026",
       "prioridad": 1,
       "omitible": true,
       "animacion": true,
-      "tipo": "novedad",
       "estilo": "hoja",
       "repetir": "una_vez",
       "icono": "estrella",
@@ -16,17 +14,92 @@
         "en": "Survey",
         "pt": "Enquete"
       },
+      "id": "encuesta-actualizacion-20261226",
+      "tipo": "encuesta",
+      "version_min": "3.2",
       "mensaje": {
-        "es": "¿Qué te pareció la nueva actualización de RecLite? Toca Votar y cuéntanos. Son 4 preguntas.",
-        "en": "How do you like the new RecLite update? Tap Vote and tell us. Just 4 questions.",
-        "pt": "O que achou da nova atualização do RecLite? Toque em Votar e conte pra gente. São 4 perguntas."
+        "es": "Vota aquí mismo, sin salir de la app.",
+        "en": "Vote right here, without leaving the app.",
+        "pt": "Vote aqui mesmo, sem sair do app."
       },
-      "boton": {
-        "es": "Votar",
-        "en": "Vote",
-        "pt": "Votar"
+      "pregunta": {
+        "es": "¿Qué tal te ha parecido la nueva actualización?",
+        "en": "How do you like the new update?",
+        "pt": "O que achou da nova atualização?"
       },
-      "enlace": ""
+      "opciones": [
+        {
+          "es": "Me encantó",
+          "en": "Loved it",
+          "pt": "Adorei"
+        },
+        {
+          "es": "Bien",
+          "en": "Good",
+          "pt": "Boa"
+        },
+        {
+          "es": "Regular",
+          "en": "So-so",
+          "pt": "Mais ou menos"
+        },
+        {
+          "es": "Mal",
+          "en": "Bad",
+          "pt": "Ruim"
+        }
+      ],
+      "comentario": false,
+      "envio": "google",
+      "envio_url": ""
+    },
+    {
+      "activo": false,
+      "fecha": "26/12/2026",
+      "prioridad": 1,
+      "omitible": true,
+      "animacion": true,
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "icono": "estrella",
+      "titulo": {
+        "es": "Encuesta",
+        "en": "Survey",
+        "pt": "Enquete"
+      },
+      "id": "encuesta-rendimiento-20261226",
+      "tipo": "encuesta",
+      "version_min": "3.2",
+      "mensaje": {
+        "es": "Vota aquí mismo, sin salir de la app.",
+        "en": "Vote right here, without leaving the app.",
+        "pt": "Vote aqui mesmo, sem sair do app."
+      },
+      "pregunta": {
+        "es": "¿Cómo ves el rendimiento de RecLite y sus versiones?",
+        "en": "How is the performance of RecLite and its versions?",
+        "pt": "Como está o desempenho do RecLite e suas versões?"
+      },
+      "opciones": [
+        {
+          "es": "Bien",
+          "en": "Good",
+          "pt": "Bom"
+        },
+        {
+          "es": "Mal",
+          "en": "Bad",
+          "pt": "Ruim"
+        },
+        {
+          "es": "Otro",
+          "en": "Other",
+          "pt": "Outro"
+        }
+      ],
+      "comentario": true,
+      "envio": "google",
+      "envio_url": ""
     }
   ]
 }

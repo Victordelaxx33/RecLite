@@ -155,20 +155,20 @@ El proyecto está hecho para abrirse y compilarse en **CodeAssist** en un dispos
 
 ## 📄 Licencia
 
-**RecLite es código abierto** bajo [**GNU GPL v3**](LICENSE). El nombre y el logo son del creador ([detalles](MARCA.md)).
+**© 2026 Victordelaxx33.** RecLite está bajo [**PolyForm Strict 1.0.0**](LICENSE) con [permisos extra](PERMISOS.md): el código es visible, pero **no es código abierto**.
 
-| ✅ Puedes | ❌ No puedes |
+| ✅ Sin pedir permiso | 🔒 Con permiso escrito |
 |:--|:--|
-| Usar RecLite gratis para lo que quieras, también en tu negocio. | Usar el nombre «RecLite» en tu versión o en otra app. |
-| Leer y estudiar todo el código fuente. | Usar el logo o el icono de RecLite en tu versión. |
-| Modificar el código y adaptarlo a lo que necesites. | Quitar o cambiar los créditos de Victordelaxx33. |
-| Compartir el APK oficial, sin modificar, con su nombre y logo. | Decir que tú creaste RecLite. |
-| Publicar tu propia versión con otro nombre y logo, con su código. | Publicar una versión modificada sin entregar su código. |
-| Usar partes del código en otros proyectos con licencia GPL v3. | Cerrar el código o cambiarle la licencia. |
-| Hacerle publicidad, reseñas y tutoriales, incluso monetizados. | Hacer pasar tu versión por la oficial o aprobada por el creador. |
-| Grabar y publicar tus videos y capturas, y ganar dinero con ellos. | Publicar cambios sin avisar que es una versión modificada. |
+| Usar RecLite gratis para fines no comerciales, en todos tus teléfonos. | Subir el APK a tiendas, webs de descargas u otros repositorios. |
+| Pasarle a tus amigos o grupos el APK oficial, sin modificar y gratis. | Compartir un APK modificado, mods o versiones vueltas a firmar. |
+| Compartir el enlace oficial de GitHub y recomendar la app. | Copiar o publicar el código, completo o en partes. |
+| Hacerle publicidad gratis en TikTok, YouTube, WhatsApp u otras redes. | Usar su código, diseño o textos en otra app o proyecto. |
+| Hacer reseñas y tutoriales sobre RecLite, aunque tu canal esté monetizado. | Traducirla o adaptarla. |
+| Grabar y publicar tus videos y capturas, y ganar dinero con ellos. Lo que grabas es tuyo. | Venderla o cobrar por instalarla, descargarla o dar soporte. |
+| Usarla en clases, proyectos escolares y organizaciones sin fines de lucro. | Ponerle anuncios, suscripciones o acortadores de enlaces a la app o su descarga. |
+| Leer y estudiar el código fuente para aprender. | Usar el nombre «RecLite» o su icono para otra cosa, o decir que la app es tuya. |
 
-🔒 Para pedir permiso, ve al TikTok del creador (@victor.delaxx33) y escríbele por privado.
+👉 [Ver todos los permisos](PERMISOS.md) · [Pedir permiso por TikTok](https://www.tiktok.com/@victor.delaxx33)
 
 <br>
 

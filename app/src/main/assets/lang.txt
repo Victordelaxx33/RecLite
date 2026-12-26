@@ -686,6 +686,9 @@ Ya están guardados en tu teléfono	They are already saved on your phone	Já est
 Ya está guardado en tu teléfono	It is already saved on your phone	Já está salvo no seu telefone
 Este archivo está en tu carpeta del teléfono: se borrará del almacenamiento.	This file is in your phone folder: it will be deleted from storage.	Este arquivo está na sua pasta do telefone: será apagado do armazenamento.
 Lo que está en tu carpeta del teléfono se borrará del almacenamiento.	Files in your phone folder will be deleted from storage.	O que está na sua pasta do telefone será apagado do armazenamento.
+PolyForm Strict 1.0.0 · Código visible; compartir o modificar requiere permiso	PolyForm Strict 1.0.0 · Visible code; sharing or changing it requires permission	PolyForm Strict 1.0.0 · Código visível; compartilhar ou modificar exige permissão
+PolyForm Strict 1.0.0 · Qué puedes hacer y para qué pedir permiso	PolyForm Strict 1.0.0 · What you can do and what needs permission	PolyForm Strict 1.0.0 · O que pode fazer e o que exige permissão
+RecLite usa la licencia PolyForm Strict 1.0.0. El código está a la vista para leerlo y aprender, pero no es código abierto: para compartirlo, modificarlo o usarlo comercialmente necesitas permiso escrito del autor.	RecLite uses the PolyForm Strict 1.0.0 license. The code is visible so you can read and learn, but it is not open source: to share, modify or use it commercially you need the author's written permission.	O RecLite usa a licença PolyForm Strict 1.0.0. O código fica visível para ler e aprender, mas não é código aberto: para compartilhar, modificar ou usar comercialmente você precisa de permissão por escrito do autor.
 No comercial	NonCommercial	Não comercial
 Sin redistribuir	No redistribution	Sem redistribuir
 Sin cambios	No changes	Sem alterações
@@ -694,6 +697,7 @@ Usar RecLite para fines no comerciales.	Use RecLite for noncommercial purposes.	
 Leer y estudiar el código fuente.	Read and study the source code.	Ler e estudar o código-fonte.
 Grabar y publicar tus videos y capturas, incluso monetizados. Lo que grabas es tuyo.	Record and post your videos and screenshots, even monetized. What you record is yours.	Gravar e publicar seus vídeos e capturas, mesmo monetizados. O que você grava é seu.
 Compartir el enlace oficial de GitHub y hacer reseñas sobre RecLite.	Share the official GitHub link and review RecLite.	Compartilhar o link oficial do GitHub e fazer análises do RecLite.
+Necesitas permiso escrito para	You need written permission to	Você precisa de permissão por escrito para
 Compartir o volver a subir el APK o el código, completo o en partes.	Share or re-upload the APK or the code, in whole or in part.	Compartilhar ou reenviar o APK ou o código, inteiro ou em partes.
 Modificar la app: mods, forks con cambios, APK editados o vueltos a firmar.	Modify the app: mods, forks with changes, edited or re-signed APKs.	Modificar o app: mods, forks com alterações, APKs editados ou reassinados.
 Usar su código, diseño o textos en otra app o proyecto.	Use its code, design or texts in another app or project.	Usar o código, design ou textos em outro app ou projeto.
@@ -703,7 +707,9 @@ Usar el nombre «RecLite» o su icono.	Use the name “RecLite” or its icon.	U
 Preguntas frecuentes	Frequently asked questions	Perguntas frequentes
 ¿Cómo pido permiso?	How do I ask for permission?	Como peço permissão?
 ¿Puedo pasarle el APK a un amigo?	Can I send the APK to a friend?	Posso passar o APK para um amigo?
+Sin permiso, no. Envíale el enlace oficial para que lo descargue.	Not without permission. Send them the official link to download it.	Sem permissão, não. Envie o link oficial para ele baixar.
 ¿Qué pasa si no cumplo la licencia?	What happens if I don't follow the license?	O que acontece se eu não cumprir a licença?
+La primera vez que te avisen por escrito tienes 32 días para corregirlo. Si no, pierdes todos los permisos.	The first time you are notified in writing you have 32 days to fix it. Otherwise you lose all your licenses.	No primeiro aviso por escrito você tem 32 dias para corrigir. Senão, perde todas as licenças.
 Fuente Nunito (carpeta assets/fonts): © The Nunito Project Authors, bajo la licencia SIL Open Font License 1.1. Esta fuente conserva su propia licencia (openfontlicense.org).	Nunito font (assets/fonts folder): © The Nunito Project Authors, under the SIL Open Font License 1.1. This font keeps its own license (openfontlicense.org).	Fonte Nunito (pasta assets/fonts): © The Nunito Project Authors, sob a licença SIL Open Font License 1.1. Esta fonte mantém sua própria licença (openfontlicense.org).
 Usar RecLite gratis para fines no comerciales, en todos tus teléfonos.	Use RecLite for free for noncommercial purposes, on all your phones.	Usar o RecLite de graça para fins não comerciais, em todos os seus telefones.
 Pasarle a tus amigos o grupos el APK oficial, sin modificar y gratis.	Send your friends or groups the official APK, unmodified and free.	Enviar a amigos ou grupos o APK oficial, sem modificar e de graça.
@@ -719,32 +725,15 @@ Copiar o publicar el código, completo o en partes.	Copy or publish the code, in
 Venderla o cobrar por instalarla, descargarla o dar soporte.	Sell it or charge for installing, downloading or supporting it.	Vender ou cobrar por instalar, baixar ou dar suporte.
 Ponerle anuncios, suscripciones o acortadores de enlaces a la app o su descarga.	Add ads, subscriptions or link shorteners to the app or its download.	Colocar anúncios, assinaturas ou encurtadores de links no app ou no download.
 Usar el nombre «RecLite» o su icono para otra cosa, o decir que la app es tuya.	Use the name “RecLite” or its icon for something else, or claim the app is yours.	Usar o nome «RecLite» ou o ícone para outra coisa, ou dizer que o app é seu.
+PolyForm Strict 1.0.0 + permisos extra · Comparte el APK original; modificar requiere permiso	PolyForm Strict 1.0.0 + extra permissions · Share the original APK; changes require permission	PolyForm Strict 1.0.0 + permissões extras · Compartilhe o APK original; modificar exige permissão
+RecLite usa la licencia PolyForm Strict 1.0.0 con permisos extra del autor. Puedes usarla, recomendarla y compartir el APK oficial gratis. El código está a la vista para aprender, pero no es código abierto: para modificarlo, copiarlo o usarlo comercialmente necesitas permiso escrito.	RecLite uses the PolyForm Strict 1.0.0 license with extra permissions from the author. You may use it, recommend it and share the official APK for free. The code is visible to learn from, but it is not open source: to modify it, copy it or use it commercially you need written permission.	O RecLite usa a licença PolyForm Strict 1.0.0 com permissões extras do autor. Você pode usar, recomendar e compartilhar o APK oficial de graça. O código fica visível para aprender, mas não é código aberto: para modificar, copiar ou usar comercialmente você precisa de permissão por escrito.
 APK original: sí	Original APK: yes	APK original: sim
 Sí, el APK oficial, sin modificar y sin cobrar. Un APK modificado no.	Yes, the official APK, unmodified and free. Not a modified one.	Sim, o APK oficial, sem modificar e sem cobrar. Um modificado, não.
-Usar RecLite gratis para lo que quieras, también en tu negocio.	Use RecLite for free for anything, including your business.	Usar o RecLite de graça para o que quiser, inclusive no seu negócio.
-Leer y estudiar todo el código fuente.	Read and study all the source code.	Ler e estudar todo o código-fonte.
-Modificar el código y adaptarlo a lo que necesites.	Modify the code and adapt it to your needs.	Modificar o código e adaptar ao que precisar.
-Compartir el APK oficial, sin modificar, con su nombre y logo.	Share the official unmodified APK, with its name and logo.	Compartilhar o APK oficial sem modificar, com nome e logo.
-Publicar tu propia versión con otro nombre y logo, con su código.	Publish your own version with another name and logo, with its code.	Publicar sua própria versão com outro nome e logo, com o código.
-Usar partes del código en otros proyectos con licencia GPL v3.	Use parts of the code in other GPL v3 projects.	Usar partes do código em outros projetos GPL v3.
-Hacerle publicidad, reseñas y tutoriales, incluso monetizados.	Promote it and make reviews and tutorials, even monetized.	Divulgar e fazer análises e tutoriais, mesmo monetizados.
-Grabar y publicar tus videos y capturas, y ganar dinero con ellos.	Record and post your videos and screenshots, and earn money from them.	Gravar e publicar seus vídeos e capturas e ganhar dinheiro com eles.
-Usar el nombre «RecLite» en tu versión o en otra app.	Use the name “RecLite” for your version or another app.	Usar o nome «RecLite» na sua versão ou em outro app.
-Usar el logo o el icono de RecLite en tu versión.	Use the RecLite logo or icon in your version.	Usar o logo ou o ícone do RecLite na sua versão.
-Quitar o cambiar los créditos de Victordelaxx33.	Remove or change the credits to Victordelaxx33.	Remover ou alterar os créditos de Victordelaxx33.
-Decir que tú creaste RecLite.	Claim that you created RecLite.	Dizer que você criou o RecLite.
-Publicar una versión modificada sin entregar su código.	Publish a modified version without providing its code.	Publicar uma versão modificada sem entregar o código.
-Cerrar el código o cambiarle la licencia.	Close the source or change its license.	Fechar o código ou mudar a licença.
-Hacer pasar tu versión por la oficial o aprobada por el creador.	Pass your version off as official or endorsed by the creator.	Fazer sua versão passar por oficial ou aprovada pelo criador.
-Publicar cambios sin avisar que es una versión modificada.	Publish changes without saying it is a modified version.	Publicar alterações sem avisar que é uma versão modificada.
-Para pedir permiso, ve al TikTok del creador (@victor.delaxx33) y escríbele por privado.	To ask for permission, go to the creator’s TikTok (@victor.delaxx33) and send a private message.	Para pedir permissão, vá ao TikTok do criador (@victor.delaxx33) e envie uma mensagem privada.
-GPL v3 · Código abierto; el nombre y el logo están protegidos	GPL v3 · Open source; the name and logo are protected	GPL v3 · Código aberto; o nome e o logo são protegidos
-RecLite es código abierto bajo la licencia GNU GPL v3. Puedes usarlo, estudiarlo, modificarlo y compartirlo. El nombre «RecLite» y su logo son del creador y no vienen incluidos.	RecLite is open source under the GNU GPL v3 license. You may use, study, modify and share it. The name “RecLite” and its logo belong to the creator and are not included.	O RecLite é código aberto sob a licença GNU GPL v3. Você pode usar, estudar, modificar e compartilhar. O nome «RecLite» e o logo são do criador e não estão incluídos.
-Código abierto	Open source	Código aberto
-Uso libre	Free to use	Uso livre
-Nombre protegido	Protected name	Nome protegido
-No puedes	You may not	Você não pode
-¿Puedo publicar mi propia versión?	Can I publish my own version?	Posso publicar minha própria versão?
-Sí, con otro nombre y logo, con su código, bajo GPL v3 y dando crédito al creador.	Yes, with another name and logo, with its code, under GPL v3 and crediting the creator.	Sim, com outro nome e logo, com o código, sob GPL v3 e dando crédito ao criador.
-Sí, el APK oficial sin modificar.	Yes, the official unmodified APK.	Sim, o APK oficial sem modificar.
-Tus permisos terminan. Si lo corriges a tiempo, la GPL v3 permite recuperarlos.	Your rights end. If you fix it in time, GPL v3 lets you regain them.	Suas permissões terminam. Se corrigir a tempo, a GPL v3 permite recuperá-las.
+Ve al TikTok del creador, @victor.delaxx33, y escríbele por privado. Solo vale si responde que sí por escrito.	Go to the creator’s TikTok, @victor.delaxx33, and send a private message. It only counts if they say yes in writing.	Vá ao TikTok do criador, @victor.delaxx33, e mande uma mensagem privada. Só vale se ele responder que sim por escrito.
+¿Es código abierto?	Is it open source?	É código aberto?
+No. Es código visible: se puede leer y estudiar, pero para copiarlo o modificarlo hace falta permiso.	No. It is source-available: you can read and study it, but copying or modifying it needs permission.	Não. É código visível: pode ser lido e estudado, mas copiar ou modificar exige permissão.
+¿Qué hago si veo una copia de RecLite?	What if I find a copy of RecLite?	O que faço se vir uma cópia do RecLite?
+No la instales: puede estar modificada. Avísale al creador por privado en TikTok y descarga solo desde su GitHub.	Do not install it: it may be modified. Tell the creator in a TikTok private message and download only from their GitHub.	Não instale: pode estar modificada. Avise o criador por mensagem privada no TikTok e baixe apenas do GitHub dele.
+Enviando tu voto…	Sending your vote…	Enviando seu voto…
+¡Voto enviado! Gracias	Vote sent! Thank you	Voto enviado! Obrigado
+No se pudo enviar tu voto. Revisa tu internet e inténtalo otra vez	Your vote could not be sent. Check your internet and try again	Não foi possível enviar seu voto. Verifique a internet e tente de novo

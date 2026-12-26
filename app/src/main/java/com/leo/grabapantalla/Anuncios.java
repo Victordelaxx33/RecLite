@@ -1,7 +1,7 @@
 /*
  * RecLite - Copyright (c) 2026 Victordelaxx33
- * SPDX-License-Identifier: GPL-3.0-only (con terminos adicionales, seccion 7).
- * Ver LICENSE y MARCA.md. El nombre y el logo de RecLite no estan incluidos.
+ * Licencia PolyForm Strict 1.0.0: codigo visible; copiar, compartir o modificar requiere permiso escrito.
+ * Ver LICENSE y PERMISOS.md o https://polyformproject.org/licenses/strict/1.0.0
  */
 package com.leo.grabapantalla;
 
