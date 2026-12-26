@@ -1,3 +1,32 @@
 {
-  "anuncios": []
+  "anuncios": [
+    {
+      "id": "encuesta-actualizacion-20261226",
+      "activo": false,
+      "fecha": "26/12/2026",
+      "prioridad": 1,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "icono": "estrella",
+      "titulo": {
+        "es": "Encuesta",
+        "en": "Survey",
+        "pt": "Enquete"
+      },
+      "mensaje": {
+        "es": "¿Qué te pareció la nueva actualización de RecLite? Toca Votar y cuéntanos. Son 4 preguntas.",
+        "en": "How do you like the new RecLite update? Tap Vote and tell us. Just 4 questions.",
+        "pt": "O que achou da nova atualização do RecLite? Toque em Votar e conte pra gente. São 4 perguntas."
+      },
+      "boton": {
+        "es": "Votar",
+        "en": "Vote",
+        "pt": "Votar"
+      },
+      "enlace": ""
+    }
+  ]
 }

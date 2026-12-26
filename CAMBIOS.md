@@ -1,3 +1,13 @@
+# RecLite 3.1 (código abierto)
+
+Pedido del dueño. No se compiló ni se probó en un teléfono.
+
+- Licencia: GNU GPL v3 con términos adicionales; nombre y logo reservados (`MARCA.md`).
+- Sin botón «Pedir permiso»: el texto indica escribir al TikTok del creador.
+- Web: sección de licencia bajo la descarga. Anuncio de encuesta en borrador (inactivo, falta el enlace).
+
+---
+
 # RecLite 3.1 (permisos extra)
 
 Pedido del dueño. No se compiló ni se probó en un teléfono.
