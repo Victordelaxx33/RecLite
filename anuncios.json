@@ -1,7 +1,7 @@
 {
   "anuncios": [
     {
-      "activo": false,
+      "activo": true,
       "fecha": "26/12/2026",
       "prioridad": 1,
       "omitible": true,
@@ -14,47 +14,22 @@
         "en": "Survey",
         "pt": "Enquete"
       },
-      "id": "encuesta-actualizacion-20261226",
-      "tipo": "encuesta",
-      "version_min": "3.2",
+      "id": "encuesta-jotform-20261226",
+      "tipo": "novedad",
       "mensaje": {
-        "es": "Vota aquí mismo, sin salir de la app.",
-        "en": "Vote right here, without leaving the app.",
-        "pt": "Vote aqui mesmo, sem sair do app."
+        "es": "¿Qué te ha parecido RecLite? Toca Votar y cuéntanos. Son 4 preguntas.",
+        "en": "What do you think of RecLite? Tap Vote and tell us. Just 4 questions (in Spanish).",
+        "pt": "O que achou do RecLite? Toque em Votar e conte pra gente. São 4 perguntas (em espanhol)."
       },
-      "pregunta": {
-        "es": "¿Qué tal te ha parecido la nueva actualización?",
-        "en": "How do you like the new update?",
-        "pt": "O que achou da nova atualização?"
+      "boton": {
+        "es": "Votar",
+        "en": "Vote",
+        "pt": "Votar"
       },
-      "opciones": [
-        {
-          "es": "Me encantó",
-          "en": "Loved it",
-          "pt": "Adorei"
-        },
-        {
-          "es": "Bien",
-          "en": "Good",
-          "pt": "Boa"
-        },
-        {
-          "es": "Regular",
-          "en": "So-so",
-          "pt": "Mais ou menos"
-        },
-        {
-          "es": "Mal",
-          "en": "Bad",
-          "pt": "Ruim"
-        }
-      ],
-      "comentario": false,
-      "envio": "google",
-      "envio_url": ""
+      "enlace": "https://form.jotform.com/263595619453065"
     },
     {
-      "activo": false,
+      "activo": true,
       "fecha": "26/12/2026",
       "prioridad": 1,
       "omitible": true,
@@ -67,39 +42,19 @@
         "en": "Survey",
         "pt": "Enquete"
       },
-      "id": "encuesta-rendimiento-20261226",
-      "tipo": "encuesta",
-      "version_min": "3.2",
+      "id": "encuesta-jotform-20261226",
+      "tipo": "novedad",
       "mensaje": {
-        "es": "Vota aquí mismo, sin salir de la app.",
-        "en": "Vote right here, without leaving the app.",
-        "pt": "Vote aqui mesmo, sem sair do app."
+        "es": "¿Qué te ha parecido RecLite? Toca Votar y cuéntanos. Son 4 preguntas.",
+        "en": "What do you think of RecLite? Tap Vote and tell us. Just 4 questions (in Spanish).",
+        "pt": "O que achou do RecLite? Toque em Votar e conte pra gente. São 4 perguntas (em espanhol)."
       },
-      "pregunta": {
-        "es": "¿Cómo ves el rendimiento de RecLite y sus versiones?",
-        "en": "How is the performance of RecLite and its versions?",
-        "pt": "Como está o desempenho do RecLite e suas versões?"
+      "boton": {
+        "es": "Votar",
+        "en": "Vote",
+        "pt": "Votar"
       },
-      "opciones": [
-        {
-          "es": "Bien",
-          "en": "Good",
-          "pt": "Bom"
-        },
-        {
-          "es": "Mal",
-          "en": "Bad",
-          "pt": "Ruim"
-        },
-        {
-          "es": "Otro",
-          "en": "Other",
-          "pt": "Outro"
-        }
-      ],
-      "comentario": true,
-      "envio": "google",
-      "envio_url": ""
+      "enlace": "https://form.jotform.com/263595619453065"
     }
   ]
 }
