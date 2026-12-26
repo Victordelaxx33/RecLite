@@ -1513,6 +1513,7 @@ public class MainActivity extends Activity {
         FloatService.sync(this);
         if (ballBox != null) fillBall(ballBox);
         wasRec = RecorderService.recording;
+        Folder.invalidate();      // por si se agregaron o borraron archivos en la carpeta mientras no se veía la app
         if (libDropped) {
             libDropped = false;
             if (tutRoot == null) {
@@ -2948,6 +2949,16 @@ public class MainActivity extends Activity {
             if (res == RESULT_OK) { Shots.CACHE.evictAll(); if (page == 1) showPage(1, false); }
             return;
         }
+        if (req == 91 || req == 92) {
+            if (res == RESULT_OK && d != null) {
+                if (Folder.picked(this, d, req == 92)) {
+                    int n = req == 92 ? Folder.images(this).size() : Folder.videos(this).size();
+                    toast(n == 0 ? "No se encontraron archivos en esa carpeta" : "Archivos encontrados: " + n);
+                } else toast("No se pudo abrir la carpeta");
+                if (page == 1) showPage(1, false);
+            }
+            return;
+        }
         if (req == 77) {
             if (res == RESULT_OK && d != null) {
                 ClipData cd = d.getClipData();
@@ -3002,6 +3013,22 @@ public class MainActivity extends Activity {
         c.addView(r, lp(MATCH, WRAP, 12));
     }
 
+    /** Botón (mismo estilo que «Seleccionar varios») para elegir la carpeta con grabaciones o capturas anteriores. */
+    void findBtn(LinearLayout c, final boolean images) {
+        if (!Folder.canPick(this, images)) return;
+        TextView a = t(images ? "Buscar mis capturas" : "Buscar mis grabaciones", 14, Theme.TXT2, 1);
+        a.setGravity(Gravity.CENTER);
+        a.setBackground(rip(outline(Theme.OUTLINE, 22), 22, Theme.RIPPLE));
+        a.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                try { leftForLink = true; Folder.pick(MainActivity.this, images ? 92 : 91, images); }
+                catch (Throwable e) { leftForLink = false; toast("No se pudo abrir la carpeta"); }
+            }
+        });
+        press(a);
+        c.addView(a, lp(MATCH, dp(44), 12));
+    }
+
     TextView tvShotCnt;                // contador de la tarjeta de capturas (cambia al seleccionar)
 
     String shotsTxt(int n) { return n + (n == 1 ? " captura" : " capturas"); }
@@ -3032,6 +3059,7 @@ public class MainActivity extends Activity {
             b.setGravity(Gravity.CENTER);
             em.addView(b, lp(MATCH, WRAP, 6));
             c.addView(em, lp(MATCH, WRAP, 0));
+            findBtn(c, true);
             return scroll(c);
         }
 
@@ -3357,9 +3385,10 @@ public class MainActivity extends Activity {
     void delShots(final File[] fs) {
         final int n = fs.length;
         dlg(n == 1 ? "¿Borrar captura?" : "¿Borrar " + n + " capturas?", "No se pueden recuperar desde la app.",
-                noteBox("Se borra solo desde RecLite. Si la tienes en la galería, esa copia NO se borra.", true), "Borrar", true, new Runnable() {
+                noteBox(anyExternal(fs) ? "Lo que está en tu carpeta del teléfono se borrará del almacenamiento."
+                        : "Se borra solo desde RecLite. Si la tienes en la galería, esa copia NO se borra.", true), "Borrar", true, new Runnable() {
             public void run() {
-                for (int i = 0; i < fs.length; i++) fs[i].delete();
+                for (int i = 0; i < fs.length; i++) if (fs[i].delete()) Folder.hide(fs[i]);
                 Shots.CACHE.evictAll();
                 sel.clear();
                 selMode = false;
@@ -3433,6 +3462,7 @@ public class MainActivity extends Activity {
             e.addView(t("Aún no hay grabaciones", 18, Theme.TXT, 1), lp(WRAP, WRAP, 16));
             e.addView(t("Ve a Grabar y toca el botón para empezar", 14, Theme.TXT2, 0), lp(WRAP, WRAP, 4));
             c.addView(e, lp(MATCH, WRAP, 0));
+            findBtn(c, false);
         } else {
             // solo se arman unas cuantas tarjetas (cada una decodifica una miniatura): menos memoria y menos CPU
             Media.galReset();      // se vuelve a leer qué videos están en la galería (una consulta para todas las tarjetas)
@@ -3447,12 +3477,17 @@ public class MainActivity extends Activity {
                 press(more);
                 c.addView(more, lp(MATCH, dp(48), 12));
             }
+            findBtn(c, false);
         }
         stagger(c);
         return scroll(c);
     }
 
-    void exportAll(final File[] fs) {
+    void exportAll(File[] all) {
+        ArrayList<File> own = new ArrayList<File>();
+        for (int i = 0; i < all.length; i++) if (!Folder.external(all[i])) own.add(all[i]);
+        if (own.isEmpty()) { toast("Ya están guardados en tu teléfono"); return; }
+        final File[] fs = own.toArray(new File[0]);
         if (!ensureStorage()) return;
         long need = 0;
         for (int i = 0; i < fs.length; i++) need += fs[i].length();
@@ -3700,11 +3735,22 @@ public class MainActivity extends Activity {
         return r;
     }
 
+    boolean anyExternal(File[] fs) {
+        for (int i = 0; i < fs.length; i++) if (Folder.external(fs[i])) return true;
+        return false;
+    }
+
+    boolean anySelExternal() {
+        for (String p : sel) if (Folder.external(Folder.file(this, p))) return true;
+        return false;
+    }
+
     void confirmDeleteMany() {
         final int n = sel.size();
         if (n == 0) { toast("Toca los videos que quieras borrar"); return; }
         dlg("¿Borrar " + n + (n == 1 ? " grabación?" : " grabaciones?"), "No se pueden recuperar desde la app.",
-                noteBox("Se borra solo desde RecLite. Si lo guardaste en la galería, esa copia NO se borra de tu almacenamiento.", true), "Borrar", true, new Runnable() {
+                noteBox(anySelExternal() ? "Lo que está en tu carpeta del teléfono se borrará del almacenamiento."
+                        : "Se borra solo desde RecLite. Si lo guardaste en la galería, esa copia NO se borra de tu almacenamiento.", true), "Borrar", true, new Runnable() {
             public void run() {
                 long delay = 0;
                 for (String p : sel) {
@@ -3713,7 +3759,8 @@ public class MainActivity extends Activity {
                         cv.animate().alpha(0f).scaleX(0.9f).scaleY(0.9f).setStartDelay(delay).setDuration(180).start();
                         delay = Math.min(delay + 35, 280);
                     }
-                    new File(p).delete();
+                    File df = Folder.file(MainActivity.this, p);
+                    if (df.delete()) Folder.hide(df);
                 }
                 sel.clear();
                 selMode = false;
@@ -3767,6 +3814,7 @@ public class MainActivity extends Activity {
     }
 
     void export(final File f) {
+        if (Folder.external(f)) { toast("Ya está guardado en tu teléfono"); return; }
         if (!ensureStorage()) return;
         long need = f.length();
         long free = storage()[0];
@@ -3799,9 +3847,10 @@ public class MainActivity extends Activity {
     }
 
     void confirmDelete(final File f) {
-        dlg("¿Borrar grabación?", f.getName(), noteBox("Se borra solo desde RecLite. Si lo guardaste en la galería, esa copia NO se borra de tu almacenamiento.", true), "Borrar", true, new Runnable() {
+        dlg("¿Borrar grabación?", f.getName(), noteBox(Folder.external(f) ? "Este archivo está en tu carpeta del teléfono: se borrará del almacenamiento."
+                        : "Se borra solo desde RecLite. Si lo guardaste en la galería, esa copia NO se borra de tu almacenamiento.", true), "Borrar", true, new Runnable() {
             public void run() {
-                f.delete();
+                if (f.delete()) Folder.hide(f);
                 toast("Borrado desde RecLite. Si lo guardaste en la galería, esa copia sigue ahí");
                 removeAnim(f, new Runnable() { public void run() { if (!isFinishing()) showPage(page, false); } });
             }

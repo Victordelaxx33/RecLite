@@ -231,7 +231,7 @@ public class Report {
             for (int i = 0; i < fs.length && shown < 3; i++, shown++) {
                 android.media.MediaMetadataRetriever r = new android.media.MediaMetadataRetriever();
                 try {
-                    r.setDataSource(fs[i].getAbsolutePath());
+                    Folder.source(r, fs[i]);
                     long dur = Media.parse(r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION));
                     int w = (int) Media.parse(r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH));
                     int h = (int) Media.parse(r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT));

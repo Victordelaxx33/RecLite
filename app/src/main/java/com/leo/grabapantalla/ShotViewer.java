@@ -45,7 +45,7 @@ public class ShotViewer extends Activity {
         ShotUi.theme(this);
         String p = getIntent().getStringExtra(PATH);
         if (p == null) { finish(); return; }
-        f = new File(p);
+        f = Folder.file(this, p);
         if (!f.exists()) { finish(); return; }
         Window w = getWindow();
         w.setBackgroundDrawable(new ColorDrawable(BG));      // fondo oscuro desde el primer cuadro: sin destello gris mientras carga la imagen
@@ -137,14 +137,14 @@ public class ShotViewer extends Activity {
                 try {
                     BitmapFactory.Options o = new BitmapFactory.Options();
                     o.inJustDecodeBounds = true;
-                    BitmapFactory.decodeFile(file.getAbsolutePath(), o);
+                    Folder.decode(file, o);
                     ow = o.outWidth;
                     oh = o.outHeight;
                     int sm = 1;
                     while ((long) (ow / sm) * (oh / sm) > 6000000L) sm *= 2;
                     BitmapFactory.Options d = new BitmapFactory.Options();
                     d.inSampleSize = sm;
-                    out = BitmapFactory.decodeFile(file.getAbsolutePath(), d);
+                    out = Folder.decode(file, d);
                 } catch (Throwable e) { Diag.err("shot.view", e); }
                 final Bitmap res = out;
                 final int fw = ow, fh = oh;
@@ -199,7 +199,7 @@ public class ShotViewer extends Activity {
         if (req == REQ_EDIT && res == RESULT_OK && d != null) {
             String p = d.getStringExtra(PATH);
             if (p != null) {
-                f = new File(p);
+                f = Folder.file(this, p);
                 Shots.CACHE.evictAll();
                 setResult(RESULT_OK);
                 load();
@@ -243,13 +243,14 @@ public class ShotViewer extends Activity {
     }
 
     void askDelete() {
-        ShotUi.dialog(this, "¿Borrar captura?", "Se borra solo desde RecLite. Si la tienes en la galería, esa copia NO se borra.",
+        ShotUi.dialog(this, "¿Borrar captura?", Folder.external(f) ? "Este archivo está en tu carpeta del teléfono: se borrará del almacenamiento."
+                        : "Se borra solo desde RecLite. Si la tienes en la galería, esa copia NO se borra.",
                 new String[]{"Borrar", "Cancelar"}, new int[]{3, 2},
                 new Runnable[]{new Runnable() { public void run() { doDelete(); } }, null});
     }
 
     void doDelete() {
-        f.delete();
+        if (f.delete()) Folder.hide(f);
         Shots.CACHE.evictAll();
         setResult(RESULT_OK);
         Pill.show(this, "Captura borrada", false);

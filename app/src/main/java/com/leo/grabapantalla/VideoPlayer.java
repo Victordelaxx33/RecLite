@@ -211,7 +211,7 @@ public class VideoPlayer {
             }
         });
 
-        vv.setVideoPath(file.getAbsolutePath());
+        vv.setVideoURI(Folder.videoUri(file));
         vv.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
             public void onPrepared(MediaPlayer m) {
                 mp = m;

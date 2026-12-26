@@ -18,6 +18,7 @@
         android:label="RecLite"
         android:icon="@drawable/ic_launcher"
         android:allowBackup="false"
+        android:hasFragileUserData="true"
         android:usesCleartextTraffic="false"
         android:hardwareAccelerated="true"
         android:theme="@android:style/Theme.DeviceDefault.NoActionBar">

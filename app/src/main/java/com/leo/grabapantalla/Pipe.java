@@ -193,7 +193,9 @@ public class Pipe {
                     // los fps pedidos son los fps que se graban: si no llega un cuadro nuevo en 1/fps s, se repite el anterior
                     // (antes había un mínimo de 40 ms / 66 ms: en 60 fps una pantalla quieta salía a 25 o 15 fps)
                     int eff = p.hz > 0 ? Math.min(p.fps, p.hz) : p.fps;      // no rellenar por encima de lo que da la pantalla
-                    long rep = 1000000L / Math.max(1, eff);
+                    // con margen del 35 %: si el plazo es exactamente 1/fps, un cuadro del juego que llega una fracción de ms tarde
+                    // encuentra ya metido un repetido (dos cuadros pegados = tirón y trabajo de más para el codificador)
+                    long rep = 1350000L / Math.max(1, eff);
                     if (rep > 120000L) rep = 120000L;
                     f.setLong("repeat-previous-frame-after", rep);
                     // Tope de cuadros al codificador SOLO cuando la pantalla va a un múltiplo entero de los fps pedidos (30 en 60 Hz, 60 en 120 Hz):
@@ -240,10 +242,11 @@ public class Pipe {
             boolean eos = false;
             int iter = 0;
             while (!eos) {
-                if ((++iter & 63) == 0) checkAudioTimeout();
+                if ((++iter & 15) == 0) checkAudioTimeout();
                 int o;
                 try {
-                    o = venc.dequeueOutputBuffer(bi, 10000);
+                    // espera hasta 50 ms: vuelve al instante cuando hay un cuadro; solo cambia cuántas veces despierta en vacío (antes 100/s)
+                    o = venc.dequeueOutputBuffer(bi, 50000);
                 } catch (Throwable e) {
                     if (!stopping) Diag.err("videoLoop", e);
                     if (!stopping && lis != null) lis.onFatal();

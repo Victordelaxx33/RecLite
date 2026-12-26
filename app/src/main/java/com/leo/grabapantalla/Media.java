@@ -133,7 +133,7 @@ public class Media {
                 final Info i = new Info();
                 MediaMetadataRetriever r = new MediaMetadataRetriever();
                 try {
-                    r.setDataSource(f.getAbsolutePath());
+                    Folder.source(r, f);
                     i.dur = parse(r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION));
                     i.w = (int) parse(r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH));
                     i.h = (int) parse(r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT));
@@ -145,7 +145,7 @@ public class Media {
                     try {
                         MediaExtractor ex = new MediaExtractor();
                         try {
-                            ex.setDataSource(f.getAbsolutePath());
+                            Folder.source(ex, f);
                             for (int t = 0; t < ex.getTrackCount(); t++) {
                                 String mm = ex.getTrackFormat(t).getString(MediaFormat.KEY_MIME);
                                 if (mm != null && mm.startsWith("video/")) {
@@ -212,8 +212,10 @@ public class Media {
         File[] fs = Cfg.dir(c).listFiles(new FilenameFilter() {
             public boolean accept(File d, String n) { return n.endsWith(".mp4"); }
         });
-        if (fs == null) return new File[0];
-        return byNewest(fs);
+        ArrayList<File> all = new ArrayList<File>();
+        if (fs != null) all.addAll(Arrays.asList(fs));
+        all.addAll(Folder.videos(c));                 // las que ya estaban en el teléfono (carpeta elegida)
+        return byNewest(all.toArray(new File[0]));
     }
 
     static class FT { File f; long t; }
@@ -381,6 +383,7 @@ public class Media {
 
     /** Copia a Movies/GrabaPantalla (bloqueante). Cierra todo aunque falle y no deja entradas "pendientes" huérfanas. */
     public static void exportSync(Context c, File f) throws Exception {
+        if (Folder.external(f)) return;               // ya está en el almacenamiento del teléfono: no se duplica
         OutputStream os = null;
         InputStream is = null;
         File o = null;

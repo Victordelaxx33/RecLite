@@ -1,3 +1,15 @@
+# RecLite 3.1 (parche rendimiento y grabaciones anteriores)
+
+Pedido del dueño. La app no se compiló ni se probó en un teléfono.
+
+- Grabación: el relleno de cuadros repetidos espera 1,35/fps (antes 1/fps), para no meter un repetido pegado a un cuadro real que llega un poco tarde. En pantalla quieta habrá menos fps que los pedidos.
+- Grabación: el hilo de video despierta menos veces en vacío (espera de 50 ms en vez de 10 ms).
+- Las miniaturas de capturas ya no se decodifican mientras se graba.
+- Biblioteca: botones «Buscar mis grabaciones / capturas» (`Folder.java`, selector de carpetas del sistema, sin permiso de galería).
+- Al desinstalar, Android 10+ ofrece conservar los datos de la app (`hasFragileUserData`).
+
+---
+
 # RecLite 3.1 (parche imágenes guardadas)
 
 Pedido del dueño. La app no se compiló ni se probó en un teléfono.

@@ -51,8 +51,8 @@ public class ShotEditor extends Activity {
         super.onCreate(b);
         ShotUi.theme(this);
         String p = getIntent().getStringExtra(ShotViewer.PATH);
-        if (p == null || !new File(p).exists()) { finish(); return; }
-        src = new File(p);
+        if (p == null || !Folder.file(this, p).exists()) { finish(); return; }
+        src = Folder.file(this, p);
         Window w = getWindow();
         if (android.os.Build.VERSION.SDK_INT >= 21) {
             w.setStatusBarColor(Theme.BG);
@@ -339,13 +339,13 @@ public class ShotEditor extends Activity {
                 try {
                     BitmapFactory.Options o = new BitmapFactory.Options();
                     o.inJustDecodeBounds = true;
-                    BitmapFactory.decodeFile(file.getAbsolutePath(), o);
+                    Folder.decode(file, o);
                     int sm = 1;
                     while ((long) (o.outWidth / sm) * (o.outHeight / sm) > 6000000L) sm *= 2;
                     BitmapFactory.Options d = new BitmapFactory.Options();
                     d.inSampleSize = sm;
                     d.inMutable = false;
-                    out = BitmapFactory.decodeFile(file.getAbsolutePath(), d);
+                    out = Folder.decode(file, d);
                 } catch (Throwable e) { Diag.err("shot.editload", e); }
                 final Bitmap res = out;
                 Media.UI.post(new Runnable() {
@@ -384,7 +384,7 @@ public class ShotEditor extends Activity {
             public void run() {
                 File res = null;
                 try {
-                    if (replace) res = overwrite(src, out);
+                    if (replace && !Folder.external(src)) res = overwrite(src, out);
                     else res = Shots.save(app, out);
                 } catch (Throwable e) { Diag.err("shot.save2", e); }
                 if (!same) out.recycle();

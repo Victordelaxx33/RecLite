@@ -22,7 +22,7 @@ public class Trim {
     public static long[] keyframes(File src) {
         MediaExtractor ex = new MediaExtractor();
         try {
-            ex.setDataSource(src.getPath());
+            Folder.source(ex, src);
             int vt = -1;
             for (int i = 0; i < ex.getTrackCount(); i++) {
                 String m = ex.getTrackFormat(i).getString(MediaFormat.KEY_MIME);
@@ -58,7 +58,7 @@ public class Trim {
         MediaMuxer mux = null;
         boolean started = false;
         try {
-            ex.setDataSource(src.getPath());
+            Folder.source(ex, src);
             int n = ex.getTrackCount();
             int[] map = new int[n];
             int added = 0;

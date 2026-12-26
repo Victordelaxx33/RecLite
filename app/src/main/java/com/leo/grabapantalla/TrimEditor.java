@@ -239,7 +239,7 @@ public class TrimEditor {
         panel.addView(progBox, a.lp(-1, -2, 16));
 
         // video
-        vv.setVideoPath(file.getAbsolutePath());
+        vv.setVideoURI(Folder.videoUri(file));
         vv.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
             public void onPrepared(MediaPlayer m) {
                 mp = m;
@@ -346,7 +346,7 @@ public class TrimEditor {
                     });
                     MediaMetadataRetriever r = new MediaMetadataRetriever();
                     try {
-                        r.setDataSource(file.getAbsolutePath());
+                        Folder.source(r, file);
                         for (int i = 0; i < THUMBS && !closed; i++) {
                             long us = (long) (dur * 1000.0 * (i + 0.5) / THUMBS);
                             Bitmap b = null;
@@ -522,7 +522,9 @@ public class TrimEditor {
                 null, "Reemplazar", true, new Runnable() { public void run() { go(true); } });
     }
 
-    void go(final boolean replace) {
+    void go(boolean wanted) {
+        // un video de la carpeta del teléfono no se reemplaza: el recorte se guarda como copia en RecLite
+        final boolean replace = wanted && !Folder.external(file);
         cutting = true;
         try { if (vv.isPlaying()) vv.pause(); } catch (Throwable t) {}
         updIcon();

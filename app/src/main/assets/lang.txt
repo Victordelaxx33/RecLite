@@ -713,3 +713,12 @@ Copiar código	Copy code	Copiar código
 Código copiado	Code copied	Código copiado
 Cargando imagen…	Loading image…	Carregando imagem…
 Error: no se pudo cargar la imagen. Toca para reintentar.	Error: couldn't load the image. Tap to retry.	Erro: não foi possível carregar a imagem. Toque para tentar de novo.
+Buscar mis grabaciones	Find my recordings	Buscar minhas gravações
+Buscar mis capturas	Find my screenshots	Buscar minhas capturas
+No se encontraron archivos en esa carpeta	No files found in that folder	Nenhum arquivo encontrado nessa pasta
+Archivos encontrados: 	Files found: 	Arquivos encontrados: 
+No se pudo abrir la carpeta	Could not open the folder	Não foi possível abrir a pasta
+Ya están guardados en tu teléfono	They are already saved on your phone	Já estão salvos no seu telefone
+Ya está guardado en tu teléfono	It is already saved on your phone	Já está salvo no seu telefone
+Este archivo está en tu carpeta del teléfono: se borrará del almacenamiento.	This file is in your phone folder: it will be deleted from storage.	Este arquivo está na sua pasta do telefone: será apagado do armazenamento.
+Lo que está en tu carpeta del teléfono se borrará del almacenamiento.	Files in your phone folder will be deleted from storage.	O que está na sua pasta do telefone será apagado do armazenamento.

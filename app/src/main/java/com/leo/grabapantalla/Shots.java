@@ -42,8 +42,10 @@ public class Shots {
         File[] fs = dir(c).listFiles(new FilenameFilter() {
             public boolean accept(File d, String n) { return n.startsWith("Captura_") && (n.endsWith(".png") || n.endsWith(".jpg")) && new File(d, n).length() > 0; }
         });
-        if (fs == null) return new File[0];
-        return Media.byNewest(fs);
+        java.util.ArrayList<File> all = new java.util.ArrayList<File>();
+        if (fs != null) all.addAll(Arrays.asList(fs));
+        all.addAll(Folder.images(c));
+        return Media.byNewest(all.toArray(new File[0]));
     }
 
     public static Uri uri(File f) { return VideoProvider.uri(f); }
@@ -135,7 +137,7 @@ public class Shots {
 
     /** Copia a la galería si aún no está. 1 = copiada, 0 = ya estaba, -1 = falló. Bloqueante: llamar fuera del hilo de la interfaz. */
     public static int toGalleryOnce(Context c, File f) {
-        if (inGallery(c, f)) return 0;
+        if (Folder.external(f) || inGallery(c, f)) return 0;
         return toGallery(c, f) ? 1 : -1;
     }
 
@@ -153,19 +155,21 @@ public class Shots {
         final String k = f.getAbsolutePath() + "|" + f.lastModified();
         Bitmap c = CACHE.get(k);
         if (c != null) { cb.done(c); return; }
+        // igual que con los videos: mientras se graba no se decodifica nada (compite con el codificador)
+        if (RecorderService.recording && !RecorderService.finishing) { cb.done(null); return; }
         Media.EX.execute(new Runnable() {
             public void run() {
                 Bitmap out = null;
                 try {
                     BitmapFactory.Options o = new BitmapFactory.Options();
                     o.inJustDecodeBounds = true;
-                    BitmapFactory.decodeFile(f.getAbsolutePath(), o);
+                    Folder.decode(f, o);
                     // se decodifica con la reducción de potencia de 2 más grande que aún deja el lado corto >= TW (menos RAM al decodificar)...
                     int sm = Math.max(1, Integer.highestOneBit(Math.max(1, Math.min(o.outWidth, o.outHeight) / TW)));
                     BitmapFactory.Options d = new BitmapFactory.Options();
                     d.inSampleSize = sm;
                     d.inPreferredConfig = Bitmap.Config.RGB_565;
-                    Bitmap b = BitmapFactory.decodeFile(f.getAbsolutePath(), d);
+                    Bitmap b = Folder.decode(f, d);
                     if (b != null) {
                         float r = 1f / TALL;                          // ancho / alto de la celda
                         int cw = b.getWidth(), ch = b.getHeight();
