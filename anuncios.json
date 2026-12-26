@@ -1,21 +1,30 @@
 {
   "anuncios": [
     {
+      "id": "encuesta-jotform-20261226",
       "activo": true,
       "fecha": "26/12/2026",
       "prioridad": 1,
       "omitible": true,
       "animacion": true,
-      "estilo": "hoja",
-      "repetir": "una_vez",
+      "multiple": false,
+      "comentario": false,
+      "tipo": "encuesta",
+      "estilo": "centro",
+      "repetir": "siempre",
+      "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/img-my4vrkhk.webp",
+      "enlace": "https://form.jotform.com/263595619453065",
+      "envio": "correo",
+      "color2": "#8c7bff",
+      "cabecera": "solido",
+      "titulo_tam": "grande",
+      "botones_estilo": "tonal",
       "icono": "estrella",
       "titulo": {
         "es": "Encuesta",
         "en": "Survey",
         "pt": "Enquete"
       },
-      "id": "encuesta-jotform-20261226",
-      "tipo": "novedad",
       "mensaje": {
         "es": "¿Qué te ha parecido RecLite? Toca Votar y cuéntanos. Son 4 preguntas.",
         "en": "What do you think of RecLite? Tap Vote and tell us. Just 4 questions (in Spanish).",
@@ -25,8 +34,7 @@
         "es": "Votar",
         "en": "Vote",
         "pt": "Votar"
-      },
-      "enlace": "https://form.jotform.com/263595619453065"
+      }
     }
   ]
 }
