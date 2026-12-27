@@ -41,13 +41,13 @@
       "animacion": true,
       "tipo": "novedad",
       "estilo": "centro",
-      "repetir": "una_vez",
+      "repetir": "diario",
       "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/gato-bailando.gif",
       "alineacion": "centro",
       "diseno": "liso",
       "efecto": "corazones",
-      "compartir": true,
-      "icono": "estrella",
+      "nota": "Kdkddkdjdj",
+      "firma": "Víctor.delaxx33",
       "titulo": {
         "es": "¡El gato bailando!",
         "en": "The dancing cat!",
@@ -57,7 +57,11 @@
         "es": "Pasó a saludarte. Que disfrutes tus grabaciones. 🐱",
         "en": "It came to say hi. Enjoy your recordings. 🐱",
         "pt": "Ele passou para dar um oi. Aproveite suas gravações. 🐱"
-      }
+      },
+      "etiqueta": "NOVEDAD",
+      "puntos": [
+        "Fjdjdj"
+      ]
     }
   ]
 }
