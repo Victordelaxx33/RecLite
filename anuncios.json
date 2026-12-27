@@ -1,8 +1,31 @@
 {
   "anuncios": [
     {
-      "id": "amy6cjjw31jq",
+      "id": "amy6d3fr22lc",
       "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 0,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/img-my6cys8h.jpg",
+      "color2": "#ff6b63",
+      "diseno": "liso",
+      "efecto": "nieve",
+      "espera": 13,
+      "icono": "estrella",
+      "color": "#ffd45c",
+      "titulo": {
+        "es": "FELIZ NEVEDED PE CAUSA 🗣️🔥",
+        "en": "Support RecLite",
+        "pt": "Apoie o RecLite"
+      }
+    },
+    {
+      "id": "amy6cjjw31jq",
+      "activo": false,
       "fecha": "27/12/2026",
       "prioridad": 3,
       "omitible": false,
@@ -44,7 +67,7 @@
     },
     {
       "id": "amy65p2ghaq1",
-      "activo": true,
+      "activo": false,
       "fecha": "27/12/2026",
       "prioridad": 1,
       "omitible": true,
