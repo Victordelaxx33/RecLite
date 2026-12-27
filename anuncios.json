@@ -1,6 +1,481 @@
 {
   "anuncios": [
     {
+      "id": "prueba-01",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 99,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 1 · Video de YouTube",
+        "en": "TEST 1 · YouTube video",
+        "pt": "TESTE 1 · Vídeo do YouTube"
+      },
+      "video": "https://youtu.be/tfX7S-UAhO0",
+      "mensaje": "Debe salir la miniatura con el botón de reproducir.",
+      "icono": "camara"
+    },
+    {
+      "id": "prueba-02",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 98,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "centro",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 2 · GIF + video",
+        "en": "TEST 2 · GIF + video",
+        "pt": "TESTE 2 · GIF + vídeo"
+      },
+      "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/gato-bailando.gif",
+      "video": "https://youtu.be/KmdclV76M_A",
+      "mensaje": "El gato se debe mover y abajo sale «Ver video».",
+      "efecto": "corazones",
+      "diseno": "ondas",
+      "alineacion": "centro"
+    },
+    {
+      "id": "prueba-03",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 97,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 3 · Imagen fija",
+        "en": "TEST 3 · Still image",
+        "pt": "TESTE 3 · Imagem fixa"
+      },
+      "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/screenshots/02-perfiles.png",
+      "mensaje": "Toca la imagen: debe abrirse en grande.",
+      "diseno": "puntos",
+      "icono": "estrella"
+    },
+    {
+      "id": "prueba-04",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 96,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 4 · Sticker WebP",
+        "en": "TEST 4 · WebP sticker",
+        "pt": "TESTE 4 · Figurinha WebP"
+      },
+      "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/sticker_1792876399167.webp",
+      "mensaje": "Sticker animado (se mueve desde Android 9).",
+      "color": "#22c9a8",
+      "icono_forma": "circulo"
+    },
+    {
+      "id": "prueba-05",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 95,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 5 · Imagen rota",
+        "en": "TEST 5 · Broken image",
+        "pt": "TESTE 5 · Imagem quebrada"
+      },
+      "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/no-existe.jpg",
+      "mensaje": "Debe salir el aviso de error y reintentar al tocarlo. Es a propósito.",
+      "color": "#ff9a62"
+    },
+    {
+      "id": "prueba-06",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 94,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 6 · Cuatro botones",
+        "en": "TEST 6 · Four buttons",
+        "pt": "TESTE 6 · Quatro botões"
+      },
+      "mensaje": "Cada botón trae su ícono y su texto solo.",
+      "enlace": "https://github.com/Victordelaxx33/RecLite/releases",
+      "enlace2": "https://t.me/telegram",
+      "enlace3": "https://discord.com/",
+      "enlace4": "https://www.tiktok.com/",
+      "icono": "rayo"
+    },
+    {
+      "id": "prueba-07",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 93,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 7 · Correo y WhatsApp",
+        "en": "TEST 7 · Email and WhatsApp",
+        "pt": "TESTE 7 · E-mail e WhatsApp"
+      },
+      "mensaje": "Botones con borde.",
+      "enlace": "mailto:victordelaxx33@gmail.com",
+      "enlace2": "https://www.whatsapp.com/",
+      "botones_estilo": "borde",
+      "compartir": true,
+      "icono": "campana"
+    },
+    {
+      "id": "prueba-08",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 92,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 8 · Lista, nota y firma",
+        "en": "TEST 8 · List, note and signature",
+        "pt": "TESTE 8 · Lista, nota e assinatura"
+      },
+      "puntos": [
+        "Primer punto",
+        "Segundo punto",
+        "Tercer punto"
+      ],
+      "puntos_estilo": "numeros",
+      "nota": "Esta es la nota destacada.",
+      "firma": "Victor",
+      "icono": "bombilla",
+      "titulo_tam": "grande"
+    },
+    {
+      "id": "prueba-09",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 91,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 9 · Cuenta atrás",
+        "en": "TEST 9 · Countdown",
+        "pt": "TESTE 9 · Contagem regressiva"
+      },
+      "cuenta_atras": "2026-12-31T23:59",
+      "diseno": "rayas",
+      "icono": "reloj",
+      "color": "#ffd45c",
+      "alineacion": "centro"
+    },
+    {
+      "id": "prueba-10",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 90,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 10 · Cuenta atrás terminada",
+        "en": "TEST 10 · Countdown finished",
+        "pt": "TESTE 10 · Contagem encerrada"
+      },
+      "cuenta_atras": "2026-12-01T00:00",
+      "mensaje": "Debe decir «Ya llegó el momento».",
+      "icono": "trofeo"
+    },
+    {
+      "id": "prueba-11",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 89,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 11 · Código y confeti",
+        "en": "TEST 11 · Code and confetti",
+        "pt": "TESTE 11 · Código e confete"
+      },
+      "codigo": "PRUEBA2027",
+      "efecto": "confeti",
+      "confeti": true,
+      "icono": "ticket",
+      "color": "#ff8fc7",
+      "botones_estilo": "tonal",
+      "boton": "Ver releases",
+      "enlace": "https://github.com/Victordelaxx33/RecLite/releases"
+    },
+    {
+      "id": "prueba-12",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 88,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "encuesta",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 12 · Encuesta de una opción",
+        "en": "TEST 12 · Single choice poll",
+        "pt": "TESTE 12 · Enquete de uma opção"
+      },
+      "envio": "correo",
+      "pregunta": "¿Salió bien?",
+      "opciones": [
+        "Sí, perfecto",
+        "Hay algo mal"
+      ]
+    },
+    {
+      "id": "prueba-13",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 87,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "encuesta",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 13 · Encuesta múltiple",
+        "en": "TEST 13 · Multiple choice poll",
+        "pt": "TESTE 13 · Enquete múltipla"
+      },
+      "envio": "correo",
+      "multiple": true,
+      "comentario": true,
+      "pregunta": "¿Qué revisaste?",
+      "opciones": [
+        "Video",
+        "Botones",
+        "Colores",
+        "Buzón"
+      ],
+      "diseno": "ondas"
+    },
+    {
+      "id": "prueba-14",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 86,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "importante",
+      "estilo": "centro",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 14 · Importante con espera",
+        "en": "TEST 14 · Important with delay",
+        "pt": "TESTE 14 · Importante com espera"
+      },
+      "espera": 5,
+      "mensaje": "Omitir y la X aparecen a los 5 segundos.",
+      "icono_forma": "anillo",
+      "efecto": "estrellas"
+    },
+    {
+      "id": "prueba-15",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 85,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "cierre",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 15 · Aviso de cierre (se puede omitir)",
+        "en": "TEST 15 · Closing notice (skippable)",
+        "pt": "TESTE 15 · Aviso de encerramento (pode pular)"
+      },
+      "mensaje": "Solo es una prueba del diseño. RecLite NO va a cerrar.",
+      "esquinas": "rectas",
+      "botones_estilo": "plano",
+      "boton": "Entendido, ver releases",
+      "enlace": "https://github.com/Victordelaxx33/RecLite/releases"
+    },
+    {
+      "id": "prueba-16",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 84,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "completo",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 16 · Pantalla completa y nieve",
+        "en": "TEST 16 · Full screen and snow",
+        "pt": "TESTE 16 · Tela cheia e neve"
+      },
+      "efecto": "nieve",
+      "animacion_tipo": "fundido",
+      "mensaje": "Texto largo para probar el desplazamiento. Texto largo para probar el desplazamiento. Texto largo para probar el desplazamiento. Texto largo para probar el desplazamiento. Texto largo para probar el desplazamiento. Texto largo para probar el desplazamiento. Texto largo para probar el desplazamiento. Texto largo para probar el desplazamiento. Texto largo para probar el desplazamiento. Texto largo para probar el desplazamiento. Texto largo para probar el desplazamiento. Texto largo para probar el desplazamiento. Texto largo para probar el desplazamiento. Texto largo para probar el desplazamiento. ",
+      "omitir_texto": "Cerrar prueba",
+      "icono": "cohete",
+      "titulo_tam": "enorme",
+      "enlace": "https://github.com/Victordelaxx33/RecLite/releases"
+    },
+    {
+      "id": "prueba-17",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 83,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 17 · Emoji sin fondo",
+        "en": "TEST 17 · Emoji, no header",
+        "pt": "TESTE 17 · Emoji sem fundo"
+      },
+      "emoji": "🎮",
+      "cabecera": "sin",
+      "animacion_tipo": "rebote",
+      "etiqueta": "JUEGO",
+      "esquinas": "suaves",
+      "mensaje": "Cabecera sin fondo y emoji en vez de ícono.",
+      "mostrar_fecha": false
+    },
+    {
+      "id": "prueba-18",
+      "activo": false,
+      "fecha": "27/12/2026",
+      "prioridad": 82,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 18 · NO DEBE SALIR: pausado",
+        "en": "TEST 18 · x",
+        "pt": "TESTE 18 · x"
+      }
+    },
+    {
+      "id": "prueba-19",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 81,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 19 · NO DEBE SALIR: programado",
+        "en": "TEST 19 · x",
+        "pt": "TESTE 19 · x"
+      },
+      "desde": "2027-01-02"
+    },
+    {
+      "id": "prueba-20",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 80,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "hasta": "2026-12-01",
+      "titulo": {
+        "es": "PRUEBA 20 · NO DEBE SALIR: vencido",
+        "en": "TEST 20 · x",
+        "pt": "TESTE 20 · x"
+      }
+    },
+    {
+      "id": "prueba-21",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 79,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 21 · NO DEBE SALIR: versión 9",
+        "en": "TEST 21 · x",
+        "pt": "TESTE 21 · x"
+      },
+      "version_min": "9.0"
+    },
+    {
+      "id": "prueba-22",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 78,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "hasta": "2027-01-03",
+      "titulo": {
+        "es": "PRUEBA 22 · Solo portugués",
+        "en": "TEST 22 · Portuguese only",
+        "pt": "TESTE 22 · Só português"
+      },
+      "idiomas": "pt"
+    },
+    {
       "id": "amy5c388ggw3",
       "activo": true,
       "fecha": "27/12/2026",
