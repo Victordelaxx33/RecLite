@@ -111,7 +111,7 @@ class AnuncioUi {
         FrameLayout f = new FrameLayout(m);
         int c = AnuncioStyle.colors(a)[0];
         int outer = size + 14;
-        f.setBackground(m.shape(AnuncioStyle.alpha(c, 0x1F), a.iconoForma.length() > 0 ? outer / 2 : outer * 36 / 100));
+        f.setBackground(m.shape(0, a.iconoForma.length() > 0 ? outer / 2 : outer * 36 / 100));
         f.addView(plate(a, size), new FrameLayout.LayoutParams(m.dp(size), m.dp(size), Gravity.CENTER));
         f.setLayoutParams(new LinearLayout.LayoutParams(m.dp(outer), m.dp(outer)));
         return f;
@@ -419,9 +419,9 @@ class AnuncioUi {
             top.addView(x, xp);
             head.addView(top, m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
         }
-        TextView title = raw(a.titulo, a.tituloTam.equals("enorme") ? 34 : a.tituloTam.equals("grande") ? 29 : 25, Theme.TXT, 1);
+        TextView title = raw(a.titulo, a.tituloTam.equals("enorme") ? 32 : a.tituloTam.equals("grande") ? 27 : 23, Theme.TXT, 1);
         title.setTypeface(Fonts.bold);
-        title.setLineSpacing(0, 1.02f);
+        title.setLineSpacing(0, 1.05f);
         if (center) title.setGravity(Gravity.CENTER_HORIZONTAL);
         head.addView(title, m.lp(MainActivity.MATCH, MainActivity.WRAP, 14));
         page.addView(head, new LinearLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
@@ -450,7 +450,7 @@ class AnuncioUi {
             }
         }
         if (a.mensaje.length() > 0) {
-            TextView msg = raw(a.mensaje, 16, Theme.mix(Theme.TXT, Theme.TXT2, 0.35f), 0);
+            TextView msg = raw(a.mensaje, 16, Theme.mix(Theme.TXT, Theme.TXT2, 0.40f), 0);
             msg.setLineSpacing(0, 1.3f);
             if (center) msg.setGravity(Gravity.CENTER_HORIZONTAL);
             body.addView(msg, m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
@@ -547,7 +547,11 @@ class AnuncioUi {
                 body.addView(e, m.lp(MainActivity.MATCH, MainActivity.WRAP, 10));
             }
         }
-        if (a.firma.length() > 0) body.addView(signature(a, center), m.lp(MainActivity.MATCH, MainActivity.WRAP, 18));
+        if (a.firma.length() > 0) {
+            TextView sign = raw("— " + a.firma, 14, AnuncioStyle.ink(ac), 1);
+            sign.setGravity(Gravity.CENTER_HORIZONTAL);
+            body.addView(sign, m.lp(MainActivity.MATCH, MainActivity.WRAP, 14));
+        }
         page.addView(body, new LinearLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
 
         // con muchos botones se deja menos alto al contenido para que todo quepa en pantallas pequeñas
@@ -615,31 +619,6 @@ class AnuncioUi {
         if (skip != null && a.espera > 0) countSkip(dlg, skip, x, skipLabel, a.espera);
     }
 
-    /** Firma: una linea fina, la inicial en un circulo de color y el nombre con su cargo debajo. */
-    private View signature(Anuncios.A a, boolean center) {
-        int[] c = AnuncioStyle.colors(a);
-        LinearLayout all = m.column();
-        View line = new View(m);
-        line.setBackgroundColor(AnuncioStyle.alpha(Theme.TXT, 0x18));
-        all.addView(line, new LinearLayout.LayoutParams(MainActivity.MATCH, Math.max(1, m.dp(1))));
-        LinearLayout row = m.hbox();
-        TextView initial = raw(a.firma.substring(0, Character.charCount(a.firma.codePointAt(0))).toUpperCase(L.locale()),
-                17, on(Theme.mix(c[0], c[1], 0.5f)), 1);
-        initial.setGravity(Gravity.CENTER);
-        initial.setBackground(AnuncioStyle.gradient(c[0], c[1], m.dp(20)));
-        row.addView(initial, new LinearLayout.LayoutParams(m.dp(40), m.dp(40)));
-        LinearLayout who = m.column();
-        who.addView(raw(a.firma, 16, Theme.TXT, 1));
-        who.addView(m.t("Creador de RecLite", 12, AnuncioStyle.ink(c[0]), 0));
-        LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(MainActivity.WRAP, MainActivity.WRAP);
-        wp.leftMargin = m.dp(11);
-        row.addView(who, wp);
-        LinearLayout.LayoutParams rp = m.lp(MainActivity.WRAP, MainActivity.WRAP, 14);
-        rp.gravity = center ? Gravity.CENTER_HORIZONTAL : Gravity.START;
-        all.addView(row, rp);
-        return all;
-    }
-
     /** La lista de puntos dentro de una tarjeta. puntos_estilo: "" (check), "numeros" o "estrellas". */
     private View points(Anuncios.A a) {
         int[] c = AnuncioStyle.colors(a);
@@ -669,7 +648,7 @@ class AnuncioUi {
             r.addView(mark, new LinearLayout.LayoutParams(m.dp(26), m.dp(26)));
             LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1);
             pp.leftMargin = m.dp(12);
-            r.addView(raw(a.puntos.get(i), 15, Theme.TXT, 0), pp);
+            r.addView(raw(a.puntos.get(i), 14, Theme.TXT, 0), pp);
             card.addView(r);
         }
         return card;

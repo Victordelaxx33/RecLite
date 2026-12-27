@@ -1,12 +1,10 @@
-# RecLite 3.2 (fondos, firma y GIF)
+# RecLite 3.2 (anuncios minimalistas)
 
-Pedido del dueño. No se compiló el APK ni se probó en un teléfono; el panel web se probó en un navegador.
+Pedido del dueño. No se compiló el APK ni se probó en un teléfono.
 
-- Fondos de la cabecera más simples: el color se funde con la ventana. Dibujos «aura», ondas, puntos y rayas rehechos.
-- Colores, tamaños de letra y etiqueta mejorados.
-- Imagen, GIF y sticker: sin cuadro gris; toman su forma, centrados y con esquinas redondeadas (nuevo `MediaBox.java`).
-- Firma nueva: línea, inicial en un círculo, nombre y «Creador de RecLite».
-- El panel `anuncios.html` muestra lo mismo que la app.
+- Vuelve el diseño de anuncios anterior, con retoques: un solo color por tipo, cabecera lisa por defecto, sin halo en el ícono.
+- Firma como antes (solo letras), centrada.
+- Imagen, GIF y sticker sin cuadro gris, con esquinas redondeadas.
 
 ---
 

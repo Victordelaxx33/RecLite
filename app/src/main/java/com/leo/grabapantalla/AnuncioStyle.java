@@ -11,7 +11,6 @@ import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PixelFormat;
-import android.graphics.RadialGradient;
 import android.graphics.Rect;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
@@ -27,12 +26,12 @@ class AnuncioStyle {
     /** {principal, segundo} segun el tipo, o los que se eligieron en el panel. */
     static int[] colors(Anuncios.A a) {
         int c1, c2;
-        if (a.tipo.equals("importante")) { c1 = 0xFFFFB547; c2 = 0xFFFF8066; }
-        else if (a.tipo.equals("encuesta")) { c1 = 0xFF2FD3B4; c2 = 0xFF4AAEF5; }
-        else if (a.tipo.equals("cierre")) { c1 = 0xFFFF6B7D; c2 = 0xFFFF5CA8; }
-        else { c1 = 0xFF7C74FF; c2 = 0xFFD373F2; }
+        if (a.tipo.equals("importante")) { c1 = 0xFFF2A93B; c2 = 0xFFF2A93B; }
+        else if (a.tipo.equals("encuesta")) { c1 = 0xFF138A76; c2 = 0xFF138A76; }
+        else if (a.tipo.equals("cierre")) { c1 = 0xFFD64558; c2 = 0xFFD64558; }
+        else { c1 = 0xFF6D5BD0; c2 = 0xFF6D5BD0; }
         int own = AnuncioUi.hex(a.color, 0);
-        if (own != 0) { c1 = own; c2 = Theme.mix(own, 0xFFFFFFFF, 0.22f); }
+        if (own != 0) { c1 = own; c2 = own; }
         c2 = AnuncioUi.hex(a.color2, c2);
         return new int[]{c1, c2};
     }
@@ -52,87 +51,74 @@ class AnuncioStyle {
         return g;
     }
 
-    /**
-     * Cabecera: un color suave que se funde con la ventana (sin borde marcado) y un adorno discreto.
-     * diseno: "" (aura), "ondas", "puntos", "rayas" o "liso". Solo degradados y trazos: no crea imagenes en memoria.
-     */
+    /** Cabecera: degradado suave con un dibujo. diseno: "" (liso), "ondas", "puntos", "rayas" o "liso". */
     static class Header extends Drawable {
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path path = new Path();
         private final String design;
-        private final int surface, top, c1, c2;
-        private final boolean solid;
+        private final int top, bottom, c1, c2;
         private final float d;
-        private Shader base, glow1, glow2;
 
         Header(String design, int surface, int c1, int c2, boolean solid, float density) {
             this.design = design;
-            this.surface = surface;
             this.c1 = c1;
             this.c2 = c2;
-            this.solid = solid;
             this.d = density;
-            top = tint(surface, c1, solid ? 0.34f : 0.26f);
+            top = tint(surface, c1, solid ? 0.30f : 0.20f);
+            bottom = solid ? top : surface;
         }
 
         @Override protected void onBoundsChange(Rect b) {
-            float w = b.width(), h = b.height();
-            if (w <= 0 || h <= 0) return;
-            base = new LinearGradient(0, 0, 0, h, top, solid ? top : surface, Shader.TileMode.CLAMP);
-            int a = Theme.LIGHT ? 0x30 : 0x4A;
-            glow1 = new RadialGradient(w * 0.92f, 0, Math.max(1f, w * 0.62f), alpha(c2, a), alpha(c2, 0), Shader.TileMode.CLAMP);
-            glow2 = new RadialGradient(0, 0, Math.max(1f, w * 0.55f), alpha(c1, a * 2 / 3), alpha(c1, 0), Shader.TileMode.CLAMP);
-        }
-
-        private void fill(Canvas c, Rect b, Shader s) {
-            p.setStyle(Paint.Style.FILL);
-            p.setColor(0xFF000000);
-            p.setShader(s);
-            c.drawRect(b, p);
-            p.setShader(null);
+            p.setShader(new LinearGradient(0, 0, b.width() * 0.6f, b.height(), top, bottom, Shader.TileMode.CLAMP));
         }
 
         @Override public void draw(Canvas c) {
             Rect b = getBounds();
-            if (base == null) onBoundsChange(b);
-            if (base == null) return;
             float w = b.width(), h = b.height();
+            p.setStyle(Paint.Style.FILL);
+            p.setColor(0xFF000000);
+            if (p.getShader() == null) onBoundsChange(b);
+            c.drawRect(b, p);
+            Shader s = p.getShader();
+            p.setShader(null);
             c.save();
             c.clipRect(b);
-            fill(c, b, base);
-            if (!design.equals("liso")) {
-                fill(c, b, glow1);
-                if (design.length() == 0) fill(c, b, glow2);
-            }
             if (design.equals("ondas")) {
-                p.setStyle(Paint.Style.STROKE);
-                p.setStrokeWidth(1.5f * d);
                 for (int i = 0; i < 3; i++) {
-                    float y = h * 0.16f + i * 10 * d;
+                    float y = h * (0.52f + i * 0.17f);
                     path.reset();
-                    path.moveTo(w * 0.40f, y);
-                    path.cubicTo(w * 0.56f, y - 22 * d, w * 0.76f, y + 30 * d, w, y);
-                    p.setColor(alpha(c2, 70 - i * 18));
+                    path.moveTo(0, y);
+                    path.cubicTo(w * 0.28f, y - 34 * d, w * 0.62f, y + 34 * d, w, y - 12 * d);
+                    path.lineTo(w, h);
+                    path.lineTo(0, h);
+                    path.close();
+                    p.setColor(alpha(i == 1 ? c2 : c1, 22));
                     c.drawPath(path, p);
                 }
             } else if (design.equals("puntos")) {
-                p.setStyle(Paint.Style.FILL);
-                for (int col = 0; col < 7; col++)
-                    for (int row = 0; row < 4; row++) {
-                        p.setColor(alpha(c2, Math.max(0, 100 - (6 - col) * 11 - row * 20)));
-                        c.drawCircle(w - (16 + (6 - col) * 14) * d, (16 + row * 14) * d, 1.8f * d, p);
-                    }
-            } else if (design.equals("rayas")) {
-                p.setStyle(Paint.Style.STROKE);
-                p.setStrokeWidth(6 * d);
-                p.setStrokeCap(Paint.Cap.ROUND);
-                for (int i = 0; i < 3; i++) {
-                    float x = w - (38 + i * 22) * d;
-                    p.setColor(alpha(c2, 60 - i * 15));
-                    c.drawLine(x, 12 * d, x - 40 * d, 52 * d, p);
+                float step = 16 * d;
+                for (float x = w * 0.42f; x < w; x += step) {
+                    int al = (int) (90 * (x - w * 0.42f) / (w * 0.58f));
+                    p.setColor(alpha(c2, al));
+                    for (float y = step / 2; y < h; y += step) c.drawCircle(x, y, 2.2f * d, p);
                 }
+            } else if (design.equals("rayas")) {
+                p.setStrokeWidth(14 * d);
+                p.setStyle(Paint.Style.STROKE);
+                p.setColor(alpha(c2, 26));
+                for (float x = w * 0.45f; x < w + h; x += 34 * d) c.drawLine(x, -10 * d, x - h, h + 10 * d, p);
+            } else if (design.equals("burbujas")) {
+                p.setColor(alpha(c2, 38));
+                c.drawCircle(w * 0.93f, h * 0.10f, 74 * d, p);
+                p.setColor(alpha(c1, 30));
+                c.drawCircle(w * 0.70f, h * 0.02f, 40 * d, p);
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(2 * d);
+                p.setColor(alpha(c2, 60));
+                c.drawCircle(w * 0.93f, h * 0.10f, 96 * d, p);
             }
             c.restore();
+            p.setShader(s);
         }
 
         @Override public void setAlpha(int a) { p.setAlpha(a); }
