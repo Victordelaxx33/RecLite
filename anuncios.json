@@ -12,8 +12,9 @@
       "repetir": "una_vez",
       "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/gato-bailando.gif",
       "alineacion": "centro",
-      "esquinas": "suaves",
-      "animacion_tipo": "rebote",
+      "diseno": "liso",
+      "efecto": "corazones",
+      "compartir": true,
       "icono": "estrella",
       "titulo": {
         "es": "¡El gato bailando!",
