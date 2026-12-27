@@ -1,3 +1,11 @@
+# RecLite 3.2 (onda en el tutorial)
+
+Pedido del dueño. No se compiló el APK ni se probó en un teléfono.
+
+- Los íconos del tutorial usan la misma onda expansiva del botón de grabar (`Wave.java`).
+
+---
+
 # RecLite 3.2 (anuncios como antes, fondos y firma)
 
 Pedido del dueño. No se compiló el APK ni se probó en un teléfono.

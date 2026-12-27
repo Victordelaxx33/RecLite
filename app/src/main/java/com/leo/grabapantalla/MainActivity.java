@@ -4768,14 +4768,15 @@ public class MainActivity extends Activity {
         nv.animate().alpha(1f).translationX(0f).setStartDelay(o != null ? 120 : 0).setDuration(340).setInterpolator(Theme.OUT).start();
     }
 
-    /** Ilustración de cada paso: dos halos quietos + disco con degradado. Solo anima la entrada. */
+    /** Ilustración de cada paso: onda del botón de grabar, dos halos y disco con degradado. */
     FrameLayout tutIll(int box, int heroDp, int icType, boolean recBtn) {
         FrameLayout ill = new FrameLayout(this);
         View hero;
         if (recBtn) {
             hero = new RecButton(this);
             ill.addView(hero, new FrameLayout.LayoutParams(dp(heroDp), dp(heroDp), Gravity.CENTER));
-        } else {
+        } else {   // el botón de grabar ya trae su propia onda
+            ill.addView(new Wave(this, Theme.PRI, heroDp / (float) box), new FrameLayout.LayoutParams(dp(box), dp(box), Gravity.CENTER));
             tutHalo(ill, box, 0x14);
             tutHalo(ill, (box + heroDp) / 2, 0x24);
             if (icType == IconView.LOGO) {
