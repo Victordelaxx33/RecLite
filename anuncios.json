@@ -1,6 +1,38 @@
 {
   "anuncios": [
     {
+      "id": "amy5b0fwwdit",
+      "activo": true,
+      "fecha": "26/12/2026",
+      "prioridad": 0,
+      "omitible": true,
+      "animacion": true,
+      "multiple": false,
+      "comentario": true,
+      "tipo": "encuesta",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "envio": "correo",
+      "titulo": {
+        "es": "¿Qué quieres en RecLite?",
+        "en": "What do you want in RecLite?",
+        "pt": "O que você quer no RecLite?"
+      },
+      "mensaje": "Hola",
+      "opciones": [
+        {
+          "es": "Editor de video",
+          "en": "Video editor",
+          "pt": "Editor de vídeo"
+        },
+        {
+          "es": "Más temas",
+          "en": "More themes",
+          "pt": "Mais temas"
+        }
+      ]
+    },
+    {
       "id": "gato-bailando-20261226",
       "activo": true,
       "fecha": "26/12/2026",
