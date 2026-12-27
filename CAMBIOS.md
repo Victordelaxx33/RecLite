@@ -1,10 +1,12 @@
-# RecLite 3.2 (anuncios minimalistas)
+# RecLite 3.2 (anuncios como antes, fondos y firma)
 
 Pedido del dueño. No se compiló el APK ni se probó en un teléfono.
 
-- Vuelve el diseño de anuncios anterior, con retoques: un solo color por tipo, cabecera lisa por defecto, sin halo en el ícono.
-- Firma como antes (solo letras), centrada.
-- Imagen, GIF y sticker sin cuadro gris, con esquinas redondeadas.
+- Los anuncios vuelven al diseño original de la 3.2.
+- Mejorados solo los fondos con dibujo (burbujas, ondas, puntos y rayas).
+- Firma centrada, en letra inclinada y sin guion.
+- Título y mensaje un poco mejor espaciados.
+- Imagen, GIF y video sin cuadro gris, con esquinas redondeadas.
 
 ---
 

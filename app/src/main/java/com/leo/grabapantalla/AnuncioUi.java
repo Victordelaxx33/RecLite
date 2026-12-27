@@ -111,7 +111,7 @@ class AnuncioUi {
         FrameLayout f = new FrameLayout(m);
         int c = AnuncioStyle.colors(a)[0];
         int outer = size + 14;
-        f.setBackground(m.shape(0, a.iconoForma.length() > 0 ? outer / 2 : outer * 36 / 100));
+        f.setBackground(m.shape(AnuncioStyle.alpha(c, 0x2E), a.iconoForma.length() > 0 ? outer / 2 : outer * 36 / 100));
         f.addView(plate(a, size), new FrameLayout.LayoutParams(m.dp(size), m.dp(size), Gravity.CENTER));
         f.setLayoutParams(new LinearLayout.LayoutParams(m.dp(outer), m.dp(outer)));
         return f;
@@ -393,7 +393,9 @@ class AnuncioUi {
         TextView tag = raw(kind.toUpperCase(L.locale()), 11, AnuncioStyle.ink(ac), 1);
         tag.setLetterSpacing(0.09f);
         tag.setPadding(m.dp(11), m.dp(5), m.dp(11), m.dp(5));
-        tag.setBackground(m.shape(AnuncioStyle.alpha(ac, 0x2B), 12));
+        GradientDrawable tg = m.shape(AnuncioStyle.tint(Theme.SURF, ac, 0.24f), 12);
+        tg.setStroke(m.dp(1), AnuncioStyle.alpha(ac, 0x99));
+        tag.setBackground(tg);
         tags.addView(tag, new LinearLayout.LayoutParams(MainActivity.WRAP, MainActivity.WRAP));
         if (a.mostrarFecha && a.fecha.length() > 0) tags.addView(raw(a.fecha, 12, Theme.TXT2, 0), m.lp(MainActivity.WRAP, MainActivity.WRAP, 5));
 
@@ -419,11 +421,11 @@ class AnuncioUi {
             top.addView(x, xp);
             head.addView(top, m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
         }
-        TextView title = raw(a.titulo, a.tituloTam.equals("enorme") ? 32 : a.tituloTam.equals("grande") ? 27 : 23, Theme.TXT, 1);
+        TextView title = raw(a.titulo, a.tituloTam.equals("enorme") ? 33 : a.tituloTam.equals("grande") ? 28 : 24, Theme.TXT, 1);
         title.setTypeface(Fonts.bold);
-        title.setLineSpacing(0, 1.05f);
+        title.setLineSpacing(0, 1.04f);
         if (center) title.setGravity(Gravity.CENTER_HORIZONTAL);
-        head.addView(title, m.lp(MainActivity.MATCH, MainActivity.WRAP, 14));
+        head.addView(title, m.lp(MainActivity.MATCH, MainActivity.WRAP, 16));
         page.addView(head, new LinearLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
 
         // ----- contenido (se desliza si es largo); los botones quedan siempre a la vista -----
@@ -450,8 +452,8 @@ class AnuncioUi {
             }
         }
         if (a.mensaje.length() > 0) {
-            TextView msg = raw(a.mensaje, 16, Theme.mix(Theme.TXT, Theme.TXT2, 0.40f), 0);
-            msg.setLineSpacing(0, 1.3f);
+            TextView msg = raw(a.mensaje, 15, Theme.mix(Theme.TXT, Theme.TXT2, 0.55f), 0);
+            msg.setLineSpacing(0, 1.32f);
             if (center) msg.setGravity(Gravity.CENTER_HORIZONTAL);
             body.addView(msg, m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
         }
@@ -548,9 +550,12 @@ class AnuncioUi {
             }
         }
         if (a.firma.length() > 0) {
-            TextView sign = raw("— " + a.firma, 14, AnuncioStyle.ink(ac), 1);
+            TextView sign = raw(a.firma, 17, AnuncioStyle.ink(ac), 1);
+            sign.setTypeface(Fonts.semi, android.graphics.Typeface.ITALIC);
+            sign.setLetterSpacing(0.02f);
             sign.setGravity(Gravity.CENTER_HORIZONTAL);
-            body.addView(sign, m.lp(MainActivity.MATCH, MainActivity.WRAP, 14));
+            sign.setPadding(m.dp(4), 0, m.dp(8), m.dp(4));   // la letra inclinada no se corta
+            body.addView(sign, m.lp(MainActivity.MATCH, MainActivity.WRAP, 20));
         }
         page.addView(body, new LinearLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
 
