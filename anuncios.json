@@ -10,11 +10,11 @@
       "tipo": "novedad",
       "estilo": "centro",
       "repetir": "una_vez",
-      "icono": "estrella",
+      "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/gato-bailando.gif",
       "alineacion": "centro",
       "esquinas": "suaves",
       "animacion_tipo": "rebote",
-      "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/gato-bailando.gif",
+      "icono": "estrella",
       "titulo": {
         "es": "¡El gato bailando!",
         "en": "The dancing cat!",
