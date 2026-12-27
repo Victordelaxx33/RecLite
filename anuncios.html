@@ -467,7 +467,8 @@ function preview(){
   if(a.mensaje)b.append(el('div',{className:'msg',textContent:t(a.mensaje)}));
   if((a.puntos||[]).length)b.append(el('div',{className:'card'},...a.puntos.map((p,i)=>el('div',{className:'pt'},el('span',{className:'mk',textContent:a.puntos_estilo==='numeros'?i+1:a.puntos_estilo==='estrellas'?'★':'✓'}),el('span',{textContent:t(p)})))));
   if(a.nota)b.append(el('div',{className:'note'},el('span',{textContent:'💡'}),el('span',{textContent:t(a.nota)})));
-  if(a.cuenta_atras){const v=dateLeft(a);b.append(el('div',{className:'cd'},...['DÍAS','HORAS','MIN','SEG'].map((n,i)=>el('div',{},el('b',{textContent:v[i]}),el('span',{textContent:n})))))}
+  if(a.cuenta_atras&&new Date(a.cuenta_atras)<=Date.now())b.append(el('div',{className:'cd',style:'display:block'},el('div',{style:'font-weight:800;font-size:17px;padding:8px',textContent:'¡Ya llegó el momento!'})));
+  else if(a.cuenta_atras){const v=dateLeft(a);b.append(el('div',{className:'cd'},...['DÍAS','HORAS','MIN','SEG'].map((n,i)=>el('div',{},el('b',{textContent:v[i]}),el('span',{textContent:n})))))}
   if(a.codigo)b.append(el('div',{className:'coupon',onclick(){navigator.clipboard?.writeText(a.codigo).catch(()=>{});say('Código copiado')}},el('div',{},el('span',{textContent:'TU CÓDIGO'}),el('b',{textContent:a.codigo})),el('i',{textContent:'⧉'})));
   if(a.pregunta)b.append(el('div',{className:'q',textContent:t(a.pregunta)}));
   for(const o of a.opciones||[])b.append(el('div',{className:'opt',onclick(){const was=this.classList.contains('sel');if(!a.multiple)for(const x of b.querySelectorAll('.opt.sel'))x.classList.remove('sel');this.classList.toggle('sel',!was)}},el('i',{textContent:'✓'}),el('span',{textContent:t(o)})));
@@ -486,7 +487,7 @@ function preview(){
   if(end.children.length)f.append(end);
   $('warns').replaceChildren(...warnings(read()).map(([x,bad])=>el('div',{className:bad?'bad':'',textContent:x})));
 }
-setInterval(()=>{const c=document.querySelector('#pbody .cd'),v=$('cuenta_atras').value;if(c&&v&&!$('t-edit').hidden)dateLeft({cuenta_atras:v}).forEach((n,i)=>c.children[i].firstChild.textContent=n)},1000);
+setInterval(()=>{const c=document.querySelector('#pbody .cd'),v=$('cuenta_atras').value;if(c&&c.children.length===4&&v&&!$('t-edit').hidden)dateLeft({cuenta_atras:v}).forEach((n,i)=>c.children[i].firstChild.textContent=n)},1000);
 let past=[],future=[],last=null,lastAt=0;
 const snap=()=>JSON.stringify(read(),(k,v)=>k==='id'||k==='fecha'?undefined:v);
 function buttons(){$('undo').disabled=!past.length;$('redo').disabled=!future.length}

@@ -30,7 +30,7 @@ public class Anuncios {
                 envio = "correo", envioUrl = "", titulo = "", mensaje = "", etiqueta = "", 
                 video = "",
                 color2 = "", cabecera = "", alineacion = "", esquinas = "", tituloTam = "", botonesEstilo = "", emoji = "",
-                animacionTipo = "", codigo = "", cuentaAtras = "", omitirTexto = "", pregunta = "", fecha = "";
+                animacionTipo = "", codigo = "", diseno = "", iconoForma = "", puntosEstilo = "", nota = "", firma = "", cuentaAtras = "", omitirTexto = "", pregunta = "", fecha = "";
         public boolean omitible = true, animacion = true, mostrarFecha = true, multiple, comentario, confeti, compartir;
         public String efecto = "";
         public int prioridad, espera;
@@ -142,6 +142,11 @@ public class Anuncios {
             a.animacionTipo = o.optString("animacion_tipo", "");
             a.codigo = o.optString("codigo", "").trim();
             a.cuentaAtras = o.optString("cuenta_atras", "");
+            a.diseno = o.optString("diseno", "");
+            a.iconoForma = o.optString("icono_forma", "");
+            a.puntosEstilo = o.optString("puntos_estilo", "");
+            a.nota = txt(o.opt("nota"), lang);
+            a.firma = txt(o.opt("firma"), lang);
             a.confeti = o.optBoolean("confeti", false);
             a.compartir = o.optBoolean("compartir", false);
             a.efecto = o.optString("efecto", a.confeti ? "confeti" : "");

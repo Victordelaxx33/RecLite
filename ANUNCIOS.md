@@ -32,3 +32,9 @@ prerrellenado y cambia el valor de ejemplo por `{voto}`.
 ## Cierre
 El tipo "cierre" avisa que la app cierra. Si desmarcas "El usuario puede omitirlo",
 la ventana no se puede saltar: úsalo solo si de verdad quieres bloquear la app.
+
+## Personalizar el aspecto
+En **Diseño**: diseños listos, «Sorpréndeme», dibujo de la cabecera, forma del ícono, marcas de la lista y estilo de botones.
+En **Texto**: «Nota destacada» y «Firma» (se pueden traducir).
+El aspecto nuevo solo se ve en la app compilada con estos cambios; las versiones anteriores ignoran los campos nuevos.
+La fuente del panel se carga de Google Fonts; sin conexión usa la del teléfono.

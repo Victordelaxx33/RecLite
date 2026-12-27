@@ -1,3 +1,19 @@
+# RecLite 3.2 (renovación de los anuncios)
+
+Pedido del dueño. El código de los anuncios se comprobó con `javac` contra declaraciones mínimas de Android (no con el SDK real). No se compiló el APK ni se probó en un teléfono. El panel web se probó en un navegador (móvil y PC).
+
+- Versión 3.2 (versionCode 41).
+- Panel: la cuenta atrás terminada ahora muestra «¡Ya llegó el momento!», igual que la app.
+- Ventana de anuncio nueva: cabecera con dibujo (burbujas, ondas, puntos, rayas o liso), ícono con halo, botón X, título más grande, lista en tarjeta, cuenta atrás en cajas, cupón para el código y encuesta con casillas.
+- Botones nuevos con ícono, texto y flecha (degradado, color plano, suave o con borde). Compartir y Omitir en una fila.
+- Colores propios por tipo: novedad violeta, importante ámbar, encuesta turquesa, cierre coral.
+- Buzón nuevo con filtros (Todos, Sin leer, Novedades, Importante, Encuesta) y los no leídos resaltados.
+- 7 íconos nuevos. Campos nuevos: `diseno`, `icono_forma`, `puntos_estilo`, `nota`, `firma`.
+- Sin animaciones continuas en los anuncios (se quitaron las ondas animadas alrededor del ícono).
+- Panel `anuncios.html`: interfaz nueva, vista previa igual a la app, diseños listos, «Sorpréndeme» y color del panel.
+
+---
+
 # RecLite 3.1 (idioma en la web)
 
 - Botón de idioma (ES / EN / PT) en la web.

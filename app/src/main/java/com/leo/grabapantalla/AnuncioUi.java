@@ -61,14 +61,11 @@ class AnuncioUi {
     }
 
     static int radius(Anuncios.A a) {
-        return a.esquinas.equals("rectas") ? 4 : a.esquinas.equals("suaves") ? 16 : 30;
+        return a.esquinas.equals("rectas") ? 4 : a.esquinas.equals("suaves") ? 16 : 32;
     }
 
-    static int accent(Anuncios.A a) {
-        if (a.color.matches("#[0-9a-fA-F]{6}")) return hex(a.color, 0);
-        if (a.tipo.equals("cierre")) return Theme.REC;
-        if (a.tipo.equals("importante")) return Theme.LIGHT ? 0xFF8A5100 : 0xFFFFB95C;
-        return Theme.PRI;
+    static int btnRadius(Anuncios.A a) {
+        return a.esquinas.equals("rectas") ? 4 : a.esquinas.equals("suaves") ? 11 : 20;
     }
 
     static int on(int c) {
@@ -84,16 +81,39 @@ class AnuncioUi {
         return "megafono";
     }
 
-    /** Icono del anuncio dentro de una placa redondeada. */
-    private FrameLayout plate(Anuncios.A a, int size, int icon, int fill, int color) {
+    /** Icono del anuncio en su placa de color. icono_forma: "" (cuadro redondeado), "circulo" o "anillo". */
+    private FrameLayout plate(Anuncios.A a, int size) {
+        int[] c = AnuncioStyle.colors(a);
+        boolean ring = a.iconoForma.equals("anillo");
+        float r = a.iconoForma.equals("circulo") || ring ? m.dp(size) / 2f : m.dp(size) * 0.34f;
         FrameLayout f = new FrameLayout(m);
-        f.setBackground(m.shape(fill, size / 3));
+        GradientDrawable g;
+        if (ring) {
+            g = m.shape(AnuncioStyle.tint(Theme.SURF, c[0], 0.20f), size / 2);
+            g.setStroke(m.dp(2), c[0]);
+        } else g = AnuncioStyle.gradient(c[0], c[1], r);
+        f.setBackground(g);
+        int color = ring ? AnuncioStyle.ink(c[0]) : on(Theme.mix(c[0], c[1], 0.5f));
         if (a.emoji.length() > 0) {
-            TextView e = raw(a.emoji, icon * 3 / 4, color, 0);
+            TextView e = raw(a.emoji, size * 2 / 5, color, 0);
             e.setGravity(Gravity.CENTER);
             e.setSingleLine(true);
             f.addView(e, new FrameLayout.LayoutParams(MainActivity.MATCH, MainActivity.MATCH));
-        } else f.addView(new AnuncioIcon(m, iconOf(a), color), new FrameLayout.LayoutParams(m.dp(icon), m.dp(icon), Gravity.CENTER));
+        } else {
+            int s = m.dp(size * 3 / 5);
+            f.addView(new AnuncioIcon(m, iconOf(a), color), new FrameLayout.LayoutParams(s, s, Gravity.CENTER));
+        }
+        return f;
+    }
+
+    /** La placa con un halo suave alrededor (es un fondo fijo, no se anima). */
+    private FrameLayout halo(Anuncios.A a, int size) {
+        FrameLayout f = new FrameLayout(m);
+        int c = AnuncioStyle.colors(a)[0];
+        int outer = size + 14;
+        f.setBackground(m.shape(AnuncioStyle.alpha(c, 0x2E), a.iconoForma.length() > 0 ? outer / 2 : outer * 36 / 100));
+        f.addView(plate(a, size), new FrameLayout.LayoutParams(m.dp(size), m.dp(size), Gravity.CENTER));
+        f.setLayoutParams(new LinearLayout.LayoutParams(m.dp(outer), m.dp(outer)));
         return f;
     }
 
@@ -104,18 +124,62 @@ class AnuncioUi {
         return "Novedad";
     }
 
-    private View wideButton(String text, boolean rawText, int fill, int color, View.OnClickListener l) {
+    private TextView wideButton(String text, boolean rawText, int fill, int color, View.OnClickListener l) {
         TextView b = rawText ? raw(text, 15, color, 1) : m.t(text, 15, color, 1);
         b.setGravity(Gravity.CENTER);
         b.setPadding(m.dp(14), m.dp(6), m.dp(14), m.dp(6));
-        b.setBackground(m.rip(fill, 24));
+        b.setBackground(m.rip(fill, 20));
         b.setOnClickListener(l);
         m.press(b);
         return b;
     }
 
-    /** Boton de enlace con icono; si no le pusiste texto, usa uno segun el enlace. */
-    private View linkButton(final String[] b, String style, boolean main, int ac) {
+    /**
+     * Boton principal de los anuncios: burbuja con icono, texto y flecha.
+     * estilo: "" (degradado), "plano", "tonal" o "borde". main = el boton destacado.
+     */
+    private LinearLayout button(Anuncios.A a, int icon, CharSequence label, boolean main, View.OnClickListener l) {
+        int[] c = AnuncioStyle.colors(a);
+        String style = a.botonesEstilo;
+        int r = btnRadius(a);
+        int fg;
+        GradientDrawable bg;
+        if (style.equals("borde")) {
+            fg = Theme.TXT;
+            bg = m.shape(main ? AnuncioStyle.alpha(c[0], 0x1F) : 0, r);
+            bg.setStroke(m.dp(main ? 2 : 1), main ? c[0] : Theme.OUTLINE);
+        } else if (style.equals("tonal") || !main) {
+            fg = Theme.TXT;
+            bg = m.shape(AnuncioStyle.tint(Theme.SURF2, c[0], main ? 0.34f : 0.10f), r);
+        } else {
+            int c2 = style.equals("plano") ? c[0] : c[1];
+            fg = on(Theme.mix(c[0], c2, 0.5f));
+            bg = AnuncioStyle.gradient(c[0], c2, m.dp(r));
+        }
+        LinearLayout row = m.hbox();
+        row.setPadding(m.dp(9), m.dp(6), m.dp(14), m.dp(6));
+        row.setBackground(m.rip(bg, r, Theme.RIPPLE));
+        FrameLayout bubble = new FrameLayout(m);
+        boolean solid = main && !style.equals("tonal") && !style.equals("borde");
+        bubble.setBackground(m.shape(AnuncioStyle.alpha(solid ? fg : c[0], solid ? 0x2B : 0x40), Math.max(4, r - 6)));
+        bubble.addView(new IconView(m, icon, solid ? fg : AnuncioStyle.ink(c[0])),
+                new FrameLayout.LayoutParams(m.dp(18), m.dp(18), Gravity.CENTER));
+        row.addView(bubble, new LinearLayout.LayoutParams(m.dp(34), m.dp(34)));
+        TextView t = raw(label.toString(), 15, fg, 1);
+        t.setGravity(Gravity.CENTER);
+        t.setPadding(m.dp(8), 0, m.dp(8), 0);
+        row.addView(t, new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1));
+        IconView go = new IconView(m, IconView.CHEVRON, fg);
+        go.setAlpha(0.7f);
+        row.addView(go, new LinearLayout.LayoutParams(m.dp(18), m.dp(18)));
+        row.setMinimumHeight(m.dp(main ? 54 : 48));
+        row.setOnClickListener(l);
+        m.press(row);
+        return row;
+    }
+
+    /** Boton de enlace; si no le pusiste texto, usa uno segun el enlace. */
+    private View linkButton(Anuncios.A a, final String[] b, boolean main) {
         String u = b[1].toLowerCase();
         String label = "Abrir enlace";
         int icon = IconView.OPEN;
@@ -126,44 +190,73 @@ class AnuncioUi {
         else if (u.contains("tiktok.com/")) { label = "Ver en TikTok"; icon = IconView.TIKTOK; }
         else if (u.startsWith("mailto:")) { label = "Enviar correo"; icon = IconView.MAIL; }
         else if (u.endsWith(".apk") || u.contains("/releases")) { label = "Descargar"; icon = IconView.DOWNLOAD; }
-        int fill = main ? ac : Theme.SURF2, fg = main ? on(ac) : Theme.TXT;
-        if (style.equals("tonal")) { fill = Theme.mix(Theme.SURF3, ac, main ? 0.34f : 0.16f); fg = Theme.TXT; }
-        LinearLayout r = m.hbox();
-        r.setGravity(Gravity.CENTER);
-        r.setPadding(m.dp(14), m.dp(6), m.dp(14), m.dp(6));
-        if (style.equals("borde")) {
-            fg = Theme.TXT;
-            r.setBackground(m.rip(m.outline(main ? ac : Theme.OUTLINE, 24), 24, Theme.RIPPLE));
-        } else r.setBackground(m.rip(fill, 24));
-        r.addView(new IconView(m, icon, fg), new LinearLayout.LayoutParams(m.dp(18), m.dp(18)));
-        TextView t = b[0].length() > 0 ? raw(b[0], 15, fg, 1) : m.t(label, 15, fg, 1);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(MainActivity.WRAP, MainActivity.WRAP);
-        lp.leftMargin = m.dp(8);
-        r.addView(t, lp);
-        r.setOnClickListener(new View.OnClickListener() {
+        return button(a, icon, b[0].length() > 0 ? b[0] : L.tr(label), main, new View.OnClickListener() {
             public void onClick(View v) { m.openLink(b[1]); }
         });
-        m.press(r);
-        return r;
     }
 
-    /** "Faltan 2 d 3 h 5 min" hasta la fecha "2026-12-31T23:59" (hora del telefono). */
-    private String countdown(String when) {
+    /** Boton redondo de cerrar. */
+    private FrameLayout closeButton(View.OnClickListener l) {
+        FrameLayout x = m.circle(IconView.CLOSE, 34, 13, AnuncioStyle.alpha(Theme.TXT, 0x1C), Theme.TXT);
+        x.setContentDescription(L.tr("Cerrar"));
+        x.setOnClickListener(l);
+        m.press(x);
+        return x;
+    }
+
+    private static long left(String when) {
         try {
-            long left = new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm", java.util.Locale.US).parse(when).getTime() - System.currentTimeMillis();
-            if (left <= 0) return L.tr("¡Ya llegó el momento!");
-            long min = left / 60000L, d = min / 1440, h = min / 60 % 24;
-            return L.tr("Faltan") + " " + (d > 0 ? d + " d " : "") + (d > 0 || h > 0 ? h + " h " : "") + min % 60 + " min " + left / 1000 % 60 + " s";
-        } catch (Exception e) { return ""; }
+            return new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm", java.util.Locale.US).parse(when).getTime() - System.currentTimeMillis();
+        } catch (Exception e) { return Long.MIN_VALUE; }
+    }
+
+    /** Cuenta atras en cuatro cajas (dias, horas, minutos, segundos), o null si la fecha esta mal. */
+    private View countdown(Anuncios.A a) {
+        if (left(a.cuentaAtras) == Long.MIN_VALUE) return null;
+        int[] c = AnuncioStyle.colors(a);
+        if (left(a.cuentaAtras) <= 0) {
+            TextView t = m.t("¡Ya llegó el momento!", 17, Theme.TXT, 1);
+            t.setGravity(Gravity.CENTER);
+            t.setPadding(m.dp(12), m.dp(16), m.dp(12), m.dp(16));
+            t.setBackground(m.shape(AnuncioStyle.tint(Theme.SURF2, c[0], 0.24f), btnRadius(a)));
+            return t;
+        }
+        LinearLayout row = m.hbox();
+        String[] names = {"DÍAS", "HORAS", "MIN", "SEG"};
+        TextView[] num = new TextView[4];
+        for (int i = 0; i < 4; i++) {
+            LinearLayout box = m.column();
+            box.setGravity(Gravity.CENTER_HORIZONTAL);
+            box.setPadding(0, m.dp(10), 0, m.dp(9));
+            box.setBackground(m.shape(AnuncioStyle.tint(Theme.SURF2, c[0], 0.18f), btnRadius(a)));
+            num[i] = raw("", 24, AnuncioStyle.ink(c[0]), 1);
+            num[i].setGravity(Gravity.CENTER);
+            box.addView(num[i]);
+            TextView n = m.t(names[i], 10, Theme.TXT2, 1);
+            n.setGravity(Gravity.CENTER);
+            box.addView(n);
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1);
+            if (i > 0) p.leftMargin = m.dp(8);
+            row.addView(box, p);
+        }
+        setDigits(num, left(a.cuentaAtras));
+        tick(row, num, a.cuentaAtras);
+        return row;
+    }
+
+    private static void setDigits(TextView[] num, long ms) {
+        long s = Math.max(0, ms) / 1000;
+        long[] v = {s / 86400, s / 3600 % 24, s / 60 % 60, s % 60};
+        for (int i = 0; i < 4; i++) num[i].setText(new SpannedString((v[i] < 10 ? "0" : "") + v[i]));
     }
 
     /** Actualiza la cuenta atras cada segundo mientras la ventana siga a la vista. */
-    private void tick(final TextView v, final String when) {
-        v.postDelayed(new Runnable() {
+    private void tick(final View row, final TextView[] num, final String when) {
+        row.postDelayed(new Runnable() {
             public void run() {
-                if (v.getWindowToken() == null) return;
-                v.setText(new SpannedString(countdown(when)));
-                tick(v, when);
+                if (row.getWindowToken() == null) return;
+                setDigits(num, left(when));
+                tick(row, num, when);
             }
         }, 1000);
     }
@@ -193,15 +286,16 @@ class AnuncioUi {
     }
 
     /** Cuenta atras del boton Omitir: hasta que acaba no se puede cerrar la ventana. */
-    private void countSkip(final Dialog d, final TextView b, final String label, final int left) {
+    private void countSkip(final Dialog d, final TextView b, final View x, final String label, final int left) {
         if (dlg != d) return;
         boolean ready = left <= 0;
         b.setText(new SpannedString(ready ? label : label + " (" + left + ")"));
         b.setEnabled(ready);
         b.setAlpha(ready ? 1f : 0.5f);
+        x.setVisibility(ready ? View.VISIBLE : View.INVISIBLE);
         d.setCancelable(ready);
         d.setCanceledOnTouchOutside(ready);
-        if (!ready) b.postDelayed(new Runnable() { public void run() { countSkip(d, b, label, left - 1); } }, 1000);
+        if (!ready) b.postDelayed(new Runnable() { public void run() { countSkip(d, b, x, label, left - 1); } }, 1000);
     }
 
     /** Dialogo base. estilo: "hoja" (desde abajo), "centro" o "completo". */
@@ -252,7 +346,7 @@ class AnuncioUi {
 
     private LinearLayout surface(String estilo, int radius) {
         LinearLayout box = m.column();
-        GradientDrawable g = m.cardBg(Theme.SURF3, radius);
+        GradientDrawable g = m.cardBg(Theme.SURF, radius);
         if (estilo.equals("completo")) g.setCornerRadius(0);
         else if (estilo.equals("hoja")) {
             float r = m.dp(radius);
@@ -271,142 +365,166 @@ class AnuncioUi {
         final boolean fx = a.animacion;
         final boolean modest = Cfg.lowEnd(m);
         final boolean full = a.estilo.equals("completo");
-        final int ac = accent(a);
+        final boolean center = a.alineacion.equals("centro");
+        final int[] col = AnuncioStyle.colors(a);
+        final int ac = col[0];
         final LinearLayout box = surface(a.estilo, radius(a));
+        final View.OnClickListener dismiss = new View.OnClickListener() {
+            public void onClick(View v) { if (dlg != null) dlg.dismiss(); }
+        };
 
-        // contenido (se desliza si es largo); los botones quedan siempre a la vista
+        // ----- cabecera -----
         final LinearLayout page = m.column();
         LinearLayout head = m.column();
-        head.setPadding(m.dp(22), m.dp(22), m.dp(22), m.dp(18));
-        final boolean center = a.alineacion.equals("centro");
-        if (!a.cabecera.equals("sin")) {
-            int c1 = Theme.mix(Theme.SURF3, ac, 0.34f);
-            int c2 = a.cabecera.equals("solido") ? c1 : a.color2.length() > 0
-                    ? Theme.mix(Theme.SURF3, hex(a.color2, ac), 0.34f) : Theme.mix(Theme.SURF3, ac, 0.10f);
-            head.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{c1, c2}));
+        head.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(18));
+        if (!a.cabecera.equals("sin"))
+            head.setBackground(new AnuncioStyle.Header(a.diseno, Theme.SURF, col[0], col[1], a.cabecera.equals("solido"),
+                    m.getResources().getDisplayMetrics().density));
+        if (a.estilo.equals("hoja")) {   // asa de la hoja
+            View grip = new View(m);
+            grip.setBackground(m.shape(AnuncioStyle.alpha(Theme.TXT, 0x40), 3));
+            LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(m.dp(38), m.dp(5));
+            hp.gravity = Gravity.CENTER_HORIZONTAL;
+            head.addView(grip, hp);
         }
-        LinearLayout top = m.hbox();
-        FrameLayout badge = new FrameLayout(m);
-        if (fx && !modest) badge.addView(new Rings(m, ac, 0.6f, 2), new FrameLayout.LayoutParams(m.dp(72), m.dp(72), Gravity.CENTER));
-        badge.addView(plate(a, 54, 32, ac, on(ac)), new FrameLayout.LayoutParams(m.dp(52), m.dp(52), Gravity.CENTER));
-        top.addView(badge, new LinearLayout.LayoutParams(m.dp(72), m.dp(72)));
+
         LinearLayout tags = m.column();
-        TextView tag = a.etiqueta.length() > 0 ? raw(a.etiqueta, 11, on(ac), 1) : m.t(typeName(a), 11, on(ac), 1);
-        tag.setPadding(m.dp(10), m.dp(4), m.dp(10), m.dp(4));
-        tag.setBackground(m.shape(ac, 12));
+        String kind = a.etiqueta.length() > 0 ? a.etiqueta : L.tr(typeName(a));
+        TextView tag = raw(kind.toUpperCase(L.locale()), 11, AnuncioStyle.ink(ac), 1);
+        tag.setLetterSpacing(0.09f);
+        tag.setPadding(m.dp(11), m.dp(5), m.dp(11), m.dp(5));
+        GradientDrawable tg = m.shape(AnuncioStyle.tint(Theme.SURF, ac, 0.24f), 12);
+        tg.setStroke(m.dp(1), AnuncioStyle.alpha(ac, 0x99));
+        tag.setBackground(tg);
         tags.addView(tag, new LinearLayout.LayoutParams(MainActivity.WRAP, MainActivity.WRAP));
-        if (a.mostrarFecha && a.fecha.length() > 0) tags.addView(raw(a.fecha, 12, Theme.TXT2, 0), m.lp(MainActivity.WRAP, MainActivity.WRAP, 6));
-        LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1);
-        gp.leftMargin = m.dp(8);
-        top.addView(tags, gp);
+        if (a.mostrarFecha && a.fecha.length() > 0) tags.addView(raw(a.fecha, 12, Theme.TXT2, 0), m.lp(MainActivity.WRAP, MainActivity.WRAP, 5));
+
+        final FrameLayout x = closeButton(dismiss);
+        if (!a.omitible) x.setVisibility(View.GONE);
+
         if (center) {
-            top.removeAllViews();
-            top.setOrientation(LinearLayout.VERTICAL);
-            top.setGravity(Gravity.CENTER_HORIZONTAL);
-            top.addView(badge, new LinearLayout.LayoutParams(m.dp(72), m.dp(72)));
+            FrameLayout top = new FrameLayout(m);
+            FrameLayout h = halo(a, 62);
+            top.addView(h, new FrameLayout.LayoutParams(m.dp(76), m.dp(76), Gravity.CENTER_HORIZONTAL));
+            top.addView(x, new FrameLayout.LayoutParams(m.dp(34), m.dp(34), Gravity.END | Gravity.TOP));
+            head.addView(top, m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
             tags.setGravity(Gravity.CENTER_HORIZONTAL);
-            top.addView(tags, m.lp(MainActivity.WRAP, MainActivity.WRAP, 6));
+            head.addView(tags, m.lp(MainActivity.MATCH, MainActivity.WRAP, 10));
+        } else {
+            LinearLayout top = m.hbox();
+            top.addView(halo(a, 56));
+            LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1);
+            gp.leftMargin = m.dp(12);
+            top.addView(tags, gp);
+            LinearLayout.LayoutParams xp = new LinearLayout.LayoutParams(m.dp(34), m.dp(34));
+            xp.gravity = Gravity.TOP;
+            top.addView(x, xp);
+            head.addView(top, m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
         }
-        head.addView(top);
-        TextView title = raw(a.titulo, a.tituloTam.equals("enorme") ? 32 : a.tituloTam.equals("grande") ? 27 : 23, Theme.TXT, 1);
+        TextView title = raw(a.titulo, a.tituloTam.equals("enorme") ? 33 : a.tituloTam.equals("grande") ? 28 : 24, Theme.TXT, 1);
+        title.setTypeface(Fonts.bold);
+        title.setLineSpacing(0, 0.98f);
         if (center) title.setGravity(Gravity.CENTER_HORIZONTAL);
-        head.addView(title, m.lp(MainActivity.MATCH, MainActivity.WRAP, 10));
+        head.addView(title, m.lp(MainActivity.MATCH, MainActivity.WRAP, 14));
         page.addView(head, new LinearLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
 
+        // ----- contenido (se desliza si es largo); los botones quedan siempre a la vista -----
         final LinearLayout body = m.column();
-        body.setPadding(m.dp(22), m.dp(6), m.dp(22), m.dp(4));
+        body.setPadding(m.dp(20), m.dp(2), m.dp(20), m.dp(6));
         if (a.imagen.toLowerCase().startsWith("https://")) {
-            body.addView(imageBox(a.imagen), m.lp(MainActivity.MATCH, MainActivity.WRAP, 10));
+            body.addView(imageBox(a.imagen), m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
         }
         final String yt = Anuncios.youtube(a.video);
         if (a.video.toLowerCase().startsWith("https://")) {
+            View.OnClickListener watch = new View.OnClickListener() {
+                public void onClick(View v) { m.openLink(a.video); }
+            };
             if (yt.length() > 0 && a.imagen.length() == 0) {
                 FrameLayout cover = new FrameLayout(m);
                 cover.addView(imageBox(Anuncios.thumbnail(yt)), new FrameLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
-                cover.addView(m.circle(IconView.PLAY, 56, 28, 0xCC000000, 0xFFFFFFFF), new FrameLayout.LayoutParams(m.dp(56), m.dp(56), Gravity.CENTER));
+                cover.addView(m.circle(IconView.PLAY, 58, 28, AnuncioStyle.alpha(ac, 0xF0), on(ac)), new FrameLayout.LayoutParams(m.dp(58), m.dp(58), Gravity.CENTER));
                 cover.setMinimumHeight(m.dp(72));
-                cover.setOnClickListener(new View.OnClickListener() {
-                    public void onClick(View v) { m.openLink(a.video); }
-                });
+                cover.setOnClickListener(watch);
                 m.press(cover);
-                body.addView(cover, m.lp(MainActivity.MATCH, MainActivity.WRAP, 10));
+                body.addView(cover, m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
             } else {
-                body.addView(wideButton("Ver video", false, Theme.SURF2, Theme.TXT, new View.OnClickListener() {
-                    public void onClick(View v) { m.openLink(a.video); }
-                }), m.lp(MainActivity.MATCH, m.dp(46), 10));
+                body.addView(button(a, IconView.PLAY, L.tr("Ver video"), false, watch), m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
             }
         }
         if (a.mensaje.length() > 0) {
-            TextView msg = raw(a.mensaje, 14, Theme.TXT2, 0);
-            msg.setLineSpacing(0, 1.15f);
+            TextView msg = raw(a.mensaje, 15, Theme.mix(Theme.TXT, Theme.TXT2, 0.55f), 0);
+            msg.setLineSpacing(0, 1.25f);
             if (center) msg.setGravity(Gravity.CENTER_HORIZONTAL);
-            body.addView(msg, m.lp(MainActivity.MATCH, MainActivity.WRAP, 10));
+            body.addView(msg, m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
         }
-        for (int i = 0; i < a.puntos.size(); i++) {
-            LinearLayout r = m.hbox();
-            r.setGravity(Gravity.TOP);
-            r.addView(m.circle(IconView.CHECK, 24, 13, Theme.mix(Theme.SURF3, ac, 0.28f), Theme.TXT));
-            LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1);
-            pp.leftMargin = m.dp(12);
-            pp.topMargin = m.dp(2);
-            r.addView(raw(a.puntos.get(i), 14, Theme.TXT, 0), pp);
-            body.addView(r, m.lp(MainActivity.MATCH, MainActivity.WRAP, 10));
+        if (a.puntos.size() > 0) body.addView(points(a), m.lp(MainActivity.MATCH, MainActivity.WRAP, 14));
+        if (a.nota.length() > 0) {
+            LinearLayout note = m.hbox();
+            note.setPadding(m.dp(14), m.dp(12), m.dp(14), m.dp(12));
+            GradientDrawable ng = m.shape(AnuncioStyle.tint(Theme.SURF, col[1], 0.16f), 16);
+            ng.setStroke(m.dp(1), AnuncioStyle.alpha(col[1], 0x80));
+            note.setBackground(ng);
+            note.addView(new AnuncioIcon(m, "bombilla", AnuncioStyle.ink(col[1])), new LinearLayout.LayoutParams(m.dp(24), m.dp(24)));
+            TextView nt = raw(a.nota, 14, Theme.TXT, 0);
+            nt.setLineSpacing(0, 1.15f);
+            LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1);
+            np.leftMargin = m.dp(10);
+            note.addView(nt, np);
+            body.addView(note, m.lp(MainActivity.MATCH, MainActivity.WRAP, 14));
         }
 
-        String falta = a.cuentaAtras.length() > 0 ? countdown(a.cuentaAtras) : "";
-        if (falta.length() > 0) {
-            TextView cd = raw(falta, 18, Theme.TXT, 1);
-            cd.setGravity(Gravity.CENTER);
-            cd.setPadding(m.dp(12), m.dp(12), m.dp(12), m.dp(12));
-            cd.setBackground(m.shape(Theme.mix(Theme.SURF3, ac, 0.22f), 18));
-            body.addView(cd, m.lp(MainActivity.MATCH, MainActivity.WRAP, 14));
-            tick(cd, a.cuentaAtras);
+        if (a.cuentaAtras.length() > 0) {
+            View cd = countdown(a);
+            if (cd != null) body.addView(cd, m.lp(MainActivity.MATCH, MainActivity.WRAP, 14));
         }
-        if (a.codigo.length() > 0) {
-            TextView code = raw(a.codigo, 20, Theme.TXT, 1);
-            code.setGravity(Gravity.CENTER);
-            code.setPadding(m.dp(12), m.dp(12), m.dp(12), m.dp(12));
-            code.setBackground(m.rip(m.outline(ac, 18), 18, Theme.RIPPLE));
-            View.OnClickListener copy = new View.OnClickListener() {
-                public void onClick(View v) {
-                    ((android.content.ClipboardManager) m.getSystemService(android.content.Context.CLIPBOARD_SERVICE))
-                            .setPrimaryClip(android.content.ClipData.newPlainText("RecLite", a.codigo));
-                    m.toast("Código copiado");
-                }
-            };
-            code.setOnClickListener(copy);
-            body.addView(code, m.lp(MainActivity.MATCH, MainActivity.WRAP, 14));
-            body.addView(wideButton("Copiar código", false, Theme.SURF2, Theme.TXT, copy), m.lp(MainActivity.MATCH, m.dp(44), 8));
-        }
+        if (a.codigo.length() > 0) body.addView(coupon(a), m.lp(MainActivity.MATCH, MainActivity.WRAP, 14));
 
         final boolean poll = a.opciones.size() > 0 || a.comentario;
         final boolean[] pick = new boolean[a.opciones.size()];
         final EditText[] note = new EditText[1];
         final boolean done = poll && Anuncios.voted(m, a);
         if (poll && done) {
-            body.addView(m.t("Ya respondiste esta encuesta. ¡Gracias!", 14, Theme.TXT, 1), m.lp(MainActivity.MATCH, MainActivity.WRAP, 16));
+            LinearLayout ok = m.hbox();
+            ok.setPadding(m.dp(14), m.dp(14), m.dp(14), m.dp(14));
+            ok.setBackground(m.shape(AnuncioStyle.tint(Theme.SURF, ac, 0.20f), 18));
+            ok.addView(m.circle(IconView.CHECK, 30, 16, ac, on(ac)));
+            LinearLayout.LayoutParams op = new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1);
+            op.leftMargin = m.dp(12);
+            ok.addView(m.t("Ya respondiste esta encuesta. ¡Gracias!", 14, Theme.TXT, 1), op);
+            body.addView(ok, m.lp(MainActivity.MATCH, MainActivity.WRAP, 16));
         } else if (poll) {
-            if (a.pregunta.length() > 0) body.addView(raw(a.pregunta, 16, Theme.TXT, 1), m.lp(MainActivity.MATCH, MainActivity.WRAP, 16));
-            if (a.multiple) body.addView(m.t("Puedes elegir varias", 12, Theme.TXT2, 0), m.lp(MainActivity.WRAP, MainActivity.WRAP, 4));
+            if (a.pregunta.length() > 0) body.addView(raw(a.pregunta, 17, Theme.TXT, 1), m.lp(MainActivity.MATCH, MainActivity.WRAP, 18));
+            if (a.multiple) body.addView(m.t("Puedes elegir varias", 12, Theme.TXT2, 0), m.lp(MainActivity.WRAP, MainActivity.WRAP, 2));
             final GradientDrawable[] bg = new GradientDrawable[pick.length];
+            final GradientDrawable[] dot = new GradientDrawable[pick.length];
             final IconView[] ck = new IconView[pick.length];
             for (int i = 0; i < pick.length; i++) {
                 final int k = i;
                 LinearLayout r = m.hbox();
-                r.setPadding(m.dp(16), m.dp(12), m.dp(14), m.dp(12));
+                r.setPadding(m.dp(12), m.dp(12), m.dp(14), m.dp(12));
                 bg[i] = m.shape(Theme.SURF2, 18);
                 bg[i].setStroke(m.dp(2), Theme.SURF2);
                 r.setBackground(m.rip(bg[i], 18, Theme.RIPPLE));
-                r.addView(raw(a.opciones.get(i), 14, Theme.TXT, 0), new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1));
-                ck[i] = new IconView(m, IconView.CHECK, ac);
+                FrameLayout mark = new FrameLayout(m);
+                dot[i] = m.shape(0, a.multiple ? 7 : 12);
+                dot[i].setStroke(m.dp(2), Theme.TXT2);
+                mark.setBackground(dot[i]);
+                ck[i] = new IconView(m, IconView.CHECK, on(ac));
                 ck[i].setVisibility(View.INVISIBLE);
-                r.addView(ck[i], new LinearLayout.LayoutParams(m.dp(20), m.dp(20)));
+                mark.addView(ck[i], new FrameLayout.LayoutParams(m.dp(15), m.dp(15), Gravity.CENTER));
+                r.addView(mark, new LinearLayout.LayoutParams(m.dp(24), m.dp(24)));
+                LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1);
+                tp.leftMargin = m.dp(12);
+                r.addView(raw(a.opciones.get(i), 15, Theme.TXT, 0), tp);
                 r.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
                         boolean now = !pick[k];
                         for (int j = 0; j < pick.length; j++) {
                             if (j == k) pick[j] = now; else if (!a.multiple) pick[j] = false;
+                            bg[j].setColor(pick[j] ? AnuncioStyle.tint(Theme.SURF2, ac, 0.20f) : Theme.SURF2);
                             bg[j].setStroke(m.dp(2), pick[j] ? ac : Theme.SURF2);
+                            dot[j].setColor(pick[j] ? ac : 0);
+                            dot[j].setStroke(m.dp(2), pick[j] ? ac : Theme.TXT2);
                             ck[j].setVisibility(pick[j] ? View.VISIBLE : View.INVISIBLE);
                         }
                     }
@@ -416,7 +534,7 @@ class AnuncioUi {
             if (a.comentario) {
                 EditText e = new EditText(m);
                 e.setHint(L.tr("Escribe aquí qué te gustaría ver"));
-                e.setTextSize(14);
+                e.setTextSize(15);
                 e.setTypeface(Fonts.reg);
                 e.setTextColor(Theme.TXT);
                 e.setHintTextColor(Theme.TXT2);
@@ -424,16 +542,25 @@ class AnuncioUi {
                 e.setMaxLines(4);
                 e.setGravity(Gravity.TOP);
                 e.setPadding(m.dp(16), m.dp(12), m.dp(16), m.dp(12));
-                e.setBackground(m.shape(Theme.SURF2, 18));
+                GradientDrawable eg = m.shape(Theme.SURF2, 18);
+                eg.setStroke(m.dp(1), Theme.OUTLINE);
+                e.setBackground(eg);
                 note[0] = e;
                 body.addView(e, m.lp(MainActivity.MATCH, MainActivity.WRAP, 10));
             }
         }
+        if (a.firma.length() > 0) {
+            TextView sign = raw("— " + a.firma, 13, AnuncioStyle.ink(ac), 1);
+            sign.setGravity(center ? Gravity.CENTER_HORIZONTAL : Gravity.END);
+            body.addView(sign, m.lp(MainActivity.MATCH, MainActivity.WRAP, 14));
+        }
         page.addView(body, new LinearLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
 
+        // con muchos botones se deja menos alto al contenido para que todo quepa en pantallas pequeñas
+        final float maxH = a.botones.size() > 2 ? 0.46f : 0.57f;
         ScrollView sv = new ScrollView(m) {
             @Override protected void onMeasure(int w, int h) {
-                if (!full) h = View.MeasureSpec.makeMeasureSpec((int) (getResources().getDisplayMetrics().heightPixels * 0.58f), View.MeasureSpec.AT_MOST);
+                if (!full) h = View.MeasureSpec.makeMeasureSpec((int) (getResources().getDisplayMetrics().heightPixels * maxH), View.MeasureSpec.AT_MOST);
                 super.onMeasure(w, h);
             }
         };
@@ -442,37 +569,42 @@ class AnuncioUi {
         sv.addView(page, new ViewGroup.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
         box.addView(sv, new LinearLayout.LayoutParams(MainActivity.MATCH, full ? 0 : MainActivity.WRAP, full ? 1 : 0));
 
+        // ----- botones -----
         LinearLayout foot = m.column();
-        foot.setPadding(m.dp(22), m.dp(12), m.dp(22), m.dp(18));
+        foot.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(16));
         if (poll && !done) {
-            foot.addView(wideButton("Enviar respuesta", false, ac, on(ac), new View.OnClickListener() {
+            foot.addView(button(a, IconView.MAIL, L.tr("Enviar respuesta"), true, new View.OnClickListener() {
                 public void onClick(View v) {
                     if (send(a, pick, note[0] == null ? "" : note[0].getText().toString().trim())) dlg.dismiss();
                 }
-            }), new LinearLayout.LayoutParams(MainActivity.MATCH, m.dp(50)));
+            }), new LinearLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
         }
         boolean main = !(poll && !done);
         for (int i = 0; i < a.botones.size(); i++) {
             boolean first = main && i == 0;
-            foot.addView(linkButton(a.botones.get(i), a.botonesEstilo, first, ac),
-                    m.lp(MainActivity.MATCH, m.dp(first ? 50 : 46), first ? 0 : 8));
+            foot.addView(linkButton(a, a.botones.get(i), first), m.lp(MainActivity.MATCH, MainActivity.WRAP, first ? 0 : 8));
         }
-        if (a.compartir) foot.addView(wideButton("Compartir", false, Theme.SURF2, Theme.TXT, new View.OnClickListener() {
-            public void onClick(View v) { share(a); }
-        }), m.lp(MainActivity.MATCH, m.dp(44), 8));
         TextView skip = null;
-        String skipLabel = a.omitirTexto.length() > 0 ? a.omitirTexto : L.tr("Omitir");
-        if (a.omitible) {
-            skip = (TextView) wideButton(skipLabel, true, 0, Theme.TXT2, new View.OnClickListener() {
-                public void onClick(View v) { dlg.dismiss(); }
+        final String skipLabel = a.omitirTexto.length() > 0 ? a.omitirTexto : L.tr("Omitir");
+        LinearLayout last = m.hbox();
+        if (a.compartir) {
+            TextView sh = wideButton("Compartir", false, Theme.SURF2, Theme.TXT, new View.OnClickListener() {
+                public void onClick(View v) { share(a); }
             });
-            foot.addView(skip, m.lp(MainActivity.MATCH, m.dp(44), 6));
+            last.addView(sh, new LinearLayout.LayoutParams(0, m.dp(44), 1));
         }
+        if (a.omitible) {
+            skip = wideButton(skipLabel, true, 0, Theme.TXT2, dismiss);
+            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(0, m.dp(44), 1);
+            if (a.compartir) sp.leftMargin = m.dp(8);
+            last.addView(skip, sp);
+        }
+        if (last.getChildCount() > 0) foot.addView(last, m.lp(MainActivity.MATCH, MainActivity.WRAP, 6));
         box.addView(foot, new LinearLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
 
         View root = box;
         if (fx && a.efecto.length() > 0) {
-            EffectLayout f = new EffectLayout(m, a.efecto, ac, hex(a.color2, Theme.PRI), modest);
+            EffectLayout f = new EffectLayout(m, a.efecto, ac, col[1], modest);
             f.addView(box, new FrameLayout.LayoutParams(MainActivity.MATCH, full ? MainActivity.MATCH : MainActivity.WRAP));
             root = f;
         }
@@ -486,7 +618,71 @@ class AnuncioUi {
         });
         Anuncios.markSeen(m, a);
         open(dlg, root, a, fx);
-        if (skip != null && a.espera > 0) countSkip(dlg, skip, skipLabel, a.espera);
+        if (skip != null && a.espera > 0) countSkip(dlg, skip, x, skipLabel, a.espera);
+    }
+
+    /** La lista de puntos dentro de una tarjeta. puntos_estilo: "" (check), "numeros" o "estrellas". */
+    private View points(Anuncios.A a) {
+        int[] c = AnuncioStyle.colors(a);
+        LinearLayout card = m.column();
+        card.setPadding(m.dp(14), m.dp(4), m.dp(14), m.dp(4));
+        card.setBackground(m.cardBg(Theme.SURF2, 20));
+        for (int i = 0; i < a.puntos.size(); i++) {
+            if (i > 0) {
+                View line = new View(m);
+                line.setBackgroundColor(AnuncioStyle.alpha(Theme.TXT, 0x14));
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(MainActivity.MATCH, Math.max(1, m.dp(1)));
+                lp.leftMargin = m.dp(38);
+                card.addView(line, lp);
+            }
+            LinearLayout r = m.hbox();
+            r.setPadding(0, m.dp(10), 0, m.dp(10));
+            FrameLayout mark = new FrameLayout(m);
+            mark.setBackground(m.shape(AnuncioStyle.tint(Theme.SURF2, c[0], 0.38f), 9));
+            if (a.puntosEstilo.equals("numeros")) {
+                TextView n = raw(String.valueOf(i + 1), 12, Theme.TXT, 1);
+                n.setGravity(Gravity.CENTER);
+                mark.addView(n, new FrameLayout.LayoutParams(MainActivity.MATCH, MainActivity.MATCH));
+            } else {
+                int icon = a.puntosEstilo.equals("estrellas") ? IconView.STAR : IconView.CHECK;
+                mark.addView(new IconView(m, icon, Theme.TXT), new FrameLayout.LayoutParams(m.dp(14), m.dp(14), Gravity.CENTER));
+            }
+            r.addView(mark, new LinearLayout.LayoutParams(m.dp(26), m.dp(26)));
+            LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1);
+            pp.leftMargin = m.dp(12);
+            r.addView(raw(a.puntos.get(i), 14, Theme.TXT, 0), pp);
+            card.addView(r);
+        }
+        return card;
+    }
+
+    /** Cupon con borde punteado: el codigo y su boton de copiar. */
+    private View coupon(final Anuncios.A a) {
+        int[] c = AnuncioStyle.colors(a);
+        LinearLayout r = m.hbox();
+        r.setPadding(m.dp(16), m.dp(12), m.dp(10), m.dp(12));
+        GradientDrawable g = m.shape(AnuncioStyle.tint(Theme.SURF, c[0], 0.14f), btnRadius(a));
+        g.setStroke(m.dp(2), c[0], m.dp(7), m.dp(5));
+        r.setBackground(m.rip(g, btnRadius(a), Theme.RIPPLE));
+        LinearLayout tx = m.column();
+        TextView k = m.t("TU CÓDIGO", 10, Theme.TXT2, 1);
+        k.setLetterSpacing(0.12f);
+        tx.addView(k);
+        TextView code = raw(a.codigo, 22, Theme.TXT, 1);
+        code.setLetterSpacing(0.10f);
+        tx.addView(code);
+        r.addView(tx, new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1));
+        r.addView(m.circle(IconView.COPY, 44, 21, c[0], on(c[0])));
+        r.setContentDescription(L.tr("Copiar código"));
+        r.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                ((android.content.ClipboardManager) m.getSystemService(android.content.Context.CLIPBOARD_SERVICE))
+                        .setPrimaryClip(android.content.ClipData.newPlainText("RecLite", a.codigo));
+                m.toast("Código copiado");
+            }
+        });
+        m.press(r);
+        return r;
     }
 
     /** Imagen con su aviso: "Cargando" y, si falla, un cuadro de error que al tocarlo reintenta. */
@@ -510,6 +706,8 @@ class AnuncioUi {
             }
         });
         state.setClickable(false);
+        box.setBackground(m.shape(Theme.SURF2, 20));
+        if (Build.VERSION.SDK_INT >= 21) box.setClipToOutline(true);
         image(url, iv, state);
         return box;
     }
@@ -647,23 +845,75 @@ class AnuncioUi {
 
     // ---------- buzon ----------
 
+    /** 0 todos, 1 sin leer, 2 novedades, 3 importantes (y cierre), 4 encuestas. */
+    private int filter;
+    private static final String[] FILTERS = {"Todos", "Sin leer", "Novedades", "Importante", "Encuesta"};
+
+    private boolean matches(Anuncios.A a) {
+        if (filter == 1) return !Anuncios.seen(m, a);
+        if (filter == 2) return a.tipo.equals("novedad");
+        if (filter == 3) return a.tipo.equals("importante") || a.tipo.equals("cierre");
+        if (filter == 4) return a.tipo.equals("encuesta");
+        return true;
+    }
+
     void inbox() {
         if (inbox != null) return;
         final boolean fx = !Cfg.lowEnd(m);
-        final LinearLayout box = surface("hoja", 30);
-        box.setPadding(m.dp(18), m.dp(20), m.dp(18), m.dp(18));
+        filter = 0;
+        final LinearLayout box = surface("hoja", 32);
+        box.setPadding(m.dp(16), m.dp(10), m.dp(16), m.dp(16));
+        View grip = new View(m);
+        grip.setBackground(m.shape(AnuncioStyle.alpha(Theme.TXT, 0x40), 3));
+        LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(m.dp(38), m.dp(5));
+        hp.gravity = Gravity.CENTER_HORIZONTAL;
+        box.addView(grip, hp);
+
         LinearLayout top = m.hbox();
-        top.addView(m.circle(IconView.ANNOUNCE, 46, 24, Theme.PRI_C, Theme.ON_PRI_C));
+        FrameLayout logo = new FrameLayout(m);
+        logo.setBackground(AnuncioStyle.gradient(Theme.PRI_C, Theme.mix(Theme.PRI_C, Theme.PRI, 0.45f), m.dp(17)));
+        logo.addView(new AnuncioIcon(m, "megafono", Theme.ON_PRI_C), new FrameLayout.LayoutParams(m.dp(28), m.dp(28), Gravity.CENTER));
+        top.addView(logo, new LinearLayout.LayoutParams(m.dp(50), m.dp(50)));
         LinearLayout tt = m.column();
-        tt.addView(m.t("Anuncios", 24, Theme.TXT, 1));
+        TextView h = m.t("Anuncios", 25, Theme.TXT, 1);
+        tt.addView(h);
         final TextView sub = m.t("Buscando anuncios…", 12, Theme.TXT2, 0);
         tt.addView(sub);
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1);
         tp.leftMargin = m.dp(12);
         top.addView(tt, tp);
-        box.addView(top);
+        top.addView(closeButton(new View.OnClickListener() {
+            public void onClick(View v) { if (inbox != null) inbox.dismiss(); }
+        }));
+        box.addView(top, m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
 
         final LinearLayout list = m.column();
+        final LinearLayout chips = m.hbox();
+        final ArrayList<Anuncios.A>[] data = newHolder();
+        data[0] = Anuncios.cached(m);
+        final TextView[] chip = new TextView[FILTERS.length];
+        for (int i = 0; i < FILTERS.length; i++) {
+            final int k = i;
+            chip[i] = m.t(FILTERS[i], 13, Theme.TXT, 1);
+            chip[i].setPadding(m.dp(15), m.dp(8), m.dp(15), m.dp(8));
+            chip[i].setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    filter = k;
+                    paint(chip);
+                    fill(list, data[0]);
+                }
+            });
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(MainActivity.WRAP, MainActivity.WRAP);
+            if (i > 0) cp.leftMargin = m.dp(8);
+            chips.addView(chip[i], cp);
+        }
+        paint(chip);
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(m);
+        hs.setHorizontalScrollBarEnabled(false);
+        hs.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        hs.addView(chips);
+        box.addView(hs, m.lp(MainActivity.MATCH, MainActivity.WRAP, 14));
+
         ScrollView sv = new ScrollView(m) {
             @Override protected void onMeasure(int w, int h) {
                 super.onMeasure(w, View.MeasureSpec.makeMeasureSpec((int) (getResources().getDisplayMetrics().heightPixels * 0.55f), View.MeasureSpec.AT_MOST));
@@ -672,75 +922,102 @@ class AnuncioUi {
         sv.setOverScrollMode(View.OVER_SCROLL_NEVER);
         sv.setVerticalScrollBarEnabled(false);
         sv.addView(list, new ViewGroup.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
-        box.addView(sv, m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
-        box.addView(wideButton("Marcar todo como leído", false, 0, Theme.TXT2, new View.OnClickListener() {
+        box.addView(sv, m.lp(MainActivity.MATCH, MainActivity.WRAP, 6));
+        box.addView(wideButton("Marcar todo como leído", false, Theme.SURF2, Theme.TXT, new View.OnClickListener() {
             public void onClick(View v) {
-                ArrayList<Anuncios.A> all = Anuncios.cached(m);
-                Anuncios.markAllSeen(m, all);
-                fill(list, all);
+                Anuncios.markAllSeen(m, data[0]);
+                fill(list, data[0]);
                 m.anunDot();
             }
-        }), m.lp(MainActivity.MATCH, m.dp(40), 10));
-        box.addView(wideButton("Cerrar", false, Theme.SURF2, Theme.TXT, new View.OnClickListener() {
-            public void onClick(View v) { inbox.dismiss(); }
-        }), m.lp(MainActivity.MATCH, m.dp(46), 6));
+        }), m.lp(MainActivity.MATCH, m.dp(48), 12));
 
         inbox = window(box, "hoja", true);
         inbox.setOnDismissListener(new DialogInterface.OnDismissListener() {
             public void onDismiss(DialogInterface x) { inbox = null; m.anunDot(); }
         });
-        fill(list, Anuncios.cached(m));
+        fill(list, data[0]);
         open(inbox, box, "hoja", fx);
         Anuncios.load(m, true, new Anuncios.Cb() {
             public void done(ArrayList<Anuncios.A> l, boolean online) {
                 if (inbox == null) return;
                 sub.setText(online ? "Avisos del creador de RecLite" : "Sin conexión: se muestran los guardados");
+                data[0] = l;
                 fill(list, l);
                 m.anunDot();
             }
         });
     }
 
-    private void fill(LinearLayout list, ArrayList<Anuncios.A> l) {
-        list.removeAllViews();
-        if (l.isEmpty()) {
-            TextView e = m.t("Por ahora no hay anuncios.", 14, Theme.TXT2, 0);
-            e.setGravity(Gravity.CENTER);
-            e.setPadding(0, m.dp(28), 0, m.dp(28));
-            list.addView(e, new LinearLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
-            return;
+    @SuppressWarnings("unchecked")
+    private static ArrayList<Anuncios.A>[] newHolder() { return new ArrayList[1]; }
+
+    private void paint(TextView[] chip) {
+        for (int i = 0; i < chip.length; i++) {
+            boolean on = i == filter;
+            chip[i].setTextColor(on ? Theme.ON_PRI : Theme.TXT2);
+            chip[i].setBackground(m.rip(on ? Theme.PRI : Theme.SURF2, 18));
         }
+    }
+
+    private void fill(final LinearLayout list, final ArrayList<Anuncios.A> l) {
+        list.removeAllViews();
+        int shown = 0;
         for (int i = 0; i < l.size(); i++) {
             final Anuncios.A a = l.get(i);
-            int ac = accent(a);
+            if (!matches(a)) continue;
+            shown++;
+            int ac = AnuncioStyle.colors(a)[0];
+            boolean seen = Anuncios.seen(m, a);
             final LinearLayout r = m.hbox();
-            r.setPadding(m.dp(12), m.dp(12), m.dp(14), m.dp(12));
-            r.setBackground(m.rip(Theme.SURF2, 20));
-            r.addView(plate(a, 46, 28, Theme.mix(Theme.SURF2, ac, 0.28f), Theme.TXT), new LinearLayout.LayoutParams(m.dp(46), m.dp(46)));
+            r.setPadding(m.dp(12), m.dp(12), m.dp(12), m.dp(12));
+            final GradientDrawable bg = m.cardBg(seen ? Theme.SURF2 : AnuncioStyle.tint(Theme.SURF2, ac, 0.12f), 22);
+            if (!seen) bg.setStroke(m.dp(1), AnuncioStyle.alpha(ac, 0xB0));
+            r.setBackground(m.rip(bg, 22, Theme.RIPPLE));
+            r.addView(plate(a, 48), new LinearLayout.LayoutParams(m.dp(48), m.dp(48)));
             LinearLayout tx = m.column();
-            tx.addView(raw(a.titulo, 15, Theme.TXT, 1));
+            LinearLayout meta = m.hbox();
+            String kind = a.etiqueta.length() > 0 ? a.etiqueta : L.tr(typeName(a));
+            TextView kt = raw(kind.toUpperCase(L.locale()), 10, AnuncioStyle.ink(ac), 1);
+            kt.setLetterSpacing(0.08f);
+            meta.addView(kt);
+            if (a.fecha.length() > 0) meta.addView(raw("  ·  " + a.fecha, 11, Theme.TXT2, 0));
+            tx.addView(meta);
+            tx.addView(raw(a.titulo, 16, Theme.TXT, 1));
             if (a.mensaje.length() > 0) {
-                TextView pre = raw(a.mensaje.replace('\n', ' '), 12, Theme.TXT2, 0);
-                pre.setSingleLine(true);
+                TextView pre = raw(a.mensaje.replace('\n', ' '), 13, Theme.TXT2, 0);
+                pre.setMaxLines(2);
                 pre.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 tx.addView(pre);
             }
-            LinearLayout meta = m.hbox();
-            meta.addView(a.etiqueta.length() > 0 ? raw(a.etiqueta, 11, ac, 1) : m.t(typeName(a), 11, ac, 1));
-            if (a.fecha.length() > 0) meta.addView(raw("  ·  " + a.fecha, 11, Theme.TXT2, 0));
-            tx.addView(meta);
             LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1);
             p.leftMargin = m.dp(12);
+            p.rightMargin = m.dp(6);
             r.addView(tx, p);
             final View dot = new View(m);
-            dot.setBackground(m.shape(Theme.REC, 5));
-            dot.setVisibility(Anuncios.seen(m, a) ? View.GONE : View.VISIBLE);
-            r.addView(dot, new LinearLayout.LayoutParams(m.dp(10), m.dp(10)));
+            dot.setBackground(m.shape(ac, 5));
+            dot.setVisibility(seen ? View.INVISIBLE : View.VISIBLE);
+            r.addView(dot, new LinearLayout.LayoutParams(m.dp(9), m.dp(9)));
+            r.addView(new IconView(m, IconView.CHEVRON, Theme.TXT2), new LinearLayout.LayoutParams(m.dp(16), m.dp(16)));
             r.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { dot.setVisibility(View.GONE); show(a); }
+                public void onClick(View v) {
+                    dot.setVisibility(View.INVISIBLE);
+                    bg.setColor(Theme.SURF2);
+                    bg.setStroke(Theme.AMO ? m.dp(1) : 0, Theme.OUTLINE);
+                    show(a);
+                }
             });
             m.press(r);
             list.addView(r, m.lp(MainActivity.MATCH, MainActivity.WRAP, 8));
+        }
+        if (shown == 0) {
+            LinearLayout empty = m.column();
+            empty.setGravity(Gravity.CENTER_HORIZONTAL);
+            empty.setPadding(0, m.dp(30), 0, m.dp(30));
+            empty.addView(new AnuncioIcon(m, "campana", Theme.TXT2), new LinearLayout.LayoutParams(m.dp(48), m.dp(48)));
+            TextView e = m.t(l.isEmpty() ? "Por ahora no hay anuncios." : "Nada en este filtro.", 14, Theme.TXT2, 0);
+            e.setGravity(Gravity.CENTER);
+            empty.addView(e, m.lp(MainActivity.MATCH, MainActivity.WRAP, 8));
+            list.addView(empty, new LinearLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
         }
     }
 }

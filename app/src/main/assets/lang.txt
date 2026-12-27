@@ -734,3 +734,9 @@ Ve al TikTok del creador, @victor.delaxx33, y escríbele por privado. Solo vale 
 No. Es código visible: se puede leer y estudiar, pero para copiarlo o modificarlo hace falta permiso.	No. It is source-available: you can read and study it, but copying or modifying it needs permission.	Não. É código visível: pode ser lido e estudado, mas copiar ou modificar exige permissão.
 ¿Qué hago si veo una copia de RecLite?	What if I find a copy of RecLite?	O que faço se vir uma cópia do RecLite?
 No la instales: puede estar modificada. Avísale al creador por privado en TikTok y descarga solo desde su GitHub.	Do not install it: it may be modified. Tell the creator in a TikTok private message and download only from their GitHub.	Não instale: pode estar modificada. Avise o criador por mensagem privada no TikTok e baixe apenas do GitHub dele.
+DÍAS	DAYS	DIAS
+HORAS	HOURS	HORAS
+TU CÓDIGO	YOUR CODE	SEU CÓDIGO
+Todos	All	Todos
+Sin leer	Unread	Não lidos
+Nada en este filtro.	Nothing in this filter.	Nada neste filtro.
