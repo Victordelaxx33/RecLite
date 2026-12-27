@@ -740,3 +740,4 @@ TU CÓDIGO	YOUR CODE	SEU CÓDIGO
 Todos	All	Todos
 Sin leer	Unread	Não lidos
 Nada en este filtro.	Nothing in this filter.	Nada neste filtro.
+Creador de RecLite	Creator of RecLite	Criador do RecLite

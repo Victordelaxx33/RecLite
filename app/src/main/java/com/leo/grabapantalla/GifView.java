@@ -25,6 +25,10 @@ class GifView extends View {
 
     @Override protected void onMeasure(int w, int h) {
         int width = MeasureSpec.getSize(w);
+        if (MeasureSpec.getMode(h) == MeasureSpec.EXACTLY) {   // MediaBox ya calculo la forma exacta
+            setMeasuredDimension(width, MeasureSpec.getSize(h));
+            return;
+        }
         int max = (int) (200 * getResources().getDisplayMetrics().density);
         setMeasuredDimension(width, Math.min(max, width * movie.height() / Math.max(1, movie.width())));
     }

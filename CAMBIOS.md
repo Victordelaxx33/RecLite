@@ -1,3 +1,15 @@
+# RecLite 3.2 (fondos, firma y GIF)
+
+Pedido del dueño. No se compiló el APK ni se probó en un teléfono; el panel web se probó en un navegador.
+
+- Fondos de la cabecera más simples: el color se funde con la ventana. Dibujos «aura», ondas, puntos y rayas rehechos.
+- Colores, tamaños de letra y etiqueta mejorados.
+- Imagen, GIF y sticker: sin cuadro gris; toman su forma, centrados y con esquinas redondeadas (nuevo `MediaBox.java`).
+- Firma nueva: línea, inicial en un círculo, nombre y «Creador de RecLite».
+- El panel `anuncios.html` muestra lo mismo que la app.
+
+---
+
 # RecLite 3.2 (renovación de los anuncios)
 
 Pedido del dueño. El código de los anuncios se comprobó con `javac` contra declaraciones mínimas de Android (no con el SDK real). No se compiló el APK ni se probó en un teléfono. El panel web se probó en un navegador (móvil y PC).

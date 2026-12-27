@@ -111,7 +111,7 @@ class AnuncioUi {
         FrameLayout f = new FrameLayout(m);
         int c = AnuncioStyle.colors(a)[0];
         int outer = size + 14;
-        f.setBackground(m.shape(AnuncioStyle.alpha(c, 0x2E), a.iconoForma.length() > 0 ? outer / 2 : outer * 36 / 100));
+        f.setBackground(m.shape(AnuncioStyle.alpha(c, 0x1F), a.iconoForma.length() > 0 ? outer / 2 : outer * 36 / 100));
         f.addView(plate(a, size), new FrameLayout.LayoutParams(m.dp(size), m.dp(size), Gravity.CENTER));
         f.setLayoutParams(new LinearLayout.LayoutParams(m.dp(outer), m.dp(outer)));
         return f;
@@ -393,9 +393,7 @@ class AnuncioUi {
         TextView tag = raw(kind.toUpperCase(L.locale()), 11, AnuncioStyle.ink(ac), 1);
         tag.setLetterSpacing(0.09f);
         tag.setPadding(m.dp(11), m.dp(5), m.dp(11), m.dp(5));
-        GradientDrawable tg = m.shape(AnuncioStyle.tint(Theme.SURF, ac, 0.24f), 12);
-        tg.setStroke(m.dp(1), AnuncioStyle.alpha(ac, 0x99));
-        tag.setBackground(tg);
+        tag.setBackground(m.shape(AnuncioStyle.alpha(ac, 0x2B), 12));
         tags.addView(tag, new LinearLayout.LayoutParams(MainActivity.WRAP, MainActivity.WRAP));
         if (a.mostrarFecha && a.fecha.length() > 0) tags.addView(raw(a.fecha, 12, Theme.TXT2, 0), m.lp(MainActivity.WRAP, MainActivity.WRAP, 5));
 
@@ -421,9 +419,9 @@ class AnuncioUi {
             top.addView(x, xp);
             head.addView(top, m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
         }
-        TextView title = raw(a.titulo, a.tituloTam.equals("enorme") ? 33 : a.tituloTam.equals("grande") ? 28 : 24, Theme.TXT, 1);
+        TextView title = raw(a.titulo, a.tituloTam.equals("enorme") ? 34 : a.tituloTam.equals("grande") ? 29 : 25, Theme.TXT, 1);
         title.setTypeface(Fonts.bold);
-        title.setLineSpacing(0, 0.98f);
+        title.setLineSpacing(0, 1.02f);
         if (center) title.setGravity(Gravity.CENTER_HORIZONTAL);
         head.addView(title, m.lp(MainActivity.MATCH, MainActivity.WRAP, 14));
         page.addView(head, new LinearLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
@@ -452,8 +450,8 @@ class AnuncioUi {
             }
         }
         if (a.mensaje.length() > 0) {
-            TextView msg = raw(a.mensaje, 15, Theme.mix(Theme.TXT, Theme.TXT2, 0.55f), 0);
-            msg.setLineSpacing(0, 1.25f);
+            TextView msg = raw(a.mensaje, 16, Theme.mix(Theme.TXT, Theme.TXT2, 0.35f), 0);
+            msg.setLineSpacing(0, 1.3f);
             if (center) msg.setGravity(Gravity.CENTER_HORIZONTAL);
             body.addView(msg, m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
         }
@@ -549,11 +547,7 @@ class AnuncioUi {
                 body.addView(e, m.lp(MainActivity.MATCH, MainActivity.WRAP, 10));
             }
         }
-        if (a.firma.length() > 0) {
-            TextView sign = raw("— " + a.firma, 13, AnuncioStyle.ink(ac), 1);
-            sign.setGravity(center ? Gravity.CENTER_HORIZONTAL : Gravity.END);
-            body.addView(sign, m.lp(MainActivity.MATCH, MainActivity.WRAP, 14));
-        }
+        if (a.firma.length() > 0) body.addView(signature(a, center), m.lp(MainActivity.MATCH, MainActivity.WRAP, 18));
         page.addView(body, new LinearLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
 
         // con muchos botones se deja menos alto al contenido para que todo quepa en pantallas pequeñas
@@ -621,6 +615,31 @@ class AnuncioUi {
         if (skip != null && a.espera > 0) countSkip(dlg, skip, x, skipLabel, a.espera);
     }
 
+    /** Firma: una linea fina, la inicial en un circulo de color y el nombre con su cargo debajo. */
+    private View signature(Anuncios.A a, boolean center) {
+        int[] c = AnuncioStyle.colors(a);
+        LinearLayout all = m.column();
+        View line = new View(m);
+        line.setBackgroundColor(AnuncioStyle.alpha(Theme.TXT, 0x18));
+        all.addView(line, new LinearLayout.LayoutParams(MainActivity.MATCH, Math.max(1, m.dp(1))));
+        LinearLayout row = m.hbox();
+        TextView initial = raw(a.firma.substring(0, Character.charCount(a.firma.codePointAt(0))).toUpperCase(L.locale()),
+                17, on(Theme.mix(c[0], c[1], 0.5f)), 1);
+        initial.setGravity(Gravity.CENTER);
+        initial.setBackground(AnuncioStyle.gradient(c[0], c[1], m.dp(20)));
+        row.addView(initial, new LinearLayout.LayoutParams(m.dp(40), m.dp(40)));
+        LinearLayout who = m.column();
+        who.addView(raw(a.firma, 16, Theme.TXT, 1));
+        who.addView(m.t("Creador de RecLite", 12, AnuncioStyle.ink(c[0]), 0));
+        LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(MainActivity.WRAP, MainActivity.WRAP);
+        wp.leftMargin = m.dp(11);
+        row.addView(who, wp);
+        LinearLayout.LayoutParams rp = m.lp(MainActivity.WRAP, MainActivity.WRAP, 14);
+        rp.gravity = center ? Gravity.CENTER_HORIZONTAL : Gravity.START;
+        all.addView(row, rp);
+        return all;
+    }
+
     /** La lista de puntos dentro de una tarjeta. puntos_estilo: "" (check), "numeros" o "estrellas". */
     private View points(Anuncios.A a) {
         int[] c = AnuncioStyle.colors(a);
@@ -650,7 +669,7 @@ class AnuncioUi {
             r.addView(mark, new LinearLayout.LayoutParams(m.dp(26), m.dp(26)));
             LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1);
             pp.leftMargin = m.dp(12);
-            r.addView(raw(a.puntos.get(i), 14, Theme.TXT, 0), pp);
+            r.addView(raw(a.puntos.get(i), 15, Theme.TXT, 0), pp);
             card.addView(r);
         }
         return card;
@@ -687,29 +706,37 @@ class AnuncioUi {
 
     /** Imagen con su aviso: "Cargando" y, si falla, un cuadro de error que al tocarlo reintenta. */
     private View imageBox(final String url) {
-        FrameLayout box = new FrameLayout(m);
-        final ImageView iv = new ImageView(m);
-        iv.setAdjustViewBounds(true);
-        iv.setMaxHeight(m.dp(200));
-        iv.setVisibility(View.GONE);
+        final FrameLayout box = new FrameLayout(m);
         final TextView state = m.t("Cargando imagen…", 13, Theme.TXT2, 0);
         state.setGravity(Gravity.CENTER);
         state.setPadding(m.dp(14), m.dp(22), m.dp(14), m.dp(22));
         state.setBackground(m.shape(Theme.SURF2, 18));
         box.addView(state, new FrameLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
-        box.addView(iv, new FrameLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
         state.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 state.setText(L.tr("Cargando imagen…"));
                 state.setClickable(false);
-                image(url, iv, state);
+                image(url, box, state);
             }
         });
         state.setClickable(false);
-        box.setBackground(m.shape(Theme.SURF2, 20));
-        if (Build.VERSION.SDK_INT >= 21) box.setClipToOutline(true);
-        image(url, iv, state);
+        image(url, box, state);
         return box;
+    }
+
+    private ImageView picture() {
+        ImageView iv = new ImageView(m);
+        iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        return iv;
+    }
+
+    /** Pone la imagen o el GIF centrado, con las esquinas redondeadas y sin nada detras. */
+    private void showMedia(FrameLayout box, View media, int width, int height) {
+        MediaBox frame = new MediaBox(m, width, height, m.dp(220));
+        frame.setBackground(m.shape(0, 18));
+        if (Build.VERSION.SDK_INT >= 21) frame.setClipToOutline(true);
+        frame.addView(media, new FrameLayout.LayoutParams(MainActivity.MATCH, MainActivity.MATCH));
+        box.addView(frame, new FrameLayout.LayoutParams(MainActivity.WRAP, MainActivity.WRAP, Gravity.CENTER_HORIZONTAL));
     }
 
     private void imageError(TextView state) {
@@ -718,7 +745,7 @@ class AnuncioUi {
     }
 
     /** Descarga la imagen reducida (max ~720 px de ancho, 16 bits) para gastar poca RAM. */
-    private void image(final String url, final ImageView iv, final TextView state) {
+    private void image(final String url, final FrameLayout box, final TextView state) {
         new Thread(new Runnable() {
             public void run() {
                 try {
@@ -750,9 +777,8 @@ class AnuncioUi {
                             m.runOnUiThread(new Runnable() {
                                 public void run() {
                                     if (dlg == null) return;
-                                    FrameLayout box = (FrameLayout) iv.getParent();
-                                    box.addView(new GifView(m, gif), new FrameLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
                                     state.setVisibility(View.GONE);
+                                    showMedia(box, new GifView(m, gif), gif.width(), gif.height());
                                 }
                             });
                             return;
@@ -776,8 +802,9 @@ class AnuncioUi {
                                 public void run() {
                                     if (dlg == null) return;
                                     state.setVisibility(View.GONE);
+                                    ImageView iv = picture();
                                     iv.setImageDrawable(d);
-                                    iv.setVisibility(View.VISIBLE);
+                                    showMedia(box, iv, d.getIntrinsicWidth(), d.getIntrinsicHeight());
                                     ((android.graphics.drawable.AnimatedImageDrawable) d).start();
                                 }
                             });
@@ -802,11 +829,12 @@ class AnuncioUi {
                             if (bm == null) { imageError(state); return; }   // el enlace no es una imagen
                             bmp = bm;
                             state.setVisibility(View.GONE);
+                            ImageView iv = picture();
                             if (!url.startsWith("https://img.youtube.com/")) iv.setOnClickListener(new View.OnClickListener() {
                                 public void onClick(View v) { zoom(bm); }
                             });
                             iv.setImageBitmap(bm);
-                            iv.setVisibility(View.VISIBLE);
+                            showMedia(box, iv, bm.getWidth(), bm.getHeight());
                         }
                     });
                 } catch (Throwable e) {
