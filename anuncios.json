@@ -1,6 +1,25 @@
 {
   "anuncios": [
     {
+      "id": "amy5c388ggw3",
+      "activo": true,
+      "fecha": "27/12/2026",
+      "prioridad": 0,
+      "omitible": true,
+      "animacion": true,
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "video": "https://youtu.be/tfX7S-UAhO0?si=RcTl8OxMLP9SBo_6",
+      "icono": "corazon",
+      "color": "#ff8fc7",
+      "titulo": {
+        "es": "Apoya a RecLite",
+        "en": "Support RecLite",
+        "pt": "Apoie o RecLite"
+      }
+    },
+    {
       "id": "amy5b0fwwdit",
       "activo": true,
       "fecha": "26/12/2026",
