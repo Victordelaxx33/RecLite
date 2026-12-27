@@ -1,3 +1,13 @@
+# RecLite 3.2 (ajustes de firma y tutorial)
+
+Pedido del dueño. No se compiló el APK ni se probó en un teléfono.
+
+- Firma sin ícono: píldora pequeña solo con el nombre.
+- Primer paso del tutorial: logo dentro de un cuadrito redondeado, con la onda detrás.
+- Publicados anuncios de prueba (solo se ven desde la versión 3.2).
+
+---
+
 # RecLite 3.2 (firma, fondos e ícono del tutorial)
 
 Pedido del dueño. No se compiló el APK ni se probó en un teléfono.

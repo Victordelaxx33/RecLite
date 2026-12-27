@@ -617,18 +617,14 @@ class AnuncioUi {
         if (skip != null && a.espera > 0) countSkip(dlg, skip, x, skipLabel, a.espera);
     }
 
-    /** Firma: una pildora pequena como las de la app, con el icono de RecLite y el nombre. */
+    /** Firma: una pildora pequena como las de la app, solo con el nombre. */
     private View signature(Anuncios.A a) {
         LinearLayout chip = m.hbox();
         chip.setGravity(Gravity.CENTER_VERTICAL);
-        chip.setPadding(m.dp(5), m.dp(4), m.dp(11), m.dp(4));
+        chip.setPadding(m.dp(12), m.dp(4), m.dp(12), m.dp(5));
         chip.setBackground(m.cardBg(Theme.SURF2, 16));
-        ImageView logo = new ImageView(m);
-        logo.setImageResource(R.drawable.ic_launcher);
-        chip.addView(logo, new LinearLayout.LayoutParams(m.dp(18), m.dp(18)));
         TextView name = raw(a.firma, 12, Theme.TXT2, 1);
         LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(MainActivity.WRAP, MainActivity.WRAP);
-        np.leftMargin = m.dp(6);
         chip.addView(name, np);
         return chip;
     }
