@@ -4780,7 +4780,9 @@ public class MainActivity extends Activity {
             tutHalo(ill, box, 0x14);
             tutHalo(ill, (box + heroDp) / 2, 0x24);
             if (icType == IconView.LOGO) {
-                hero = new IconView(this, IconView.LOGO, 0);
+                ImageView logo = new ImageView(this);
+                logo.setImageResource(R.drawable.ic_launcher);
+                hero = logo;
                 ill.addView(hero, new FrameLayout.LayoutParams(dp(heroDp), dp(heroDp), Gravity.CENTER));
             } else {
                 FrameLayout disc = new FrameLayout(this);

@@ -549,14 +549,7 @@ class AnuncioUi {
                 body.addView(e, m.lp(MainActivity.MATCH, MainActivity.WRAP, 10));
             }
         }
-        if (a.firma.length() > 0) {
-            TextView sign = raw(a.firma, 17, AnuncioStyle.ink(ac), 1);
-            sign.setTypeface(Fonts.semi, android.graphics.Typeface.ITALIC);
-            sign.setLetterSpacing(0.02f);
-            sign.setGravity(Gravity.CENTER_HORIZONTAL);
-            sign.setPadding(m.dp(4), 0, m.dp(8), m.dp(4));   // la letra inclinada no se corta
-            body.addView(sign, m.lp(MainActivity.MATCH, MainActivity.WRAP, 20));
-        }
+        if (a.firma.length() > 0) body.addView(signature(a), signParams());
         page.addView(body, new LinearLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
 
         // con muchos botones se deja menos alto al contenido para que todo quepa en pantallas pequeñas
@@ -622,6 +615,28 @@ class AnuncioUi {
         Anuncios.markSeen(m, a);
         open(dlg, root, a, fx);
         if (skip != null && a.espera > 0) countSkip(dlg, skip, x, skipLabel, a.espera);
+    }
+
+    /** Firma: una pildora pequena como las de la app, con el icono de RecLite y el nombre. */
+    private View signature(Anuncios.A a) {
+        LinearLayout chip = m.hbox();
+        chip.setGravity(Gravity.CENTER_VERTICAL);
+        chip.setPadding(m.dp(5), m.dp(4), m.dp(11), m.dp(4));
+        chip.setBackground(m.cardBg(Theme.SURF2, 16));
+        ImageView logo = new ImageView(m);
+        logo.setImageResource(R.drawable.ic_launcher);
+        chip.addView(logo, new LinearLayout.LayoutParams(m.dp(18), m.dp(18)));
+        TextView name = raw(a.firma, 12, Theme.TXT2, 1);
+        LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(MainActivity.WRAP, MainActivity.WRAP);
+        np.leftMargin = m.dp(6);
+        chip.addView(name, np);
+        return chip;
+    }
+
+    private LinearLayout.LayoutParams signParams() {
+        LinearLayout.LayoutParams p = m.lp(MainActivity.WRAP, MainActivity.WRAP, 16);
+        p.gravity = Gravity.CENTER_HORIZONTAL;
+        return p;
     }
 
     /** La lista de puntos dentro de una tarjeta. puntos_estilo: "" (check), "numeros" o "estrellas". */

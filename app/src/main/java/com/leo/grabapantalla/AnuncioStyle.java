@@ -83,49 +83,32 @@ class AnuncioStyle {
             p.setShader(null);
             c.save();
             c.clipRect(b);
-            if (design.equals("ondas")) {          // lineas onduladas finas en la parte alta
-                p.setStyle(Paint.Style.STROKE);
-                p.setStrokeCap(Paint.Cap.ROUND);
-                p.setStrokeWidth(2 * d);
-                for (int i = 0; i < 4; i++) {
-                    float y = (20 + i * 13) * d;
-                    path.reset();
-                    path.moveTo(w * 0.38f, y + 8 * d);
-                    path.cubicTo(w * 0.56f, y - 24 * d, w * 0.74f, y + 34 * d, w + 4 * d, y - 6 * d);
-                    p.setColor(alpha(c2, 95 - i * 20));
-                    c.drawPath(path, p);
-                }
-            } else if (design.equals("puntos")) {   // rejilla que se apaga hacia la izquierda y hacia abajo
-                for (int col = 0; col < 9; col++)
-                    for (int row = 0; row < 6; row++) {
-                        int al = 120 - col * 12 - row * 17;
-                        if (al <= 0) continue;
-                        p.setColor(alpha(c2, al));
-                        c.drawCircle(w - (16 + col * 15) * d, (15 + row * 15) * d, 2 * d, p);
-                    }
-            } else if (design.equals("rayas")) {    // trazos diagonales redondeados de distinto largo
-                p.setStyle(Paint.Style.STROKE);
-                p.setStrokeCap(Paint.Cap.ROUND);
-                p.setStrokeWidth(7 * d);
-                float[] len = {62, 40, 74, 30, 50};
-                for (int i = 0; i < len.length; i++) {
-                    float x = w - (10 + i * 22) * d;
-                    p.setColor(alpha(i % 2 == 0 ? c2 : c1, 72 - i * 11));
-                    c.drawLine(x, 6 * d, x - len[i] * d, (6 + len[i]) * d, p);
-                }
-            } else if (!design.equals("liso")) {    // burbujas
-                p.setColor(alpha(c2, 34));
-                c.drawCircle(w - 18 * d, 10 * d, 68 * d, p);
-                p.setColor(alpha(c1, 40));
-                c.drawCircle(w - 108 * d, 4 * d, 30 * d, p);
-                p.setColor(alpha(c2, 46));
-                c.drawCircle(w - 92 * d, 66 * d, 9 * d, p);
-                p.setColor(alpha(c1, 60));
-                c.drawCircle(w - 130 * d, 48 * d, 4 * d, p);
+            if (design.equals("ondas")) {          // aros finos, como la onda del boton de grabar
                 p.setStyle(Paint.Style.STROKE);
                 p.setStrokeWidth(1.5f * d);
-                p.setColor(alpha(c2, 60));
-                c.drawCircle(w - 18 * d, 10 * d, 90 * d, p);
+                for (int i = 0; i < 3; i++) {
+                    p.setColor(alpha(c1, 70 - i * 22));
+                    c.drawCircle(w - 30 * d, 16 * d, (42 + i * 26) * d, p);
+                }
+            } else if (design.equals("puntos")) {   // pocos puntos pequenos en la esquina
+                p.setColor(alpha(c1, 70));
+                for (int col = 0; col < 5; col++)
+                    for (int row = 0; row < 3; row++)
+                        c.drawCircle(w - (18 + col * 13) * d, (14 + row * 13) * d, 1.6f * d, p);
+            } else if (design.equals("rayas")) {    // tres pildoras, como las barras de la app
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeCap(Paint.Cap.ROUND);
+                p.setStrokeWidth(6 * d);
+                float[] len = {54, 34, 18};
+                for (int i = 0; i < len.length; i++) {
+                    float y = (16 + i * 13) * d;
+                    p.setColor(alpha(c1, 60 - i * 12));
+                    c.drawLine(w - (20 + len[i]) * d, y, w - 20 * d, y, p);
+                }
+            } else if (!design.equals("liso")) {    // burbujas: dos circulos suaves, uno dentro del otro
+                p.setColor(alpha(c1, 28));
+                c.drawCircle(w - 26 * d, 14 * d, 74 * d, p);
+                c.drawCircle(w - 26 * d, 14 * d, 46 * d, p);
             }
             c.restore();
             p.setShader(s);

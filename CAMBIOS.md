@@ -1,3 +1,13 @@
+# RecLite 3.2 (firma, fondos e ícono del tutorial)
+
+Pedido del dueño. No se compiló el APK ni se probó en un teléfono.
+
+- Primer paso del tutorial con el ícono original de la app.
+- Fondos con dibujo más minimalistas: círculos, aros, puntos y píldoras.
+- Firma nueva: píldora pequeña con el ícono de la app y el nombre.
+
+---
+
 # RecLite 3.2 (onda en el tutorial)
 
 Pedido del dueño. No se compiló el APK ni se probó en un teléfono.
