@@ -19,7 +19,7 @@ public class IconView extends View {
     public static final int REC = 0, STOP = 1, PAUSE = 2, PLAY = 3, SETTINGS = 4, LIBRARY = 5, SHARE = 6, TRASH = 7,
             EDIT = 8, IMAGE = 9, MIC = 10, MICOFF = 11, SPEED = 12, STORAGE = 13, CHIP = 14, SHAKE = 15, CHECK = 16,
             TIMER = 17, PALETTE = 18, BOLT = 19, INFO = 20, RES = 21, LOGO = 22, VIDEO = 23, STACK = 24, RESET = 25, SPEAKER = 26,
-            STAR = 27, GAME = 28, LEAF = 29, HELP = 30, CHEVRON = 31, SCALE = 32, BELL = 33, OVERLAY = 34, CUT = 35, TIKTOK = 36, DISCORD = 37, NEWS = 38, DOWNLOAD = 39, TELEGRAM = 40, MAIL = 41, CAMERA = 42, CLOSE = 43, UNDO = 44, MARKER = 45, EYE = 46, COPY = 47, OPEN = 48, ANNOUNCE = 49;
+            STAR = 27, GAME = 28, LEAF = 29, HELP = 30, CHEVRON = 31, SCALE = 32, BELL = 33, OVERLAY = 34, CUT = 35, TIKTOK = 36, DISCORD = 37, NEWS = 38, DOWNLOAD = 39, TELEGRAM = 40, MAIL = 41, CAMERA = 42, CLOSE = 43, UNDO = 44, MARKER = 45, EYE = 46, COPY = 47, OPEN = 48, ANNOUNCE = 49, WELCOME = 50;
 
     int type, color;
     Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -141,6 +141,22 @@ public class IconView extends View {
                 }
                 path.close(); c.drawPath(path, p);
                 break;
+            case WELCOME: {   // tres destellos, para dar la bienvenida
+                fillRound();
+                float[][] star = {{10f, 13.5f, 8.5f}, {18.5f, 6f, 4.5f}, {19f, 18.5f, 3f}};   // x, y, radio
+                for (float[] st : star) {
+                    float x = st[0], y = st[1], r = st[2], k = r * 0.18f;
+                    path.reset();
+                    path.moveTo(x, y - r);
+                    path.quadTo(x + k, y - k, x + r, y);
+                    path.quadTo(x + k, y + k, x, y + r);
+                    path.quadTo(x - k, y + k, x - r, y);
+                    path.quadTo(x - k, y - k, x, y - r);
+                    path.close();
+                    c.drawPath(path, p);
+                }
+                break;
+            }
             case GAME:
                 stroke(2); rr(c, 2.5f, 7, 21.5f, 18, 5);
                 ln(c, 7.5f, 10, 7.5f, 15); ln(c, 5, 12.5f, 10, 12.5f);

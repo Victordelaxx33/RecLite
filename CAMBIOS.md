@@ -385,6 +385,11 @@ Solo cambios técnicos, nada visual. No se compiló ni se midió en un teléfono
 
 Solo cambios técnicos; no se cambió nada visual. Se comprobó que el código parsea (javac, comparando contra el original); **no** se pudo compilar ni probar en un teléfono, y la RAM **no** se pudo medir: compila, prueba y mide (`docs_ia/07_MEDIR_RAM.md`) antes de publicar. Informe completo en `docs_ia/05_INFORME_AUDITORIA.md`.
 
+## Icono de bienvenida y anuncios de prueba (28/12/2026)
+
+- Tutorial, primer paso: destellos de bienvenida, con el mismo color que los demás iconos.
+- 34 anuncios de prueba (solo versión 3.2, hasta el 04/01/2027).
+
 ## Vuelta al estilo original con borde en la etiqueta (27/12/2026)
 
 - Se quitó la cabecera en tarjeta. Fondo por defecto: el del archivo original.
