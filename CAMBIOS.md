@@ -1,3 +1,14 @@
+# RecLite 3.2 (anuncios nuevos, fondos y panel)
+
+Pedido del dueño. No se compiló el APK ni se probó en un teléfono. El panel se probó en un navegador.
+
+- Vuelven los colores y letras del primer rediseño; firma en píldora.
+- Fondos mejorados: burbujas, aura, ondas, puntos, rayas y destellos (nuevo).
+- Nuevas opciones: intensidad del fondo (`fondo`), tamaño del mensaje, estilo y posición de la firma.
+- Tutorial: megáfono de novedades en el primer paso, con el mismo color que los demás.
+
+---
+
 # RecLite 3.2 (ajustes de firma y tutorial)
 
 Pedido del dueño. No se compiló el APK ni se probó en un teléfono.

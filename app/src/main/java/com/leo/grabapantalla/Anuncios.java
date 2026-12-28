@@ -30,7 +30,8 @@ public class Anuncios {
                 envio = "correo", envioUrl = "", titulo = "", mensaje = "", etiqueta = "", 
                 video = "",
                 color2 = "", cabecera = "", alineacion = "", esquinas = "", tituloTam = "", botonesEstilo = "", emoji = "",
-                animacionTipo = "", codigo = "", diseno = "", iconoForma = "", puntosEstilo = "", nota = "", firma = "", cuentaAtras = "", omitirTexto = "", pregunta = "", fecha = "";
+                animacionTipo = "", codigo = "", diseno = "", iconoForma = "", puntosEstilo = "", nota = "", firma = "", cuentaAtras = "", omitirTexto = "", pregunta = "", fecha = "",
+                fondo = "", firmaEstilo = "", firmaPos = "", mensajeTam = "";
         public boolean omitible = true, animacion = true, mostrarFecha = true, multiple, comentario, confeti, compartir;
         public String efecto = "";
         public int prioridad, espera;
@@ -143,6 +144,10 @@ public class Anuncios {
             a.codigo = o.optString("codigo", "").trim();
             a.cuentaAtras = o.optString("cuenta_atras", "");
             a.diseno = o.optString("diseno", "");
+            a.fondo = o.optString("fondo", "");
+            a.firmaEstilo = o.optString("firma_estilo", "");
+            a.firmaPos = o.optString("firma_pos", "");
+            a.mensajeTam = o.optString("mensaje_tam", "");
             a.iconoForma = o.optString("icono_forma", "");
             a.puntosEstilo = o.optString("puntos_estilo", "");
             a.nota = txt(o.opt("nota"), lang);

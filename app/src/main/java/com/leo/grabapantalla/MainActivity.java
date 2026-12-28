@@ -4777,32 +4777,16 @@ public class MainActivity extends Activity {
             ill.addView(hero, new FrameLayout.LayoutParams(dp(heroDp), dp(heroDp), Gravity.CENTER));
         } else {   // el botón de grabar ya trae su propia onda
             ill.addView(new Wave(this, Theme.PRI, heroDp / (float) box), new FrameLayout.LayoutParams(dp(box), dp(box), Gravity.CENTER));
-            if (icType == IconView.LOGO) {   // cuadrito con borde suave, como el ícono de las novedades
-                View frame = new View(this);
-                frame.setBackground(shape((Theme.PRI & 0x00FFFFFF) | 0x30000000, (heroDp + 18) * 36 / 100));
-                ill.addView(frame, new FrameLayout.LayoutParams(dp(heroDp + 18), dp(heroDp + 18), Gravity.CENTER));
-                FrameLayout plate = new FrameLayout(this);
-                GradientDrawable pg = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                        new int[]{Theme.PRI_C, Theme.mix(Theme.PRI_C, Theme.BG, 0.35f)});
-                pg.setCornerRadius(dp(heroDp * 34 / 100));
-                pg.setStroke(dp(2), Theme.PRI);
-                plate.setBackground(pg);
-                plate.addView(new IconView(this, IconView.LOGO, Theme.ON_PRI_C),
-                        new FrameLayout.LayoutParams(dp(heroDp * 3 / 4), dp(heroDp * 3 / 4), Gravity.CENTER));
-                hero = plate;
-                ill.addView(plate, new FrameLayout.LayoutParams(dp(heroDp), dp(heroDp), Gravity.CENTER));
-            } else {
-                tutHalo(ill, box, 0x14);
-                tutHalo(ill, (box + heroDp) / 2, 0x24);
-                FrameLayout disc = new FrameLayout(this);
-                GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                        new int[]{Theme.PRI, Theme.mix(Theme.PRI, Theme.PRI_C, 0.55f)});
-                g.setCornerRadius(dp(heroDp * 3 / 8));
-                disc.setBackground(g);
-                disc.addView(new IconView(this, icType, Theme.ON_PRI), new FrameLayout.LayoutParams(dp(heroDp / 2), dp(heroDp / 2), Gravity.CENTER));
-                hero = disc;
-                ill.addView(disc, new FrameLayout.LayoutParams(dp(heroDp), dp(heroDp), Gravity.CENTER));
-            }
+            tutHalo(ill, box, 0x14);
+            tutHalo(ill, (box + heroDp) / 2, 0x24);
+            FrameLayout disc = new FrameLayout(this);
+            GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                    new int[]{Theme.PRI, Theme.mix(Theme.PRI, Theme.PRI_C, 0.55f)});
+            g.setCornerRadius(dp(heroDp * 3 / 8));
+            disc.setBackground(g);
+            disc.addView(new IconView(this, icType, Theme.ON_PRI), new FrameLayout.LayoutParams(dp(heroDp / 2), dp(heroDp / 2), Gravity.CENTER));
+            hero = disc;
+            ill.addView(disc, new FrameLayout.LayoutParams(dp(heroDp), dp(heroDp), Gravity.CENTER));
         }
         hero.setScaleX(0.7f);
         hero.setScaleY(0.7f);
@@ -4849,7 +4833,7 @@ public class MainActivity extends Activity {
         l.setGravity(Gravity.CENTER);
         l.setPadding(dp(24), dp(4), dp(24), dp(12));
         if (i == 0) {
-            l.addView(tutIll(150, 76, IconView.LOGO, false));
+            l.addView(tutIll(150, 76, IconView.ANNOUNCE, false));
             tutText(l, "Primero, los permisos", "Son obligatorios: sin todos los permisos no se puede grabar. Acéptalos de una vez.");
             tutPermList = column();
             l.addView(tutPermList, lp(MATCH, WRAP, 16));

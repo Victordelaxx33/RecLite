@@ -111,7 +111,7 @@ class AnuncioUi {
         FrameLayout f = new FrameLayout(m);
         int c = AnuncioStyle.colors(a)[0];
         int outer = size + 14;
-        f.setBackground(m.shape(AnuncioStyle.alpha(c, 0x2E), a.iconoForma.length() > 0 ? outer / 2 : outer * 36 / 100));
+        f.setBackground(m.shape(AnuncioStyle.alpha(c, 0x1F), a.iconoForma.length() > 0 ? outer / 2 : outer * 36 / 100));
         f.addView(plate(a, size), new FrameLayout.LayoutParams(m.dp(size), m.dp(size), Gravity.CENTER));
         f.setLayoutParams(new LinearLayout.LayoutParams(m.dp(outer), m.dp(outer)));
         return f;
@@ -377,9 +377,11 @@ class AnuncioUi {
         final LinearLayout page = m.column();
         LinearLayout head = m.column();
         head.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(18));
-        if (!a.cabecera.equals("sin"))
-            head.setBackground(new AnuncioStyle.Header(a.diseno, Theme.SURF, col[0], col[1], a.cabecera.equals("solido"),
-                    m.getResources().getDisplayMetrics().density));
+        final AnuncioStyle.Header art = a.cabecera.equals("sin") ? null
+                : new AnuncioStyle.Header(a.diseno, a.fondo, Theme.SURF, col[0], col[1], a.cabecera.equals("solido"),
+                        m.getResources().getDisplayMetrics().density);
+        final boolean whole = a.fondo.equals("completo");   // el color baja por todo el contenido
+        if (art != null && !whole) head.setBackground(art);
         if (a.estilo.equals("hoja")) {   // asa de la hoja
             View grip = new View(m);
             grip.setBackground(m.shape(AnuncioStyle.alpha(Theme.TXT, 0x40), 3));
@@ -393,9 +395,7 @@ class AnuncioUi {
         TextView tag = raw(kind.toUpperCase(L.locale()), 11, AnuncioStyle.ink(ac), 1);
         tag.setLetterSpacing(0.09f);
         tag.setPadding(m.dp(11), m.dp(5), m.dp(11), m.dp(5));
-        GradientDrawable tg = m.shape(AnuncioStyle.tint(Theme.SURF, ac, 0.24f), 12);
-        tg.setStroke(m.dp(1), AnuncioStyle.alpha(ac, 0x99));
-        tag.setBackground(tg);
+        tag.setBackground(m.shape(AnuncioStyle.alpha(ac, 0x2B), 12));
         tags.addView(tag, new LinearLayout.LayoutParams(MainActivity.WRAP, MainActivity.WRAP));
         if (a.mostrarFecha && a.fecha.length() > 0) tags.addView(raw(a.fecha, 12, Theme.TXT2, 0), m.lp(MainActivity.WRAP, MainActivity.WRAP, 5));
 
@@ -421,7 +421,7 @@ class AnuncioUi {
             top.addView(x, xp);
             head.addView(top, m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
         }
-        TextView title = raw(a.titulo, a.tituloTam.equals("enorme") ? 33 : a.tituloTam.equals("grande") ? 28 : 24, Theme.TXT, 1);
+        TextView title = raw(a.titulo, a.tituloTam.equals("enorme") ? 34 : a.tituloTam.equals("grande") ? 29 : 25, Theme.TXT, 1);
         title.setTypeface(Fonts.bold);
         title.setLineSpacing(0, 1.04f);
         if (center) title.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -452,7 +452,8 @@ class AnuncioUi {
             }
         }
         if (a.mensaje.length() > 0) {
-            TextView msg = raw(a.mensaje, 15, Theme.mix(Theme.TXT, Theme.TXT2, 0.55f), 0);
+            TextView msg = raw(a.mensaje, a.mensajeTam.equals("grande") ? 18 : a.mensajeTam.equals("pequeno") ? 14 : 16,
+                    Theme.mix(Theme.TXT, Theme.TXT2, 0.35f), 0);
             msg.setLineSpacing(0, 1.32f);
             if (center) msg.setGravity(Gravity.CENTER_HORIZONTAL);
             body.addView(msg, m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
@@ -549,7 +550,7 @@ class AnuncioUi {
                 body.addView(e, m.lp(MainActivity.MATCH, MainActivity.WRAP, 10));
             }
         }
-        if (a.firma.length() > 0) body.addView(signature(a), signParams());
+        if (a.firma.length() > 0) body.addView(signature(a), signParams(a));
         page.addView(body, new LinearLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
 
         // con muchos botones se deja menos alto al contenido para que todo quepa en pantallas pequeñas
@@ -562,6 +563,7 @@ class AnuncioUi {
         };
         sv.setOverScrollMode(View.OVER_SCROLL_NEVER);
         sv.setVerticalScrollBarEnabled(false);
+        if (art != null && whole) sv.setBackground(art);
         sv.addView(page, new ViewGroup.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
         box.addView(sv, new LinearLayout.LayoutParams(MainActivity.MATCH, full ? 0 : MainActivity.WRAP, full ? 1 : 0));
 
@@ -617,21 +619,20 @@ class AnuncioUi {
         if (skip != null && a.espera > 0) countSkip(dlg, skip, x, skipLabel, a.espera);
     }
 
-    /** Firma: una pildora pequena como las de la app, solo con el nombre. */
+    /** Firma: pildora pequena con el nombre, o solo el texto (firma_estilo "texto"). */
     private View signature(Anuncios.A a) {
-        LinearLayout chip = m.hbox();
-        chip.setGravity(Gravity.CENTER_VERTICAL);
-        chip.setPadding(m.dp(12), m.dp(4), m.dp(12), m.dp(5));
-        chip.setBackground(m.cardBg(Theme.SURF2, 16));
-        TextView name = raw(a.firma, 12, Theme.TXT2, 1);
-        LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(MainActivity.WRAP, MainActivity.WRAP);
-        chip.addView(name, np);
-        return chip;
+        boolean plain = a.firmaEstilo.equals("texto");
+        TextView name = raw(a.firma, plain ? 13 : 12, plain ? AnuncioStyle.ink(AnuncioStyle.colors(a)[0]) : Theme.TXT2, 1);
+        if (!plain) {
+            name.setPadding(m.dp(12), m.dp(4), m.dp(12), m.dp(5));
+            name.setBackground(m.cardBg(Theme.SURF2, 16));
+        }
+        return name;
     }
 
-    private LinearLayout.LayoutParams signParams() {
+    private LinearLayout.LayoutParams signParams(Anuncios.A a) {
         LinearLayout.LayoutParams p = m.lp(MainActivity.WRAP, MainActivity.WRAP, 16);
-        p.gravity = Gravity.CENTER_HORIZONTAL;
+        p.gravity = a.firmaPos.equals("izquierda") ? Gravity.START : a.firmaPos.equals("derecha") ? Gravity.END : Gravity.CENTER_HORIZONTAL;
         return p;
     }
 
@@ -664,7 +665,7 @@ class AnuncioUi {
             r.addView(mark, new LinearLayout.LayoutParams(m.dp(26), m.dp(26)));
             LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1);
             pp.leftMargin = m.dp(12);
-            r.addView(raw(a.puntos.get(i), 14, Theme.TXT, 0), pp);
+            r.addView(raw(a.puntos.get(i), 15, Theme.TXT, 0), pp);
             card.addView(r);
         }
         return card;
