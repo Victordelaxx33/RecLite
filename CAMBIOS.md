@@ -385,6 +385,13 @@ Solo cambios técnicos, nada visual. No se compiló ni se midió en un teléfono
 
 Solo cambios técnicos; no se cambió nada visual. Se comprobó que el código parsea (javac, comparando contra el original); **no** se pudo compilar ni probar en un teléfono, y la RAM **no** se pudo medir: compila, prueba y mide (`docs_ia/07_MEDIR_RAM.md`) antes de publicar. Informe completo en `docs_ia/05_INFORME_AUDITORIA.md`.
 
+## Panel de anuncios nuevo, TikTok y más opciones (28/12/2026)
+
+- anuncios.html rehecho para teléfono: vista previa fija, controles para tocar, pestañas, vista "en teléfono".
+- Videos de TikTok con portada y botón de reproducir (se abre en TikTok).
+- Opciones nuevas: ocultar ícono, color de la ventana, flecha del botón, lista con o sin tarjeta, oscurecido.
+- La app necesita compilarse de nuevo para ver TikTok y las opciones nuevas. Sin compilar ni probar en un teléfono.
+
 ## Icono de bienvenida y anuncios de prueba (28/12/2026)
 
 - Tutorial, primer paso: destellos de bienvenida, con el mismo color que los demás iconos.

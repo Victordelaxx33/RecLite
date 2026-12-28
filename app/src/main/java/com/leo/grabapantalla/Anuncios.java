@@ -34,7 +34,8 @@ public class Anuncios {
                 fondo = "", firmaEstilo = "", firmaPos = "", mensajeTam = "",
                 iconoTam = "", tituloColor = "", etiquetaEstilo = "", mensajeAlinear = "", mensajeCaja = "",
                 imagenPos = "", imagenTam = "", espaciado = "",
-                bordeVentana = "", bordeImagen = "", firmaColor = "";
+                bordeVentana = "", bordeImagen = "", firmaColor = "",
+                iconoVer = "", fondoVentana = "", botonFlecha = "", listaCaja = "", velo = "";
         public boolean omitible = true, animacion = true, mostrarFecha = true, multiple, comentario, confeti, compartir;
         public String efecto = "";
         public int prioridad, espera;
@@ -162,6 +163,11 @@ public class Anuncios {
             a.bordeVentana = o.optString("borde_ventana", "");
             a.bordeImagen = o.optString("borde_imagen", "");
             a.firmaColor = o.optString("firma_color", "");
+            a.iconoVer = o.optString("icono_ver", "");
+            a.fondoVentana = o.optString("fondo_ventana", "");
+            a.botonFlecha = o.optString("boton_flecha", "");
+            a.listaCaja = o.optString("lista_caja", "");
+            a.velo = o.optString("velo", "");
             a.iconoForma = o.optString("icono_forma", "");
             a.puntosEstilo = o.optString("puntos_estilo", "");
             a.nota = txt(o.opt("nota"), lang);
@@ -234,8 +240,13 @@ public class Anuncios {
             if (a.imagen.length() > 0) urls.add(a.imagen);
             String yt = youtube(a.video);
             if (yt.length() > 0) urls.add(thumbnail(yt));
+            if (tiktok(a.video)) urls.add("tiktok:" + a.video);
         }
         ImgCache.keep(c, urls);
+    }
+
+    static boolean tiktok(String u) {
+        return u.matches("(?i)^https://(www\\.|m\\.|vm\\.|vt\\.)?tiktok\\.com/.+");
     }
 
     static String thumbnail(String youtubeId) { return "https://img.youtube.com/vi/" + youtubeId + "/mqdefault.jpg"; }

@@ -171,7 +171,7 @@ class AnuncioUi {
         row.addView(t, new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1));
         IconView go = new IconView(m, IconView.CHEVRON, fg);
         go.setAlpha(0.7f);
-        row.addView(go, new LinearLayout.LayoutParams(m.dp(18), m.dp(18)));
+        if (!a.botonFlecha.equals("no")) row.addView(go, new LinearLayout.LayoutParams(m.dp(18), m.dp(18)));
         row.setMinimumHeight(m.dp(main ? 54 : 48));
         row.setOnClickListener(l);
         m.press(row);
@@ -371,6 +371,8 @@ class AnuncioUi {
         final int[] col = AnuncioStyle.colors(a);
         final int ac = col[0];
         final LinearLayout box = surface(a.estilo, radius(a));
+        final int surf = a.fondoVentana.equals("tinte") ? AnuncioStyle.tint(Theme.SURF, ac, 0.10f) : Theme.SURF;
+        if (surf != Theme.SURF) ((GradientDrawable) box.getBackground()).setColor(surf);
         imageStroke = a.bordeImagen.equals("si") ? AnuncioStyle.alpha(ac, 0x99) : 0;
         if (a.bordeVentana.equals("si")) {   // borde suave del color del anuncio
             ((GradientDrawable) box.getBackground()).setStroke(m.dp(2), AnuncioStyle.alpha(ac, 0x80));
@@ -384,7 +386,7 @@ class AnuncioUi {
         final LinearLayout page = m.column();
         LinearLayout head = m.column();
         final AnuncioStyle.Header art = a.cabecera.equals("sin") ? null
-                : new AnuncioStyle.Header(a.diseno, a.fondo, Theme.SURF, col[0], col[1], a.cabecera.equals("solido"),
+                : new AnuncioStyle.Header(a.diseno, a.fondo, surf, col[0], col[1], a.cabecera.equals("solido"),
                         m.getResources().getDisplayMetrics().density);
         final boolean whole = a.fondo.equals("completo");   // el color baja por todo el contenido
         head.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(18));
@@ -426,16 +428,17 @@ class AnuncioUi {
         if (center) {
             FrameLayout top = new FrameLayout(m);
             FrameLayout h = halo(a, icon + 6);
-            top.addView(h, new FrameLayout.LayoutParams(m.dp(icon + 20), m.dp(icon + 20), Gravity.CENTER_HORIZONTAL));
+            if (!a.iconoVer.equals("no"))
+                top.addView(h, new FrameLayout.LayoutParams(m.dp(icon + 20), m.dp(icon + 20), Gravity.CENTER_HORIZONTAL));
             top.addView(x, new FrameLayout.LayoutParams(m.dp(34), m.dp(34), Gravity.END | Gravity.TOP));
             head.addView(top, m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
             tags.setGravity(Gravity.CENTER_HORIZONTAL);
             head.addView(tags, m.lp(MainActivity.MATCH, MainActivity.WRAP, 10));
         } else {
             LinearLayout top = m.hbox();
-            top.addView(halo(a, icon));
+            if (!a.iconoVer.equals("no")) top.addView(halo(a, icon));
             LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1);
-            gp.leftMargin = m.dp(12);
+            gp.leftMargin = m.dp(a.iconoVer.equals("no") ? 0 : 12);
             top.addView(tags, gp);
             LinearLayout.LayoutParams xp = new LinearLayout.LayoutParams(m.dp(34), m.dp(34));
             xp.gravity = Gravity.TOP;
@@ -468,9 +471,9 @@ class AnuncioUi {
             View.OnClickListener watch = new View.OnClickListener() {
                 public void onClick(View v) { m.openLink(a.video); }
             };
-            if (yt.length() > 0 && a.imagen.length() == 0) {
+            if ((yt.length() > 0 || Anuncios.tiktok(a.video)) && a.imagen.length() == 0) {
                 FrameLayout cover = new FrameLayout(m);
-                cover.addView(imageBox(Anuncios.thumbnail(yt)), new FrameLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
+                cover.addView(imageBox(yt.length() > 0 ? Anuncios.thumbnail(yt) : "tiktok:" + a.video), new FrameLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
                 cover.addView(m.circle(IconView.PLAY, 58, 28, AnuncioStyle.alpha(ac, 0xF0), on(ac)), new FrameLayout.LayoutParams(m.dp(58), m.dp(58), Gravity.CENTER));
                 cover.setMinimumHeight(m.dp(72));
                 cover.setOnClickListener(watch);
@@ -655,6 +658,7 @@ class AnuncioUi {
         });
         Anuncios.markSeen(m, a);
         open(dlg, root, a, fx);
+        if (a.velo.length() > 0) dlg.getWindow().setDimAmount(a.velo.equals("fuerte") ? 0.85f : 0.3f);
         if (skip != null && a.espera > 0) countSkip(dlg, skip, x, skipLabel, a.espera);
     }
 
@@ -685,8 +689,10 @@ class AnuncioUi {
     private View points(Anuncios.A a) {
         int[] c = AnuncioStyle.colors(a);
         LinearLayout card = m.column();
-        card.setPadding(m.dp(14), m.dp(4), m.dp(14), m.dp(4));
-        card.setBackground(m.cardBg(Theme.SURF2, 20));
+        if (!a.listaCaja.equals("no")) {
+            card.setPadding(m.dp(14), m.dp(4), m.dp(14), m.dp(4));
+            card.setBackground(m.cardBg(Theme.SURF2, 20));
+        }
         for (int i = 0; i < a.puntos.size(); i++) {
             if (i > 0) {
                 View line = new View(m);
@@ -800,7 +806,13 @@ class AnuncioUi {
                     byte[] data = ImgCache.get(m, url);
                     final boolean saved = data != null;
                     if (!saved) {
-                        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                        String from = url;
+                        if (url.startsWith("tiktok:")) {   // TikTok dice cual es la portada del video
+                            from = new org.json.JSONObject(Updater.get("https://www.tiktok.com/oembed?url="
+                                    + java.net.URLEncoder.encode(url.substring(7), "UTF-8"))).getString("thumbnail_url");
+                            if (!from.startsWith("https://")) throw new Exception("https");
+                        }
+                        HttpURLConnection c = (HttpURLConnection) new URL(from).openConnection();
                         c.setConnectTimeout(8000);
                         c.setReadTimeout(8000);
                         c.setRequestProperty("User-Agent", "RecLite");
@@ -877,7 +889,7 @@ class AnuncioUi {
                             bmp = bm;
                             state.setVisibility(View.GONE);
                             ImageView iv = picture();
-                            if (!url.startsWith("https://img.youtube.com/")) iv.setOnClickListener(new View.OnClickListener() {
+                            if (!url.startsWith("https://img.youtube.com/") && !url.startsWith("tiktok:")) iv.setOnClickListener(new View.OnClickListener() {
                                 public void onClick(View v) { zoom(bm); }
                             });
                             iv.setImageBitmap(bm);
