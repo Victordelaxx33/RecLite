@@ -158,45 +158,64 @@ input[type=color]{width:42px;height:42px;padding:3px;border-radius:50%}
 .tt:before{content:"▶";width:54px;height:54px;border-radius:50%;background:var(--ac);color:var(--on);display:flex;align-items:center;justify-content:center}
 .tt small{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#fff;text-shadow:0 1px 4px #000}
 .noico .halo{display:none}.noico .ptop .tags{margin:0}.noarrow .pb em{display:none}.nolist .card{background:none;padding:0 2px}
+/* ---------- pulido: iconos y grupos ---------- */
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:-4px}
+.i.fill{fill:currentColor}
+.group{background:var(--s1);border-radius:18px;padding:13px 14px;margin-top:10px}.group>label:first-child{margin:0 0 10px}.group .opts.tiles button{padding:4px}
+#panel input:not([type=checkbox]),#panel textarea{border-color:var(--line)}
+#panel label{display:flex;align-items:center;gap:8px}#panel label .i{color:var(--pri)}#panel label.check{justify-content:flex-start}
+.toolbar .i{width:22px;height:22px}.toolbar button{font-size:11px;min-height:56px;gap:4px;border-radius:14px}
+.stagebar{gap:5px}.stagebar button{gap:4px}.stagebar .i{width:15px;height:15px}
+.subs button .i{width:17px;height:17px}.subs button{gap:6px}
+.top button .i{width:19px;height:19px}
+.next{width:100%;margin-top:18px;min-height:52px;background:color-mix(in srgb,var(--pri2) 22%,var(--s1))}
+#panel details.more{margin-top:10px}
+.add{width:100%;margin-top:10px;border:2px dashed var(--line);background:none}
+.item .row button{gap:5px}.item .row .i{width:16px;height:16px}
+.create{gap:10px}.create .i{width:24px;height:24px}
+details.more summary{gap:10px}details.more summary .i{color:var(--pri)}
+.video:after{content:""!important;background:var(--ac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5l12 7-12 7z'/%3E%3C/svg%3E") center/26px no-repeat!important}
+.tt:before{content:""!important;background:var(--ac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5l12 7-12 7z'/%3E%3C/svg%3E") center/24px no-repeat!important}
+.pb em .i{width:18px;height:18px}.pb i .i{width:18px;height:18px}.mk .i{width:14px;height:14px}.opt i .i{width:14px;height:14px}.x .i{width:15px;height:15px}
 .full [data-velo=suave] .phone.hoja,.full [data-velo=suave] .phone.centro{background:var(--s2)}.full [data-velo=fuerte] .phone.hoja,.full [data-velo=fuerte] .phone.centro{background:#000}
 </style>
 </head>
 <body>
-<header><h1>Anuncios<small id="state">Cargando…</small></h1><button class="pri" id="toppub" hidden>Publicar</button><button id="theme" aria-label="Cambiar entre tema claro y oscuro">◐</button></header>
+<header><h1>Anuncios<small id="state">Cargando…</small></h1><button class="pri" id="toppub" hidden>Publicar</button><button id="theme" aria-label="Cambiar entre tema claro y oscuro"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18"/></svg></button></header>
 <nav class="nav"><button data-tab="t-list" aria-selected="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7M6 10v10h12V10"/></svg><span>Anuncios</span></button><button data-tab="t-edit" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg><span>Editor</span></button><button data-tab="t-votes" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-11"/></svg><span>Votos</span></button><button data-tab="t-pub" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><span>Publicar</span></button></nav>
 <main>
 <div id="t-list" class="tab">
-<button class="pri create" id="create">+ Crear anuncio</button><button id="publishhome" hidden>Publicar los cambios</button>
+<button class="pri create" id="create"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Crear anuncio</button><button id="publishhome" hidden>Publicar los cambios</button>
 <div class="stats" id="stats"></div>
 <section><h2>Empezar con una plantilla</h2><div class="tpl" id="templates"></div><div class="row chips" id="mine"></div></section>
 <section><h2>Tus anuncios</h2><input id="search" type="search" placeholder="Buscar" aria-label="Buscar"><div class="scrollx chips" id="filters" style="margin-top:8px"></div><div id="list"></div>
 <div class="row"><button id="reload">Cargar de GitHub</button><button id="import">Importar archivo</button><button id="pauseall" class="danger">Pausar todos</button></div><input id="file" type="file" accept=".json,application/json" hidden></section>
-<details class="more"><summary>Revisión de problemas</summary><div><div id="health"></div><div class="row"><button id="recheck">Revisar otra vez</button></div></div></details>
-<details class="more"><summary>Color de este panel</summary><div><div class="row" id="accents" style="margin:0"></div></div></details>
+<details class="more"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>Revisión de problemas</summary><div><div id="health"></div><div class="row"><button id="recheck">Revisar otra vez</button></div></div></details>
+<details class="more"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11"/></svg>Color de este panel</summary><div><div class="row" id="accents" style="margin:0"></div></div></details>
 </div>
 
 <div id="t-edit" class="tab" hidden>
-<div class="top"><button type="button" id="back" aria-label="Volver a la lista">←</button><div class="grow"><button type="button" id="undo" aria-label="Deshacer">↶</button><button type="button" id="redo" aria-label="Rehacer">↷</button></div><button type="button" id="save">Guardar</button><button type="button" id="savepub">Publicar</button></div>
+<div class="top"><button type="button" id="back" aria-label="Volver a la lista"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="grow"><button type="button" id="undo" aria-label="Deshacer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg></button><button type="button" id="redo" aria-label="Rehacer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"/></svg></button></div><button type="button" id="save">Guardar</button><button type="button" id="savepub">Publicar</button></div>
 <div class="stagebox"><button type="button" id="warnbtn" hidden></button><div id="warns" hidden></div>
 <div id="stage"><div class="screen" id="screen"><div class="phone" id="phone"><div id="prev"><div id="pscroll"><div id="phead"></div><div id="pbody"></div></div><div id="pfoot"></div></div></div></div></div>
-<div class="stagebar"><button type="button" id="fullbtn" aria-pressed="false">Teléfono</button><button type="button" id="bigbtn" aria-pressed="false">Agrandar</button><button type="button" id="ptheme" aria-pressed="false">Claro</button><button type="button" id="replay">Animar</button><span id="plang" style="display:contents"></span></div></div>
+<div class="stagebar"><button type="button" id="fullbtn" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg><span>Teléfono</span></button><button type="button" id="bigbtn" aria-pressed="false" aria-label="Agrandar la vista previa"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button type="button" id="ptheme" aria-pressed="false" aria-label="Ver en tema claro"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M5 19l1.500-1.500M17.500 6.500 19 5"/></svg></button><button type="button" id="replay" aria-label="Repetir la animación"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button><span id="plang" style="display:contents"></span></div></div>
 <div id="panel"><form id="form" autocomplete="off"><section>
-<label for="tipo">Tipo de anuncio</label><select id="tipo" data-ui=""><option value="novedad">Novedad</option><option value="importante">Importante</option><option value="encuesta">Encuesta</option><option value="cierre">Cierre</option></select>
+<div class="group"><label for="tipo">Tipo de anuncio</label><select id="tipo" data-ui=""><option value="novedad">Novedad</option><option value="importante">Importante</option><option value="encuesta">Encuesta</option><option value="cierre">Cierre</option></select></div>
 
-<label for="titulo">Título <span id="c_titulo"></span></label><input id="titulo" maxlength="80" placeholder="Escribe el título">
-<div class="scrollx emojis" id="emojis" aria-label="Poner emoji donde estás escribiendo" style="margin-top:8px"></div>
-<label for="mensaje">Mensaje <span id="c_mensaje"></span></label><textarea id="mensaje" placeholder="¿Qué quieres contar?"></textarea>
-<label for="puntos">Lista, una cosa por línea</label><textarea id="puntos"></textarea>
-<label for="nota">Nota destacada</label><input id="nota" placeholder="Solo por esta semana">
-<label for="firma">Firma</label><input id="firma" placeholder="Victor">
+<label for="titulo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M12 6v13"/></svg>Título <span id="c_titulo"></span></label><input id="titulo" maxlength="80" placeholder="Escribe el título">
+<label for="mensaje"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Mensaje <span id="c_mensaje"></span></label><textarea id="mensaje" placeholder="¿Qué quieres contar?"></textarea>
+<label for="firma"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c4-8 7-10 7-6s-3 8 0 7 3-4 5-4 0 4 6 2"/></svg>Firma</label><input id="firma" placeholder="Victor">
+<details class="more" id="moretext"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Lista, nota y etiqueta</summary><div><label for="puntos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Lista, una cosa por línea</label><textarea id="puntos"></textarea>
+<label for="nota"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11"/></svg>Nota destacada</label><input id="nota" placeholder="Solo por esta semana">
 <div class="two"><div><label for="etiqueta">Etiqueta</label><input id="etiqueta" placeholder="NUEVO"></div><div><label for="omitir_texto">Botón «Omitir»</label><input id="omitir_texto" placeholder="Omitir"></div></div>
+</div></details>
 <div id="pollbox">
-<label for="pregunta">Pregunta de la encuesta</label><input id="pregunta" placeholder="¿Qué quieres que agregue?">
-<label for="opciones">Opciones, una por línea (máximo 12)</label><textarea id="opciones" placeholder="Editor de video&#10;Más temas"></textarea>
+<label for="pregunta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Pregunta de la encuesta</label><input id="pregunta" placeholder="¿Qué quieres que agregue?">
+<label for="opciones"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Opciones, una por línea (máximo 12)</label><textarea id="opciones" placeholder="Editor de video&#10;Más temas"></textarea>
 <label class="check"><input type="checkbox" id="multiple"><span class="grow" style="color:inherit;font-size:15px">Puede elegir varias</span></label>
 <label class="check"><input type="checkbox" id="comentario"><span class="grow" style="color:inherit;font-size:15px">Puede escribir su idea</span></label>
 
-<label for="envio">¿Cómo te llega la respuesta?</label><select id="envio" data-ui=""><option value="correo">A tu correo</option><option value="enlace">A un formulario</option></select>
+<div class="group"><label for="envio">¿Cómo te llega la respuesta?</label><select id="envio" data-ui=""><option value="correo">A tu correo</option><option value="enlace">A un formulario</option></select></div>
 
 <label for="envio_url">Enlace del formulario (usa {voto}, {texto}, {id})</label><input id="envio_url" placeholder="https://docs.google.com/forms/...">
 </div></section><section>
@@ -206,97 +225,99 @@ input[type=color]{width:42px;height:42px;padding:3px;border-radius:50%}
 <input id="imgfile" type="file" accept="image/*" hidden><input id="giffile" type="file" accept=".gif,.webp,.png,image/gif,image/webp" hidden>
 <p><small id="imgstate">Si el GIF sale quieto, usa «Elegir archivo GIF».</small></p>
 <div id="thumbs" class="thumbs"></div>
-<label for="imagen">O pega el enlace de la imagen</label><div class="field"><input id="imagen" placeholder="https://..."><button type="button" data-paste="imagen">Pegar</button></div>
-<label for="video">Video de TikTok o YouTube</label><div class="field"><input id="video" placeholder="https://vm.tiktok.com/..."><button type="button" data-paste="video">Pegar</button></div>
+<label for="imagen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>O pega el enlace de la imagen</label><div class="field"><input id="imagen" placeholder="https://..."><button type="button" data-paste="imagen">Pegar</button></div>
+<label for="video"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Video de TikTok o YouTube</label><div class="field"><input id="video" placeholder="https://vm.tiktok.com/..."><button type="button" data-paste="video">Pegar</button></div>
 <p><small>Sale la portada con un botón de reproducir. Al tocarla se abre el video.</small></p>
-<label for="imagen_tam">Tamaño de la imagen</label><select id="imagen_tam" data-ui=""><option value="chica">Pequeña</option><option value="">Normal</option><option value="grande">Grande</option></select>
+<div class="group"><label for="imagen_tam">Tamaño de la imagen</label><select id="imagen_tam" data-ui=""><option value="chica">Pequeña</option><option value="">Normal</option><option value="grande">Grande</option></select></div>
 
-<label for="imagen_pos">Dónde va</label><select id="imagen_pos" data-ui=""><option value="">Antes del mensaje</option><option value="abajo">Después del mensaje</option></select>
+<div class="group"><label for="imagen_pos">Dónde va</label><select id="imagen_pos" data-ui=""><option value="">Antes del mensaje</option><option value="abajo">Después del mensaje</option></select></div>
 
 <div class="row"><button type="button" id="manage" class="danger">Borrar imágenes de la carpeta</button></div></section><section><p><small>Pega un enlace, un correo o un teléfono con +. Se completa solo.</small></p><div class="btnbox"><b>Botón principal</b><input id="boton" placeholder="Texto del botón (opcional)" aria-label="Texto del Botón principal"><div class="field" style="margin-top:8px"><input id="enlace" placeholder="https://" aria-label="Enlace del Botón principal"><button type="button" data-paste="enlace">Pegar</button></div></div><div class="btnbox"><b>Segundo botón</b><input id="boton2" placeholder="Texto del botón (opcional)" aria-label="Texto del Segundo botón"><div class="field" style="margin-top:8px"><input id="enlace2" placeholder="https://" aria-label="Enlace del Segundo botón"><button type="button" data-paste="enlace2">Pegar</button></div></div><div class="btnbox"><b>Tercer botón</b><input id="boton3" placeholder="Texto del botón (opcional)" aria-label="Texto del Tercer botón"><div class="field" style="margin-top:8px"><input id="enlace3" placeholder="t.me/tucanal" aria-label="Enlace del Tercer botón"><button type="button" data-paste="enlace3">Pegar</button></div></div><div class="btnbox"><b>Cuarto botón</b><input id="boton4" placeholder="Texto del botón (opcional)" aria-label="Texto del Cuarto botón"><div class="field" style="margin-top:8px"><input id="enlace4" placeholder="+58 412 1234567" aria-label="Enlace del Cuarto botón"><button type="button" data-paste="enlace4">Pegar</button></div></div>
-<label for="codigo">Código para copiar</label><input id="codigo" placeholder="RECLITE2027">
-<label for="cuenta_atras">Cuenta atrás hasta</label><input id="cuenta_atras" type="datetime-local">
+<button type="button" class="add" id="addbtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Añadir otro botón</button>
+<label for="codigo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg>Código para copiar</label><input id="codigo" placeholder="RECLITE2027">
+<label for="cuenta_atras"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Cuenta atrás hasta</label><input id="cuenta_atras" type="datetime-local">
 <label class="check"><input type="checkbox" id="compartir"><span class="grow" style="color:inherit;font-size:15px">Botón «Compartir»</span></label>
 
-<label for="botones_estilo">Estilo de los botones</label><select id="botones_estilo" data-ui=""><option value="">Degradado</option><option value="plano">Plano</option><option value="tonal">Suave</option><option value="borde">Con borde</option></select>
+<div class="group"><label for="botones_estilo">Estilo de los botones</label><select id="botones_estilo" data-ui=""><option value="">Degradado</option><option value="plano">Plano</option><option value="tonal">Suave</option><option value="borde">Con borde</option></select></div>
 
-<label for="boton_flecha">Flecha del botón</label><select id="boton_flecha" data-ui=""><option value="">Con flecha</option><option value="no">Sin flecha</option></select>
-</section><section><div class="scrollx chips subs" id="subs"><button type="button" data-s="Listos">Listos</button><button type="button" data-s="Color">Color</button><button type="button" data-s="Fondo">Fondo</button><button type="button" data-s="Ícono">Ícono</button><button type="button" data-s="Textos">Textos</button><button type="button" data-s="Firma">Firma</button><button type="button" data-s="Ventana">Ventana</button></div>
+<div class="group"><label for="boton_flecha">Flecha del botón</label><select id="boton_flecha" data-ui=""><option value="">Con flecha</option><option value="no">Sin flecha</option></select></div>
+</section><section><div class="scrollx chips subs" id="subs"><button type="button" data-s="Listos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Listos</button><button type="button" data-s="Color"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11"/></svg>Color</button><button type="button" data-s="Fondo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/></svg>Fondo</button><button type="button" data-s="Ícono"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 6 6.300.600-4.800 4.300 1.400 6.300L12 17l-5.600 3.200 1.400-6.300L3 9.600 9.300 9z"/></svg>Ícono</button><button type="button" data-s="Textos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6V4h16v2M12 4v16M9 20h6"/></svg>Textos</button><button type="button" data-s="Firma"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c4-8 7-10 7-6s-3 8 0 7 3-4 5-4 0 4 6 2"/></svg>Firma</button><button type="button" data-s="Ventana"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16"/></svg>Ventana</button></div>
 <div class="sub" data-s="Listos"><label>Diseños listos</label><div class="opts tiles" id="presets"></div><div class="row"><button type="button" id="surprise">Combinación al azar</button></div>
 <label>Copiar el diseño de otro anuncio</label><div class="opts" id="copylook"></div></div>
 <div class="sub" data-s="Color"><label>Color principal</label><div class="row" id="colors" style="margin-top:0"><input type="color" id="color" aria-label="Color propio"></div>
-<label for="color2">Segundo color</label><select id="color2" data-ui="dots"><option value="">Auto</option><option value="#8b7cff">Lavanda</option><option value="#3ba7ff">Azul</option><option value="#22c9a8">Turquesa</option><option value="#80cbff">Celeste</option><option value="#86dca0">Verde</option><option value="#ffd45c">Amarillo</option><option value="#ff9a62">Naranja</option><option value="#ff6b63">Rojo</option><option value="#ff8fc7">Rosa</option><option value="#8c7bff">Violeta</option></select>
+<div class="group"><label for="color2">Segundo color</label><select id="color2" data-ui="dots"><option value="">Auto</option><option value="#8b7cff">Lavanda</option><option value="#3ba7ff">Azul</option><option value="#22c9a8">Turquesa</option><option value="#80cbff">Celeste</option><option value="#86dca0">Verde</option><option value="#ffd45c">Amarillo</option><option value="#ff9a62">Naranja</option><option value="#ff6b63">Rojo</option><option value="#ff8fc7">Rosa</option><option value="#8c7bff">Violeta</option></select></div>
 </div>
-<div class="sub" data-s="Fondo"><label for="diseno">Dibujo de la cabecera</label><select id="diseno" data-ui="tiles"><option value="">Burbujas</option><option value="aura">Aura</option><option value="ondas">Ondas</option><option value="puntos">Puntos</option><option value="rayas">Rayas</option><option value="destellos">Destellos</option><option value="liso">Liso</option></select>
+<div class="sub" data-s="Fondo"><div class="group"><label for="diseno">Dibujo de la cabecera</label><select id="diseno" data-ui="tiles"><option value="">Burbujas</option><option value="aura">Aura</option><option value="ondas">Ondas</option><option value="puntos">Puntos</option><option value="rayas">Rayas</option><option value="destellos">Destellos</option><option value="liso">Liso</option></select></div>
 
-<label for="fondo">Intensidad</label><select id="fondo" data-ui=""><option value="">Original</option><option value="fundido">Fundido</option><option value="suave">Suave</option><option value="completo">En todo el anuncio</option></select>
+<div class="group"><label for="fondo">Intensidad</label><select id="fondo" data-ui=""><option value="">Original</option><option value="fundido">Fundido</option><option value="suave">Suave</option><option value="completo">En todo el anuncio</option></select></div>
 
-<label for="cabecera">Cabecera</label><select id="cabecera" data-ui=""><option value="">Degradado</option><option value="solido">Color sólido</option><option value="sin">Sin fondo</option></select>
+<div class="group"><label for="cabecera">Cabecera</label><select id="cabecera" data-ui=""><option value="">Degradado</option><option value="solido">Color sólido</option><option value="sin">Sin fondo</option></select></div>
 
-<label for="fondo_ventana">Color de la ventana</label><select id="fondo_ventana" data-ui=""><option value="">Normal</option><option value="tinte">Teñida del color</option></select>
+<div class="group"><label for="fondo_ventana">Color de la ventana</label><select id="fondo_ventana" data-ui=""><option value="">Normal</option><option value="tinte">Teñida del color</option></select></div>
 </div>
-<div class="sub" data-s="Ícono"><label for="icono_ver">Mostrar ícono</label><select id="icono_ver" data-ui=""><option value="">Sí</option><option value="no">No</option></select>
+<div class="sub" data-s="Ícono"><div class="group"><label for="icono_ver">Mostrar ícono</label><select id="icono_ver" data-ui=""><option value="">Sí</option><option value="no">No</option></select></div>
 <label>Ícono</label><div class="icons" id="icons"></div>
-<label for="emoji">O un emoji</label><input id="emoji" maxlength="8" placeholder="🎉">
-<label for="icono_forma">Forma</label><select id="icono_forma" data-ui=""><option value="">Redondeado</option><option value="circulo">Círculo</option><option value="anillo">Anillo</option></select>
+<input id="emoji" type="hidden">
+<div class="group"><label for="icono_forma">Forma</label><select id="icono_forma" data-ui=""><option value="">Redondeado</option><option value="circulo">Círculo</option><option value="anillo">Anillo</option></select></div>
 
-<label for="icono_tam">Tamaño</label><select id="icono_tam" data-ui=""><option value="chico">Pequeño</option><option value="">Normal</option><option value="grande">Grande</option></select>
+<div class="group"><label for="icono_tam">Tamaño</label><select id="icono_tam" data-ui=""><option value="chico">Pequeño</option><option value="">Normal</option><option value="grande">Grande</option></select></div>
 </div>
-<div class="sub" data-s="Textos"><label for="alineacion">Alineación</label><select id="alineacion" data-ui=""><option value="">Izquierda</option><option value="centro">Centrado</option></select>
+<div class="sub" data-s="Textos"><div class="group"><label for="alineacion">Alineación</label><select id="alineacion" data-ui=""><option value="">Izquierda</option><option value="centro">Centrado</option></select></div>
 
-<label for="titulo_tam">Tamaño del título</label><select id="titulo_tam" data-ui=""><option value="">Normal</option><option value="grande">Grande</option><option value="enorme">Enorme</option></select>
+<div class="group"><label for="titulo_tam">Tamaño del título</label><select id="titulo_tam" data-ui=""><option value="">Normal</option><option value="grande">Grande</option><option value="enorme">Enorme</option></select></div>
 
-<label for="titulo_color">Color del título</label><select id="titulo_color" data-ui=""><option value="">Normal</option><option value="color">Del anuncio</option></select>
+<div class="group"><label for="titulo_color">Color del título</label><select id="titulo_color" data-ui=""><option value="">Normal</option><option value="color">Del anuncio</option></select></div>
 
-<label for="etiqueta_estilo">Etiqueta</label><select id="etiqueta_estilo" data-ui=""><option value="">Suave con borde</option><option value="sinborde">Sin borde</option><option value="solida">Rellena</option><option value="borde">Solo borde</option><option value="texto">Solo texto</option></select>
+<div class="group"><label for="etiqueta_estilo">Etiqueta</label><select id="etiqueta_estilo" data-ui=""><option value="">Suave con borde</option><option value="sinborde">Sin borde</option><option value="solida">Rellena</option><option value="borde">Solo borde</option><option value="texto">Solo texto</option></select></div>
 
-<label for="mensaje_tam">Tamaño del mensaje</label><select id="mensaje_tam" data-ui=""><option value="pequeno">Pequeño</option><option value="">Normal</option><option value="grande">Grande</option></select>
+<div class="group"><label for="mensaje_tam">Tamaño del mensaje</label><select id="mensaje_tam" data-ui=""><option value="pequeno">Pequeño</option><option value="">Normal</option><option value="grande">Grande</option></select></div>
 
-<label for="mensaje_alinear">Alinear el mensaje</label><select id="mensaje_alinear" data-ui=""><option value="">Como el anuncio</option><option value="izquierda">Izquierda</option><option value="centro">Centrado</option></select>
+<div class="group"><label for="mensaje_alinear">Alinear el mensaje</label><select id="mensaje_alinear" data-ui=""><option value="">Como el anuncio</option><option value="izquierda">Izquierda</option><option value="centro">Centrado</option></select></div>
 
-<label for="mensaje_caja">Mensaje en tarjeta</label><select id="mensaje_caja" data-ui=""><option value="">No</option><option value="si">Sí</option></select>
+<div class="group"><label for="mensaje_caja">Mensaje en tarjeta</label><select id="mensaje_caja" data-ui=""><option value="">No</option><option value="si">Sí</option></select></div>
 
-<label for="puntos_estilo">Marcas de la lista</label><select id="puntos_estilo" data-ui=""><option value="">Check</option><option value="numeros">Números</option><option value="estrellas">Estrellas</option></select>
+<div class="group"><label for="puntos_estilo">Marcas de la lista</label><select id="puntos_estilo" data-ui=""><option value="">Check</option><option value="numeros">Números</option><option value="estrellas">Estrellas</option></select></div>
 
-<label for="lista_caja">Lista en tarjeta</label><select id="lista_caja" data-ui=""><option value="">Sí</option><option value="no">No</option></select>
+<div class="group"><label for="lista_caja">Lista en tarjeta</label><select id="lista_caja" data-ui=""><option value="">Sí</option><option value="no">No</option></select></div>
 
-<label for="espaciado">Espacio entre cosas</label><select id="espaciado" data-ui=""><option value="compacto">Compacto</option><option value="">Normal</option><option value="amplio">Amplio</option></select>
+<div class="group"><label for="espaciado">Espacio entre cosas</label><select id="espaciado" data-ui=""><option value="compacto">Compacto</option><option value="">Normal</option><option value="amplio">Amplio</option></select></div>
 
 <label class="check"><input type="checkbox" id="mostrar_fecha"><span class="grow" style="color:inherit;font-size:15px">Mostrar la fecha</span></label>
 </div>
-<div class="sub" data-s="Firma"><label for="firma_estilo">Estilo</label><select id="firma_estilo" data-ui=""><option value="">Píldora</option><option value="texto">Solo texto</option></select>
+<div class="sub" data-s="Firma"><div class="group"><label for="firma_estilo">Estilo</label><select id="firma_estilo" data-ui=""><option value="">Píldora</option><option value="texto">Solo texto</option></select></div>
 
-<label for="firma_pos">Posición</label><select id="firma_pos" data-ui=""><option value="izquierda">Izquierda</option><option value="">Centro</option><option value="derecha">Derecha</option></select>
+<div class="group"><label for="firma_pos">Posición</label><select id="firma_pos" data-ui=""><option value="izquierda">Izquierda</option><option value="">Centro</option><option value="derecha">Derecha</option></select></div>
 
-<label for="firma_color">Color</label><select id="firma_color" data-ui=""><option value="">Gris</option><option value="color">Del anuncio</option></select>
+<div class="group"><label for="firma_color">Color</label><select id="firma_color" data-ui=""><option value="">Gris</option><option value="color">Del anuncio</option></select></div>
 </div>
-<div class="sub" data-s="Ventana"><label for="estilo">Forma de la ventana</label><select id="estilo" data-ui=""><option value="hoja">Desde abajo</option><option value="centro">Centrada</option><option value="completo">Pantalla completa</option></select>
+<div class="sub" data-s="Ventana"><div class="group"><label for="estilo">Forma de la ventana</label><select id="estilo" data-ui=""><option value="hoja">Desde abajo</option><option value="centro">Centrada</option><option value="completo">Pantalla completa</option></select></div>
 
-<label for="esquinas">Esquinas</label><select id="esquinas" data-ui=""><option value="">Redondas</option><option value="suaves">Suaves</option><option value="rectas">Rectas</option></select>
+<div class="group"><label for="esquinas">Esquinas</label><select id="esquinas" data-ui=""><option value="">Redondas</option><option value="suaves">Suaves</option><option value="rectas">Rectas</option></select></div>
 
-<label for="velo">Oscurecer lo de atrás</label><select id="velo" data-ui=""><option value="suave">Poco</option><option value="">Normal</option><option value="fuerte">Mucho</option></select>
+<div class="group"><label for="velo">Oscurecer lo de atrás</label><select id="velo" data-ui=""><option value="suave">Poco</option><option value="">Normal</option><option value="fuerte">Mucho</option></select></div>
 
-<label for="borde_ventana">Borde del anuncio</label><select id="borde_ventana" data-ui=""><option value="">No</option><option value="si">Del color</option></select>
+<div class="group"><label for="borde_ventana">Borde del anuncio</label><select id="borde_ventana" data-ui=""><option value="">No</option><option value="si">Del color</option></select></div>
 
-<label for="borde_imagen">Borde de la imagen</label><select id="borde_imagen" data-ui=""><option value="">No</option><option value="si">Del color</option></select>
+<div class="group"><label for="borde_imagen">Borde de la imagen</label><select id="borde_imagen" data-ui=""><option value="">No</option><option value="si">Del color</option></select></div>
 
-<label for="animacion_tipo">Cómo entra</label><select id="animacion_tipo" data-ui=""><option value="">Subir</option><option value="zoom">Zoom</option><option value="rebote">Rebote</option><option value="fundido">Fundido</option></select>
+<div class="group"><label for="animacion_tipo">Cómo entra</label><select id="animacion_tipo" data-ui=""><option value="">Subir</option><option value="zoom">Zoom</option><option value="rebote">Rebote</option><option value="fundido">Fundido</option></select></div>
 
-<label for="efecto">Efecto al abrir</label><select id="efecto" data-ui=""><option value="">Ninguno</option><option value="confeti">Confeti</option><option value="nieve">Nieve</option><option value="corazones">Corazones</option><option value="estrellas">Estrellas</option></select>
+<div class="group"><label for="efecto">Efecto al abrir</label><select id="efecto" data-ui=""><option value="">Ninguno</option><option value="confeti">Confeti</option><option value="nieve">Nieve</option><option value="corazones">Corazones</option><option value="estrellas">Estrellas</option></select></div>
 
 <label class="check"><input type="checkbox" id="animacion"><span class="grow" style="color:inherit;font-size:15px">Animaciones</span></label>
 </div></section><section>
 <label class="check"><input type="checkbox" id="activo"><span class="grow" style="color:inherit;font-size:15px">Visible en la app</span></label>
 <label class="check"><input type="checkbox" id="omitible"><span class="grow" style="color:inherit;font-size:15px">Se puede omitir</span></label>
 
-<label for="repetir">¿Cuántas veces sale solo?</label><select id="repetir" data-ui=""><option value="una_vez">Una vez</option><option value="diario">Una al día</option><option value="siempre">Siempre</option></select>
+<div class="group"><label for="repetir">¿Cuántas veces sale solo?</label><select id="repetir" data-ui=""><option value="una_vez">Una vez</option><option value="diario">Una al día</option><option value="siempre">Siempre</option></select></div>
 
 <label>Fechas rápidas</label><div class="row chips" id="quickdates" style="margin-top:0"></div>
 <div class="two"><div><label for="desde">Desde</label><input id="desde" type="date"></div><div><label for="hasta">Hasta</label><input id="hasta" type="date"></div>
-<div><label for="version_min">Versión mínima</label><input id="version_min" placeholder="3.2" inputmode="decimal"></div><div><label for="version_max">Versión máxima</label><input id="version_max" inputmode="decimal"></div>
-<div><label for="prioridad">Prioridad</label><input id="prioridad" type="number"></div><div><label for="espera">Espera (0 a 15 s)</label><input id="espera" type="number" min="0" max="15"></div></div>
-<label for="idiomas">Solo para estos idiomas</label><select id="idiomas" data-ui=""><option value="">Todos</option><option value="es">Español</option><option value="en">Inglés</option><option value="pt">Portugués</option><option value="es,pt">Español y portugués</option></select>
+</div>
+<div class="group"><label for="idiomas">Solo para estos idiomas</label><select id="idiomas" data-ui=""><option value="">Todos</option><option value="es">Español</option><option value="en">Inglés</option><option value="pt">Portugués</option><option value="es,pt">Español y portugués</option></select></div>
 
+<details class="more" id="moresend"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>Versiones, prioridad y espera</summary><div><div class="two"><div><label for="version_min">Versión mínima</label><input id="version_min" placeholder="3.2" inputmode="decimal"></div><div><label for="version_max">Versión máxima</label><input id="version_max" inputmode="decimal"></div>
+<div><label for="prioridad">Prioridad</label><input id="prioridad" type="number"></div><div><label for="espera">Espera (0 a 15 s)</label><input id="espera" type="number" min="0" max="15"></div></div></div></details>
 <div class="row"><button type="button" id="savetpl">Guardar como plantilla mía</button><button type="button" id="discard" class="danger">Descartar borrador</button></div></section><section><p><small>Lo que dejes vacío sale en español. Las listas van en el mismo orden.</small></p><div id="trans"></div></section></form></div>
 <div class="toolbar" id="steps"></div>
 </div>
@@ -306,8 +327,8 @@ input[type=color]{width:42px;height:42px;padding:3px;border-radius:50%}
 <label for="token">Token</label><input id="token" type="password" placeholder="github_pat_…" autocomplete="off">
 <label class="check"><input type="checkbox" id="remember" checked><span class="grow" style="color:inherit;font-size:15px">Recordarlo en este teléfono</span></label>
 <button class="pri create" id="publish">Publicar en GitHub</button><div class="row"><a class="btn" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crear token</a><button id="forget">Olvidar token</button></div></section>
-<details class="more"><summary>Versiones anteriores</summary><div><small>Recuperar una no cambia la app hasta que publiques.</small><div class="row"><button id="history">Ver historial</button></div><div id="versions"></div></div></details>
-<details class="more"><summary>Publicar a mano</summary><div><small>Copia, abre GitHub, borra todo, pega y confirma.</small><div class="row"><button id="copy">1. Copiar</button><a class="btn" id="gh" target="_blank" rel="noopener">2. Abrir en GitHub</a><button id="down">Descargar archivo</button></div><textarea id="out" readonly aria-label="Contenido de anuncios.json" style="margin-top:10px;font:12px monospace;min-height:200px"></textarea></div></details>
+<details class="more"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Versiones anteriores</summary><div><small>Recuperar una no cambia la app hasta que publiques.</small><div class="row"><button id="history">Ver historial</button></div><div id="versions"></div></div></details>
+<details class="more"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg>Publicar a mano</summary><div><small>Copia, abre GitHub, borra todo, pega y confirma.</small><div class="row"><button id="copy">1. Copiar</button><a class="btn" id="gh" target="_blank" rel="noopener">2. Abrir en GitHub</a><button id="down">Descargar archivo</button></div><textarea id="out" readonly aria-label="Contenido de anuncios.json" style="margin-top:10px;font:12px monospace;min-height:200px"></textarea></div></details>
 </div>
 
 <div id="t-votes" class="tab" hidden><section><h2>Contar votos</h2><small>Pega el texto de los correos de la encuesta. Se cuentan las líneas «Voto:» y «Comentario:». Nada se envía.</small><textarea id="mails" style="min-height:160px;margin-top:10px" placeholder="Voto: Más temas&#10;Comentario: ..."></textarea><div id="result"></div></section></div>
@@ -317,9 +338,11 @@ input[type=color]{width:42px;height:42px;padding:3px;border-radius:50%}
 const REPO='Victordelaxx33/RecLite', API='https://api.github.com/repos/'+REPO+'/contents/anuncios.json';
 const ICONS={"megafono": ["M4 10 L9 10 L18 5 L18 18 L9 13 L4 13 Z", "M4 10 L9 10 L18 5 L18 18 L9 13 L4 13 Z M7 13.5 L8.5 19.5 L11.5 19.5 L10.2 13.6 M21 9.5 L21 13.5", ""], "estrella": ["M11 3 C12 8 14 10 19 11 C14 12 12 14 11 19 C10 14 8 12 3 11 C8 10 10 8 11 3 Z", "M11 3 C12 8 14 10 19 11 C14 12 12 14 11 19 C10 14 8 12 3 11 C8 10 10 8 11 3 Z M19 16 L19 21 M16.5 18.5 L21.5 18.5", ""], "rayo": ["M13 2.5 L5 13.5 L11 13.5 L10 21.5 L19 10 L13 10 Z", "M13 2.5 L5 13.5 L11 13.5 L10 21.5 L19 10 L13 10 Z", ""], "info": ["O 12 12 9", "O 12 12 9 M12 11 L12 16.5", "O 12 7.8 1.3"], "campana": ["M6 17 L6 10 C6 6.5 8.5 4.5 12 4.5 C15.5 4.5 18 6.5 18 10 L18 17 Z", "M6 17 L6 10 C6 6.5 8.5 4.5 12 4.5 C15.5 4.5 18 6.5 18 10 L18 17 M4 17 L20 17 M10 20.5 C11 21.5 13 21.5 14 20.5 M12 2.5 L12 4.5", ""], "encuesta": ["M5 12 L9 12 L9 20 L5 20 Z M10 4 L14 4 L14 20 L10 20 Z M15 9 L19 9 L19 20 L15 20 Z", "M5 12 L9 12 L9 20 L5 20 Z M10 4 L14 4 L14 20 L10 20 Z M15 9 L19 9 L19 20 L15 20 Z", ""], "juego": ["M7 7 L17 7 C21 7 22.5 18 19.5 18.5 C17.5 19 16.5 15.5 15 15.5 L9 15.5 C7.500 15.5 6.5 19 4.5 18.5 C1.5 18 3 7 7 7 Z", "M7 7 L17 7 C21 7 22.5 18 19.5 18.5 C17.5 19 16.5 15.5 15 15.5 L9 15.5 C7.5 15.5 6.5 19 4.5 18.5 C1.5 18 3 7 7 7 Z M8 9.5 L8 13.5 M6 11.5 L10 11.5", "O 15.5 10.5 1.2 O 17.5 12.8 1.2"], "hoja": ["M5 19 C4 9 10 5 20 4 C20 14 15 20 5 19 Z", "M5 19 C4 9 10 5 20 4 C20 14 15 20 5 19 Z M5 19 L13.5 10.5", ""], "cerrar": ["O 12 13 8", "M8 6.5 C5.5 8 4 10.3 4 13 C4 17.4 7.6 21 12 21 C16.4 21 20 17.4 20 13 C20 10.3 18.5 8 16 6.5 M12 3 L12 12", ""], "descarga": ["M4 15 L20 15 L20 20 L4 20 Z", "M12 3.5 L12 14 M7.5 10 L12 14.5 L16.5 10 M4 15 L4 20 L20 20 L20 15", ""], "regalo": ["M5 11 L19 11 L19 20 L5 20 Z", "M5 11 L19 11 L19 20 L5 20 Z M3.5 7.5 L20.5 7.5 L20.5 11 L3.5 11 Z M12 7.5 L12 20 M12 7.5 C9 7.5 7 6 7.5 4.5 C8.5 2.5 11.5 4 12 7.5 C12.5 4 15.5 2.5 16.5 4.5 C17 6 15 7.5 12 7.5", ""], "cohete": ["M12 3 C16 5.5 17 10 15.5 16 L8.5 16 C7 10 8 5.5 12 3 Z", "M12 3 C16 5.5 17 10 15.5 16 L8.5 16 C7 10 8 5.5 12 3 Z M8.3 12 L5 15 L5 18.5 L8.7 16 M15.7 12 L19 15 L19 18.5 L15.3 16 M12 18.5 L12 21.5", "O 12 9.5 1.8"], "corazon": ["M12 20 C5 15.5 3 12 3 9 C3 6 5.2 4.5 7.5 4.5 C9.5 4.5 11 5.5 12 7.5 C13 5.5 14.5 4.5 16.5 4.5 C18.8 4.5 21 6 21 9 C21 12 19 15.5 12 20 Z", "M12 20 C5 15.5 3 12 3 9 C3 6 5.2 4.5 7.5 4.5 C9.5 4.5 11 5.5 12 7.5 C13 5.5 14.5 4.5 16.5 4.5 C18.8 4.5 21 6 21 9 C21 12 19 15.5 12 20 Z", ""], "alerta": ["M12 3.5 L21.5 20 L2.5 20 Z", "M12 3.5 L21.5 20 L2.5 20 Z M12 9.5 L12 14", "O 12 17 1.2"], "herramienta": ["O 15.5 8.5 5", "M14 3.700 C10.5 4.5 9.5 8 10.7 10.7 L3.8 17.6 C2.8 19 5 21.2 6.4 20.2 L13.3 13.3 C16 14.5 19.5 13.500 20.3 10 L16.8 12 L13 11 L12 7.2 Z", ""], "trofeo": ["M7 4 L17 4 L17 9 C17 12.5 14.8 14.5 12 14.5 C9.2 14.5 7 12.5 7 9 Z", "M7 4 L17 4 L17 9 C17 12.5 14.8 14.5 12 14.5 C9.2 14.5 7 12.5 7 9 Z M7 6 L3.5 6 C3.5 9.5 5 11 7.5 11 M17 6 L20.5 6 C20.5 9.5 19 11 16.5 11 M12 14.5 L12 18 M8 20.5 L16 20.5 M9.5 18 L14.5 18", ""], "camara": ["M3 8 L15 8 L15 17 L3 17 Z", "M3 8 L15 8 L15 17 L3 17 Z M15 11 L21 8 L21 17 L15 14", "O 6.5 11.5 1.3"], "ticket": ["M3 7 L21 7 L21 10 C18.5 10 18.5 14 21 14 L21 17 L3 17 L3 14 C5.5 14 5.5 10 3 10 Z", "M3 7 L21 7 L21 10 C18.5 10 18.5 14 21 14 L21 17 L3 17 L3 14 C5.5 14 5.5 10 3 10 Z M14.5 9 L14.5 10.5 M14.5 13.5 L14.5 15", ""], "escudo": ["M12 3 L19.5 6 L19.5 11.5 C19.5 16.5 16 19.5 12 21 C8 19.5 4.5 16.5 4.5 11.5 L4.5 6 Z", "M12 3 L19.5 6 L19.5 11.5 C19.5 16.5 16 19.5 12 21 C8 19.5 4.5 16.5 4.5 11.5 L4.5 6 Z M8.5 11.8 L11 14.3 L15.8 9.5", ""], "reloj": ["O 12 12 9", "O 12 12 9 M12 7 L12 12 L15.5 14", ""], "bombilla": ["M12 3 C8 3 5.5 6 5.5 9.3 C5.5 12.5 8.5 13.5 9 16.5 L15 16.5 C15.5 13.5 18.5 12.5 18.5 9.3 C18.5 6 16 3 12 3 Z", "M12 3 C8 3 5.5 6 5.5 9.3 C5.5 12.5 8.5 13.5 9 16.5 L15 16.5 C15.5 13.5 18.5 12.5 18.5 9.3 C18.5 6 16 3 12 3 Z M9.5 19 L14.5 19 M10.5 21.2 L13.5 21.2", ""], "fuego": ["M12 3 C13 7 18.5 9 18.5 14.5 C18.5 18.5 15.5 21 12 21 C8.5 21 5.5 18.5 5.5 14.5 C5.5 11.5 7.5 10 8.5 8 C9 10 10 11 11 11 C12.5 9 11 6 12 3 Z", "M12 3 C13 7 18.5 9 18.5 14.5 C18.5 18.5 15.5 21 12 21 C8.5 21 5.5 18.5 5.5 14.5 C5.5 11.5 7.5 10 8.5 8 C9 10 10 11 11 11 C12.5 9 11 6 12 3 Z M12 21 C10 21 9 19.5 9 18 C9 16 11 15 12 13.5 C13 15 15 16 15 18 C15 19.5 14 21 12 21", ""]};
 const $=id=>document.getElementById(id);
+const UI={"heart":"M12 20C5 15.500 3 12 3 9c0-5 7-6 9-1.500C14 3 21 4 21 9c0 3-2 6.500-9 11z","home": "M3 11 12 4l9 7M6 10v10h12V10", "plus": "M12 5v14M5 12h14", "back": "M15 5l-7 7 7 7", "undo": "M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6", "redo": "M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6", "text": "M4 6V4h16v2M12 4v16M9 20h6", "media": "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9h.01", "link": "M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1", "design": "M12 3a9 9 0 1 0 0 18c2 0 2-1 2-2s-1-3 2-3h2c2 0 3-1 3-4a9 9 0 0 0-9-9zM7.5 11h.01M11 7h.01M16 8h.01", "date": "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5", "globe": "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M3 12h18M12 3c3 3 3 15 0 18c-3-3-3-15 0-18", "phone": "M7 3h10v18H7zM11 18h2", "big": "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5", "sun": "M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M5 19l1.500-1.500M17.500 6.500 19 5", "play": "M8 5l11 7-11 7z", "mail": "M3 6h18v12H3zM3 7l9 7 9-7", "download": "M12 4v11M7 11l5 5 5-5M5 20h14", "send": "M21 3 3 10l7 3 3 7z", "music": "M10 18a3 3 0 1 1-2-2.800V5l11-2v12a3 3 0 1 1-2-2.800", "out": "M7 17 17 7M9 7h8v8", "copy": "M9 9h11v11H9zM5 15H4V4h11v1", "close": "M6 6l12 12M18 6 6 18", "check": "M5 12l5 5 9-10", "star": "M12 3l2.700 6 6.300.600-4.800 4.300 1.400 6.300L12 17l-5.600 3.200 1.400-6.300L3 9.600 9.300 9z", "chev": "M9 5l7 7-7 7", "edit": "M4 20h4L19 9l-4-4L4 16zM14 6l4 4", "eye": "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6", "pause": "M8 5v14M16 5v14", "up": "M12 19V5M6 11l6-6 6 6", "down": "M12 5v14M6 13l6 6 6-6", "trash": "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13", "image": "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4", "folder": "M3 6h6l2 2h10v11H3z", "title": "M5 6h14M12 6v13", "msg": "M4 5h16v11H9l-5 4z", "list": "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01", "note": "M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11", "sign": "M3 17c4-8 7-10 7-6s-3 8 0 7 3-4 5-4 0 4 6 2", "theme": "M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18", "shield": "M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z", "grid": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", "window": "M4 4h16v16H4zM4 9h16", "drop": "M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11"};
+function ui(n){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','i');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');const p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',UI[n]);s.append(p);return s}
 const TXT=['nota','firma','titulo','mensaje','etiqueta','boton','boton2','boton3','boton4','omitir_texto','pregunta'],LISTS=['puntos','opciones'];
 const PLAIN=['icono_ver','fondo_ventana','boton_flecha','lista_caja','velo','borde_ventana','borde_imagen','firma_color','icono_tam','titulo_color','etiqueta_estilo','mensaje_alinear','mensaje_caja','imagen_pos','imagen_tam','espaciado','tipo','estilo','repetir','desde','hasta','version_min','version_max','idiomas','imagen','video','enlace','enlace2','enlace3','enlace4','envio','envio_url','color2','cabecera','alineacion','esquinas','titulo_tam','botones_estilo','emoji','animacion_tipo','codigo','cuenta_atras','diseno','icono_forma','puntos_estilo','fondo','mensaje_tam','firma_estilo','firma_pos'];
-const NAMES={nota:'Nota destacada',firma:'Firma',titulo:'Título',mensaje:'Mensaje',etiqueta:'Etiqueta',boton:'Botón principal',boton2:'Segundo botón',boton3:'Tercer botón',boton4:'Cuarto botón',omitir_texto:'Omitir',pregunta:'Pregunta',puntos:'Lista ✓',opciones:'Opciones'};
+const NAMES={nota:'Nota destacada',firma:'Firma',titulo:'Título',mensaje:'Mensaje',etiqueta:'Etiqueta',boton:'Botón principal',boton2:'Segundo botón',boton3:'Tercer botón',boton4:'Cuarto botón',omitir_texto:'Omitir',pregunta:'Pregunta',puntos:'Lista',opciones:'Opciones'};
 const TAGS={es:{novedad:'Novedad',importante:'Importante',encuesta:'Encuesta',cierre:'Aviso de cierre',send:'Enviar respuesta',skip:'Omitir',idea:'Escribe aquí qué te gustaría ver'},en:{novedad:'News',importante:'Important',encuesta:'Survey',cierre:'Closing notice',send:'Send answer',skip:'Skip',idea:'Write what you would like to see'},pt:{novedad:'Novidade',importante:'Importante',encuesta:'Enquete',cierre:'Aviso de encerramento',send:'Enviar resposta',skip:'Pular',idea:'Escreva o que você quer ver'}};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 let items=[],editing=null,icon='',color='',lang='es',loaded=false,dirty=false,sha=null,filter='Todos';
@@ -406,7 +429,7 @@ function fill(a){
   for(const f of LISTS)for(const l of ['es','en','pt'])$(l==='es'?f:f+'_'+l).value=(a[f]||[]).map(v=>get(v,l)).join('\n');
   preview();
 }
-function open_(a,isNew){editing=isNew?null:a;go('t-edit');fill(a);baseline()}
+function open_(a,isNew){editing=isNew?null:a;go('t-edit');fill(a);openFilled();baseline()}
 function warnings(a){
   const w=[],bad=t=>w.push([t,true]),warn=t=>w.push([t]);
   if(!a.titulo||!get(a.titulo,'es'))bad('Falta el título en español.');
@@ -458,9 +481,9 @@ function headerBg(a,c1,c2){
 function buttonFor(a,icon,text,main,onclick){
   const st=a.botones_estilo||'',cls=['pb'];
   if(st==='tonal'||st==='borde'){cls.push(st);if(main)cls.push('main')}else if(!main)cls.push('sec');else if(st==='plano')cls.push('plano');
-  return el('div',{className:cls.join(' '),onclick},el('i',{textContent:icon}),el('span',{textContent:text}),el('em',{textContent:'›'}));
+  return el('div',{className:cls.join(' '),onclick},el('i',{},ui(icon)),el('span',{textContent:text}),el('em',{},ui('chev')));
 }
-const emojiFor=u=>{const l=u.toLowerCase();return ytid(u)?'▶':/^tg:|\/\/t\.me\//.test(l)?'✈':l.startsWith('mailto:')?'✉':/\.apk$|\/releases/.test(l)?'⤓':l.includes('tiktok')?'♪':'↗'};
+const emojiFor=u=>{const l=u.toLowerCase();return ytid(u)?'play':/^tg:|\/\/t\.me\//.test(l)?'send':l.startsWith('mailto:')?'mail':/\.apk$|\/releases/.test(l)?'download':l.includes('tiktok')?'music':'out'};
 function dateLeft(a){const ms=Math.max(0,new Date(a.cuenta_atras)-Date.now()),s=Math.floor(ms/1000);return[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0'))}
 function preview(){
   const a=read(),t=v=>get(v,lang)||get(v,'es'),T=TAGS[lang],[c1,c2]=colors(a);
@@ -491,7 +514,7 @@ function preview(){
   const tags=el('div',{className:'tags'},el('span',{className:'ptag '+(a.etiqueta_estilo||''),textContent:t(a.etiqueta)||T[a.tipo]}));
   if(a.mostrar_fecha!==false)tags.append(el('small',{textContent:a.fecha}));
   const top=el('div',{className:'ptop'},el('div',{className:'halo'},plate),tags);
-  if(a.omitible)top.append(el('div',{className:'x',textContent:'✕',onclick:dismiss}));
+  if(a.omitible)top.append(el('div',{className:'x',onclick:dismiss},ui('close')));
   const title=el('div',{className:'ptit'+(a.titulo_color==='color'?' col':''),textContent:t(a.titulo)||'Tu título'});
   title.style.fontSize=({grande:'29px',enorme:'34px'})[a.titulo_tam]||'25px';
   h.append(top,title);
@@ -503,22 +526,22 @@ function preview(){
   const low=a.imagen_pos==='abajo',pic=()=>{if(/^https:\/\//.test(a.imagen||''))img(a.imagen)};
   if(!low)pic();
   if(a.video){const y=ytid(a.video);if(isTikTok(a.video)&&!a.imagen)b.append(tiktokBox(a.video));else if(y&&!a.imagen)img(`https://img.youtube.com/vi/${y}/mqdefault.jpg`,'video');
-    else b.append(el('div',{style:'margin-top:12px'},buttonFor(a,'▶','Ver video',false,()=>window.open(a.video,'_blank','noopener'))))}
+    else b.append(el('div',{style:'margin-top:12px'},buttonFor(a,'play','Ver video',false,()=>window.open(a.video,'_blank','noopener'))))}
   if(a.mensaje)b.append(el('div',{className:'msg'+(a.mensaje_caja==='si'?' caja':''),textContent:t(a.mensaje),style:(({pequeno:'font-size:14px;',grande:'font-size:18px;'})[a.mensaje_tam]||'')+(a.mensaje_alinear?'text-align:'+(a.mensaje_alinear==='centro'?'center':'left'):'')}));
   if(low)pic();
-  if((a.puntos||[]).length)b.append(el('div',{className:'card'},...a.puntos.map((p,i)=>el('div',{className:'pt'},el('span',{className:'mk',textContent:a.puntos_estilo==='numeros'?i+1:a.puntos_estilo==='estrellas'?'★':'✓'}),el('span',{textContent:t(p)})))));
-  if(a.nota)b.append(el('div',{className:'note'},el('span',{textContent:'💡'}),el('span',{textContent:t(a.nota)})));
+  if((a.puntos||[]).length)b.append(el('div',{className:'card'},...a.puntos.map((p,i)=>el('div',{className:'pt'},el('span',{className:'mk'},a.puntos_estilo==='numeros'?String(i+1):ui(a.puntos_estilo==='estrellas'?'star':'check')),el('span',{textContent:t(p)})))));
+  if(a.nota)b.append(el('div',{className:'note'},svg('bombilla','var(--ac2)',24),el('span',{textContent:t(a.nota)})));
   if(a.cuenta_atras&&new Date(a.cuenta_atras)<=Date.now())b.append(el('div',{className:'cd',style:'display:block'},el('div',{style:'font-weight:800;font-size:17px;padding:8px',textContent:'¡Ya llegó el momento!'})));
   else if(a.cuenta_atras){const v=dateLeft(a);b.append(el('div',{className:'cd'},...['DÍAS','HORAS','MIN','SEG'].map((n,i)=>el('div',{},el('b',{textContent:v[i]}),el('span',{textContent:n})))))}
-  if(a.codigo)b.append(el('div',{className:'coupon',onclick(){navigator.clipboard?.writeText(a.codigo).catch(()=>{});say('Código copiado')}},el('div',{},el('span',{textContent:'TU CÓDIGO'}),el('b',{textContent:a.codigo})),el('i',{textContent:'⧉'})));
+  if(a.codigo)b.append(el('div',{className:'coupon',onclick(){navigator.clipboard?.writeText(a.codigo).catch(()=>{});say('Código copiado')}},el('div',{},el('span',{textContent:'TU CÓDIGO'}),el('b',{textContent:a.codigo})),el('i',{},ui('copy'))));
   if(a.pregunta)b.append(el('div',{className:'q',textContent:t(a.pregunta)}));
-  for(const o of a.opciones||[])b.append(el('div',{className:'opt',onclick(){const was=this.classList.contains('sel');if(!a.multiple)for(const x of b.querySelectorAll('.opt.sel'))x.classList.remove('sel');this.classList.toggle('sel',!was)}},el('i',{textContent:'✓'}),el('span',{textContent:t(o)})));
+  for(const o of a.opciones||[])b.append(el('div',{className:'opt',onclick(){const was=this.classList.contains('sel');if(!a.multiple)for(const x of b.querySelectorAll('.opt.sel'))x.classList.remove('sel');this.classList.toggle('sel',!was)}},el('i',{},ui('check')),el('span',{textContent:t(o)})));
   if(a.comentario)b.append(el('div',{className:'po',textContent:T.idea,style:'color:var(--txt2);min-height:58px'}));
   if(a.firma)b.append(el('div',{className:'sign '+(a.firma_pos||'')+(a.firma_estilo==='texto'?' plain':'')+(a.firma_color==='color'?' col':'')},el('span',{textContent:t(a.firma)})));
 
   const f=$('pfoot');f.replaceChildren();
   const poll=a.tipo==='encuesta'&&((a.opciones||[]).length||a.comentario);
-  if(poll)f.append(buttonFor(a,'✉',T.send,true));
+  if(poll)f.append(buttonFor(a,'mail',T.send,true));
   let first=!poll;
   for(const n of ['','2','3','4']){const u=a['enlace'+n];if(!u||!okLink(u))continue;
     const e=buttonFor(a,emojiFor(u),t(a['boton'+n])||labelFor(u),first,()=>window.open(u,'_blank','noopener'));e.title='Probar: '+u;f.append(e);first=false}
@@ -542,9 +565,9 @@ const changed=()=>{track();preview();store.set('rl_draft',JSON.stringify({a:read
 function replay(){
   const a=read(),box=$('prev');box.className='';void box.offsetWidth;
   if(a.animacion===false)return;box.className=a.animacion_tipo||'subir';
-  const fx=a.efecto,glyph={nieve:'●',corazones:'♥',estrellas:'★'}[fx];
+  const fx=a.efecto,glyph={nieve:'●',corazones:'heart',estrellas:'star'}[fx];
   for(const x of $('phone').querySelectorAll('.conf'))x.remove();
-  if(fx)for(let i=0;i<40;i++){const c=el('i',{className:'conf',textContent:glyph||''});c.style.left=Math.random()*100+'%';c.style.animationDelay=Math.random()*.8+'s';
+  if(fx)for(let i=0;i<40;i++){const c=el('i',{className:'conf',textContent:fx==='nieve'?glyph:''});if(glyph&&fx!=='nieve'){const g=ui(glyph);g.classList.add('fill');g.style.cssText='width:1em;height:1em';c.append(g)};c.style.left=Math.random()*100+'%';c.style.animationDelay=Math.random()*.8+'s';
     if(glyph){c.style.width=c.style.height='auto';c.style.fontStyle='normal';c.style.fontSize=(fx==='nieve'?7:14)+i%4*3+'px';c.style.color={nieve:'#fff',corazones:'#ff6b8a',estrellas:'#ffd45c'}[fx]}
     else c.style.background=[...colors(a),'#ffd45c','#86dca0'][i%4];
     c.onanimationend=()=>c.remove();$('phone').append(c)}
@@ -581,15 +604,15 @@ function render(){
     const [st,cls]=status(a),plate=el('div',{className:'plate'},svg(iconFor(a)));paintVars(plate,a);
     const meta=el('small',{},el('span',{className:'badge '+cls,textContent:st}),el('span',{className:'badge',textContent:TAGS.es[a.tipo]||a.tipo}));
     if(a.omitible===false)meta.append(el('span',{className:'badge warn',textContent:'Bloquea'}));
-    const btn=(textContent,onclick,className='')=>el('button',{type:'button',textContent,onclick,className});
+    const btn=(text,onclick,className='',ic)=>{const b=el('button',{type:'button',onclick,className,title:text},ui(ic));if(!['Subir','Bajar'].includes(text))b.append(text);b.setAttribute('aria-label',text);return b};
     const move=dir=>{const i=order.indexOf(a),j=i+dir;if(j<0||j>=order.length)return;change(()=>{[order[i],order[j]]=[order[j],order[i]];order.forEach((x,k)=>x.prioridad=order.length-k);items=order},'Orden cambiado.')};
     let pic=plate;if(/^https:/.test(a.imagen||'')){pic=el('img',{className:'thumb',src:local.get(a.imagen)||a.imagen,alt:''});pic.onerror=()=>pic.replaceWith(plate)}
     l.append(el('div',{className:'item',style:'border-left-color:'+colorFor(a)},el('div',{className:'it',onclick(){open_(a)}},pic,el('div',{className:'grow'},el('b',{textContent:get(a.titulo,'es')}),meta)),
-      el('div',{className:'row'},btn('Editar',()=>open_(a),'pri'),btn('Ver',()=>{open_(a);setFull(true)}),
-        btn(a.activo===false?'Activar':'Pausar',()=>change(()=>a.activo=a.activo===false,'Listo. Falta publicar.')),
-        btn('Duplicar',()=>open_(Object.assign(JSON.parse(JSON.stringify(a)),{id:newId(),fecha:'',activo:true}),true)),
-        btn('↑',()=>move(-1)),btn('↓',()=>move(1)),
-        btn('Borrar',()=>change(()=>items.splice(items.indexOf(a),1),'Anuncio borrado.'),'danger'))));
+      el('div',{className:'row'},btn('Editar',()=>open_(a),'pri','edit'),btn('Ver',()=>{open_(a);setFull(true)},'','eye'),
+        btn(a.activo===false?'Activar':'Pausar',()=>change(()=>a.activo=a.activo===false,'Listo. Falta publicar.'),'',a.activo===false?'play':'pause'),
+        btn('Duplicar',()=>open_(Object.assign(JSON.parse(JSON.stringify(a)),{id:newId(),fecha:'',activo:true}),true),'','copy'),
+        btn('Subir',()=>move(-1),'','up'),btn('Bajar',()=>move(1),'','down'),
+        btn('Borrar',()=>change(()=>items.splice(items.indexOf(a),1),'Anuncio borrado.'),'danger','trash'))));
   }
   $('out').value=JSON.stringify({anuncios:items},null,2)+'\n';
   $('state').textContent=dirty?'Hay cambios sin publicar':loaded?'Igual que en GitHub':'Sin conexión con GitHub';
@@ -709,7 +732,7 @@ async function health(force){
     if(a.omitible===false)add(a,true,'Bloquea la app: nadie puede cerrarlo.','Permitir omitir',()=>a.omitible=true);
     if(a.hasta&&a.hasta<today())add(a,false,'Ya venció y sigue activo.','Pausar',()=>a.activo=false);
   }
-  box.replaceChildren(...(out.length?out:[el('p',{className:'okline',textContent:loaded?'✓ No encontré problemas.':'Carga los anuncios para revisarlos.'})]));
+  box.replaceChildren(...(out.length?out:[el('p',{className:'okline',textContent:loaded?'No encontré problemas.':'Carga los anuncios para revisarlos.'})]));
 }
 
 /* ---------- votos ---------- */
@@ -732,7 +755,7 @@ function votes(){
 for(const [l,n] of [['en','Inglés'],['pt','Portugués']])for(const f of [...TXT,...LISTS]){
   $('trans').append(el('label',{textContent:n+' · '+NAMES[f],htmlFor:f+'_'+l}),el(f==='mensaje'||LISTS.includes(f)?'textarea':'input',{id:f+'_'+l}));
 }
-for(const v of ['',...Object.keys(ICONS)]){const b=el('button',{type:'button',title:v||'Según el tipo',onclick(){icon=v;changed()}},v?svg(v):'Auto');b.dataset.v=v;b.setAttribute('aria-label',v||'Según el tipo');$('icons').append(b)}
+for(const v of ['',...Object.keys(ICONS)]){const b=el('button',{type:'button',title:v||'Según el tipo',onclick(){icon=v;$('emoji').value='';changed()}},v?svg(v):'Auto');b.dataset.v=v;b.setAttribute('aria-label',v||'Según el tipo');$('icons').append(b)}
 for(const v of ['','#8b7cff','#c76bff','#3ba7ff','#22c9a8','#86dca0','#ffd45c','#ffb020','#ff7a45','#ff5d6c','#ff8fc7']){
   const b=el('button',{type:'button',className:'sw',textContent:v?'':'A',onclick(){color=v;changed()}});b.dataset.v=v;b.style.background=v;b.setAttribute('aria-label',v?'Color '+v:'Color según el tipo');$('colors').insertBefore(b,$('color'))}
 for(const [v,n] of [['es','ES'],['en','EN'],['pt','PT']]){
@@ -753,7 +776,7 @@ for(const [n,c] of Object.entries(ACCENTS)){const b=el('button',{type:'button',c
 accent(ACCENTS[store.get('rl_accent')]?store.get('rl_accent'):'violeta');
 const TEMPLATES={
   'Cuenta atrás':{tipo:'novedad',icono:'regalo',color:'#ffd45c',alineacion:'centro',titulo:{es:'Algo grande llega pronto',en:'Something big is coming',pt:'Algo grande está chegando'},cuenta_atras:'2026-12-31T23:59'},
-  'Código':{tipo:'novedad',emoji:'🎁',confeti:true,titulo:{es:'Tu código',en:'Your code',pt:'Seu código'},codigo:'RECLITE2027'},
+  'Código':{tipo:'novedad',icono:'regalo',confeti:true,titulo:{es:'Tu código',en:'Your code',pt:'Seu código'},codigo:'RECLITE2027'},
   'En blanco':{},
   'Nueva versión':{tipo:'novedad',icono:'cohete',titulo:{es:'Nueva versión disponible',en:'New version available',pt:'Nova versão disponível'},mensaje:{es:'Actualiza para tener las últimas mejoras.',en:'Update to get the latest improvements.',pt:'Atualize para ter as melhorias mais recentes.'},boton:{es:'Descargar',en:'Download',pt:'Baixar'},enlace:'https://github.com/'+REPO+'/releases'},
   'Encuesta':{tipo:'encuesta',titulo:{es:'¿Qué quieres en RecLite?',en:'What do you want in RecLite?',pt:'O que você quer no RecLite?'},opciones:[{es:'Editor de video',en:'Video editor',pt:'Editor de vídeo'},{es:'Más temas',en:'More themes',pt:'Mais temas'}],comentario:true},
@@ -786,18 +809,18 @@ $('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};$('
 $('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');const f=imageFrom(e.dataTransfer.files);if(f)upload(f)};
 addEventListener('paste',e=>{if($('t-edit').hidden)return;const f=imageFrom(e.clipboardData&&e.clipboardData.files);if(f){e.preventDefault();upload(f)}});
 /* ---------- pestanas del editor ---------- */
-const STEPS=[['Aa','Texto'],['🖼','Media'],['🔗','Botones'],['🎨','Diseño'],['📅','Envío'],['🌐','Idiomas']];let step=0;
+const STEPS=[['text','Texto'],['media','Media'],['link','Botones'],['design','Diseño'],['date','Envío'],['globe','Idiomas']];let step=0;
 const panes=[...$('form').querySelectorAll(':scope>section')];
 function showStep(n){step=Math.max(0,Math.min(STEPS.length-1,n));panes.forEach((x,i)=>x.hidden=i!==step);
   [...$('steps').children].forEach((x,i)=>x.setAttribute('aria-pressed',i===step));$('panel').scrollTop=0;store.set('rl_step',String(step));
   requestAnimationFrame(()=>{const s=$('stage');s.scrollTop=step===2?s.scrollHeight:0})}
-STEPS.forEach(([i,n],k)=>$('steps').append(el('button',{type:'button',onclick(){showStep(k)}},el('span',{textContent:i}),n)));
+STEPS.forEach(([i,n],k)=>$('steps').append(el('button',{type:'button',onclick(){showStep(k)}},ui(i),n)));
 function showSub(n){for(const d of document.querySelectorAll('.sub'))d.hidden=d.dataset.s!==n;for(const b of $('subs').children)b.setAttribute('aria-pressed',b.dataset.s===n);store.set('rl_sub',n);drawCopy()}
 $('subs').onclick=e=>{const b=e.target.closest('button');if(b)showSub(b.dataset.s)};
 /* la vista previa se ajusta al ancho; en "telefono" cabe entero en la pantalla */
 function fit(){const s=$('screen'),full=$('t-edit').classList.contains('full'),box=$('stage');if(!box.clientWidth)return;
   s.style.zoom=full?Math.min(1,(box.clientWidth-24)/358,(box.clientHeight-20)/700):Math.min(1,(box.clientWidth-24)/340)*($('t-edit').classList.contains('big')?1:.86)}
-function setFull(on){$('t-edit').classList.toggle('full',on);$('fullbtn').setAttribute('aria-pressed',on);$('fullbtn').textContent=on?'Cerrar':'Teléfono';fit();if(on)replay()}
+function setFull(on){$('t-edit').classList.toggle('full',on);$('fullbtn').setAttribute('aria-pressed',on);$('fullbtn').lastChild.textContent=on?'Cerrar':'Teléfono';fit();if(on)replay()}
 $('fullbtn').onclick=()=>setFull(!$('t-edit').classList.contains('full'));
 $('bigbtn').onclick=()=>{const on=$('t-edit').classList.toggle('big');$('bigbtn').setAttribute('aria-pressed',on);fit()};
 $('warnbtn').onclick=()=>$('warns').hidden=!$('warns').hidden;
@@ -808,6 +831,7 @@ const viewport=()=>{const v=window.visualViewport,h=v?v.height:innerHeight;docum
 const selects=[...$('form').querySelectorAll('select')];
 for(const s of selects){s.hidden=true;s.after(el('div',{className:'opts '+(s.dataset.ui||''),role:'group'}))}
 function syncUI(a){
+  if(typeof boxes!=='undefined')syncMore();
   for(const s of selects){const box=s.nextElementSibling,ui=s.dataset.ui;
     if(box.childElementCount!==s.options.length)box.replaceChildren(...[...s.options].map(o=>{const b=el('button',{type:'button',title:o.text,onclick(){s.value=o.value;changed();if(['animacion_tipo','efecto'].includes(s.id))replay()}});
       b.dataset.v=o.value;b.setAttribute('aria-label',o.text);
@@ -821,22 +845,24 @@ function syncUI(a){
 function drawCopy(){$('copylook').replaceChildren(...(items.length?items.slice(0,12).map(x=>el('button',{type:'button',textContent:get(x.titulo,'es').slice(0,28),onclick(){const p={};for(const k of LOOK_KEYS)if(x[k]!==undefined)p[k]=x[k];applyLook(p);say('Diseño copiado.')}})):[el('small',{textContent:'Cuando tengas anuncios guardados, aparecen aquí.'})]))}
 for(const b of document.querySelectorAll('[data-paste]'))b.onclick=async()=>{const i=$(b.dataset.paste);try{const t=(await navigator.clipboard.readText()).trim();if(!t)return say('No hay nada copiado.');i.value=(t.match(/https?:\/\/\S+/)||[t])[0];i.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){i.focus();say('Mantén pulsado el cuadro y elige Pegar.')}};
 $('gifpick').onclick=()=>$('giffile').click();$('giffile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)upload(f)};
+panes.forEach((p,k)=>{if(k<STEPS.length-1)p.append(el('button',{type:'button',className:'next',onclick(){showStep(k+1)}},'Siguiente: '+STEPS[k+1][1],ui('chev')))});
+const boxes=[...document.querySelectorAll('.btnbox')];let shownBtns=1;
+function syncMore(){const used=boxes.reduce((m,b,i)=>[...b.querySelectorAll('input')].some(x=>x.value)?i+1:m,1),n=Math.max(used,shownBtns);boxes.forEach((b,i)=>b.hidden=i>=n);$('addbtn').hidden=n>=boxes.length}
+$('addbtn').onclick=()=>{shownBtns=boxes.filter(b=>!b.hidden).length+1;syncMore()};
+function openFilled(){shownBtns=1;if(['puntos','nota','etiqueta','omitir_texto'].some(f=>$(f).value))$('moretext').open=true;if($('version_min').value||$('version_max').value)$('moresend').open=true}
 showStep(+store.get('rl_step')||0);showSub(store.get('rl_sub')||'Listos');viewport();
 $('ptheme').onclick=()=>{const on=$('screen').classList.toggle('light');$('ptheme').setAttribute('aria-pressed',on);preview()};
 $('create').onclick=()=>{showStep(0);open_({},true);changed()};
 $('savepub').onclick=async()=>{if(!$('save').onclick())return;if(!$('token').value.trim()){go('t-pub');return say('Guardado. Pega tu token para publicar.')}await publish()};
 $('publishhome').onclick=()=>{if(!$('token').value.trim()){go('t-pub');return say('Pega tu token para publicar.')}publish()};
-/* emojis en el ultimo campo de texto usado */
-let field=$('mensaje');$('form').addEventListener('focusin',e=>{if(e.target.matches('textarea,input:not([type]),input[type=text]'))field=e.target});
-for(const x of ['🎉','🔥','🚀','⭐','🎁','❤️','📢','⚠️','✅','📱'])$('emojis').append(el('button',{type:'button',textContent:x,onclick(){field.setRangeText(x,field.selectionStart??field.value.length,field.selectionEnd??field.value.length,'end');changed()}}));
 /* fechas rapidas */
 const day=n=>{const d=new Date(Date.now()+n*864e5);return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
 for(const [n,f,t] of [['Solo hoy',0,0],['7 días',0,6],['30 días',0,29],['Desde mañana',1,null],['Sin fechas',null,null]])
   $('quickdates').append(el('button',{type:'button',textContent:n,onclick(){$('desde').value=f===null?'':day(f);$('hasta').value=t===null?'':day(t);changed()}}));
 /* plantillas propias */
 const mine=()=>{try{return JSON.parse(store.get('rl_tpl'))||[]}catch(e){return[]}};
-function drawMine(){$('mine').replaceChildren(...mine().flatMap((t,i)=>[el('button',{type:'button',textContent:'★ '+t.name,onclick(){open_(Object.assign({},t.a),true);showStep(0);changed()}}),
-  el('button',{type:'button',textContent:'✕',title:'Borrar plantilla '+t.name,onclick(){if(!confirm('¿Borrar la plantilla «'+t.name+'»?'))return;const m=mine();m.splice(i,1);store.set('rl_tpl',JSON.stringify(m));drawMine()}})]))}
+function drawMine(){$('mine').replaceChildren(...mine().flatMap((t,i)=>[el('button',{type:'button',onclick(){showStep(0);open_(Object.assign({},t.a),true);changed()}},ui('star'),t.name),
+  el('button',{type:'button',title:'Borrar plantilla '+t.name,onclick(){if(!confirm('¿Borrar la plantilla «'+t.name+'»?'))return;const m=mine();m.splice(i,1);store.set('rl_tpl',JSON.stringify(m));drawMine()}},ui('close'))]))}
 $('savetpl').onclick=()=>{const name=(prompt('Nombre de la plantilla:')||'').trim();if(!name)return;const a=read();delete a.id;delete a.fecha;
   store.set('rl_tpl',JSON.stringify([...mine(),{name,a}]));drawMine();say('Plantilla guardada. La verás en Inicio.')};
 drawMine();
