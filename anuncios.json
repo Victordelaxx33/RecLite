@@ -1,6 +1,34 @@
 {
   "anuncios": [
     {
+      "id": "amy7xu5h2rb5",
+      "activo": true,
+      "fecha": "28/12/2026",
+      "prioridad": 1,
+      "omitible": true,
+      "animacion": true,
+      "velo": "suave",
+      "mensaje_caja": "si",
+      "espaciado": "compacto",
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/img-my5ybahx.webp",
+      "alineacion": "centro",
+      "diseno": "liso",
+      "puntos_estilo": "estrellas",
+      "mensaje_tam": "pequeno",
+      "icono": "megafono",
+      "color": "#ff8fc7",
+      "firma": "Hola",
+      "titulo": {
+        "es": "Mira el video",
+        "en": "Watch the video",
+        "pt": "Veja o vídeo"
+      },
+      "mensaje": "Jdjdjdjd"
+    },
+    {
       "id": "amy6d3fr22lc",
       "activo": true,
       "fecha": "27/12/2026",
