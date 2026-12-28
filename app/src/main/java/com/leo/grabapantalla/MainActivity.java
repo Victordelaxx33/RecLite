@@ -4772,7 +4772,11 @@ public class MainActivity extends Activity {
     FrameLayout tutIll(int box, int heroDp, int icType, boolean recBtn) {
         FrameLayout ill = new FrameLayout(this);
         View hero;
-        if (recBtn) {
+        if (!recBtn && icType == IconView.LOGO) {   // el mismo logo de arriba de la pantalla principal
+            ill.addView(new Wave(this, Theme.PRI, heroDp / (float) box), new FrameLayout.LayoutParams(dp(box), dp(box), Gravity.CENTER));
+            hero = new IconView(this, IconView.LOGO, 0);
+            ill.addView(hero, new FrameLayout.LayoutParams(dp(heroDp), dp(heroDp), Gravity.CENTER));
+        } else if (recBtn) {
             hero = new RecButton(this);
             ill.addView(hero, new FrameLayout.LayoutParams(dp(heroDp), dp(heroDp), Gravity.CENTER));
         } else {   // el botón de grabar ya trae su propia onda
@@ -4833,7 +4837,7 @@ public class MainActivity extends Activity {
         l.setGravity(Gravity.CENTER);
         l.setPadding(dp(24), dp(4), dp(24), dp(12));
         if (i == 0) {
-            l.addView(tutIll(150, 76, IconView.ANNOUNCE, false));
+            l.addView(tutIll(150, 76, IconView.LOGO, false));
             tutText(l, "Primero, los permisos", "Son obligatorios: sin todos los permisos no se puede grabar. Acéptalos de una vez.");
             tutPermList = column();
             l.addView(tutPermList, lp(MATCH, WRAP, 16));

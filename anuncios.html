@@ -97,6 +97,10 @@ nav button[aria-selected=true]{background:linear-gradient(135deg,var(--pri2),var
 .x{width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--txt) 11%,transparent);display:flex;align-items:center;justify-content:center;align-self:flex-start;flex:none;font-size:14px;cursor:pointer}
 .ptit{font-size:25px;font-weight:800;margin-top:14px;line-height:1.18;letter-spacing:-.01em;overflow-wrap:anywhere}
 .center .ptop{flex-direction:column;gap:10px}.center .ptop .x{position:absolute;right:20px;top:22px}.center .ptop .tags,.center .ptit,.center .msg{text-align:center}
+#phead.card{margin:10px 10px 0;padding:2px 14px 16px;border-radius:24px;border:1px solid color-mix(in srgb,var(--ac) 22%,transparent)}#pbody.incard{padding-left:24px;padding-right:24px}.center #phead.card .ptop .x{right:14px;top:14px}
+.ig .halo .plate{width:72px;height:72px}.ic .halo .plate{width:44px;height:44px}.ptit.col{color:var(--ink)}.ptag.solida{background:var(--ac);color:var(--on)}.ptag.borde{background:none;border:1px solid var(--ac)}.ptag.texto{background:none;padding:2px 0}
+#pbody .msg.caja{background:var(--s2);border-radius:20px;padding:12px 14px}#pbody img.tg{max-height:300px}#pbody img.tc{max-height:140px}
+[data-esp=compacto] .ptit,[data-esp=compacto] #pbody>*{margin-top:8px!important}[data-esp=amplio] .ptit,[data-esp=amplio] #pbody>*{margin-top:20px!important}
 #pbody{padding:2px 20px 6px;overflow-wrap:anywhere}
 #pbody .msg{white-space:pre-line;margin-top:12px;font-size:16px;line-height:1.55;color:color-mix(in srgb,var(--txt) 65%,var(--txt2))}
 #pbody img{max-width:100%;max-height:220px;border-radius:18px;display:block;margin:12px auto 0}
@@ -222,8 +226,16 @@ nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;font
 <div><label for="omitir_texto">Texto de «Omitir»</label><input id="omitir_texto"></div>
 <div><label for="emoji">Emoji en vez de ícono</label><input id="emoji" maxlength="8" placeholder="🎉"></div>
 <div><label for="diseno">Dibujo de la cabecera</label><select id="diseno"><option value="">Burbujas</option><option value="aura">Aura</option><option value="ondas">Ondas</option><option value="puntos">Puntos</option><option value="rayas">Rayas</option><option value="destellos">Destellos</option><option value="liso">Liso</option></select></div>
-<div><label for="fondo">Intensidad del fondo</label><select id="fondo"><option value="">Fundido</option><option value="normal">Normal (clásico)</option><option value="suave">Suave</option><option value="completo">En todo el anuncio</option></select></div>
+<div><label for="fondo">Intensidad del fondo</label><select id="fondo"><option value="">Tarjeta</option><option value="normal">Clásico (como antes)</option><option value="fundido">Fundido</option><option value="suave">Tarjeta suave</option><option value="completo">En todo el anuncio</option></select></div>
 <div><label for="mensaje_tam">Tamaño del mensaje</label><select id="mensaje_tam"><option value="">Normal</option><option value="pequeno">Pequeño</option><option value="grande">Grande</option></select></div>
+<div><label for="icono_tam">Tamaño del ícono</label><select id="icono_tam"><option value="">Normal</option><option value="chico">Pequeño</option><option value="grande">Grande</option></select></div>
+<div><label for="titulo_color">Color del título</label><select id="titulo_color"><option value="">Normal</option><option value="color">Del anuncio</option></select></div>
+<div><label for="etiqueta_estilo">Estilo de la etiqueta</label><select id="etiqueta_estilo"><option value="">Suave</option><option value="solida">Rellena</option><option value="borde">Borde</option><option value="texto">Solo texto</option></select></div>
+<div><label for="mensaje_alinear">Alinear el mensaje</label><select id="mensaje_alinear"><option value="">Igual que el anuncio</option><option value="izquierda">Izquierda</option><option value="centro">Centrado</option></select></div>
+<div><label for="mensaje_caja">Mensaje en una tarjeta</label><select id="mensaje_caja"><option value="">No</option><option value="si">Sí</option></select></div>
+<div><label for="imagen_pos">Posición de la imagen</label><select id="imagen_pos"><option value="">Antes del mensaje</option><option value="abajo">Después del mensaje</option></select></div>
+<div><label for="imagen_tam">Tamaño de la imagen</label><select id="imagen_tam"><option value="">Normal</option><option value="chica">Pequeña</option><option value="grande">Grande</option></select></div>
+<div><label for="espaciado">Espaciado</label><select id="espaciado"><option value="">Normal</option><option value="compacto">Compacto</option><option value="amplio">Amplio</option></select></div>
 <div><label for="firma_estilo">Estilo de la firma</label><select id="firma_estilo"><option value="">Píldora</option><option value="texto">Solo texto</option></select></div>
 <div><label for="firma_pos">Posición de la firma</label><select id="firma_pos"><option value="">Centro</option><option value="izquierda">Izquierda</option><option value="derecha">Derecha</option></select></div>
 <div><label for="icono_forma">Forma del ícono</label><select id="icono_forma"><option value="">Cuadro redondeado</option><option value="circulo">Círculo</option><option value="anillo">Anillo</option></select></div>
@@ -321,7 +333,7 @@ const REPO='Victordelaxx33/RecLite', API='https://api.github.com/repos/'+REPO+'/
 const ICONS={"megafono": ["M4 10 L9 10 L18 5 L18 18 L9 13 L4 13 Z", "M4 10 L9 10 L18 5 L18 18 L9 13 L4 13 Z M7 13.5 L8.5 19.5 L11.5 19.5 L10.2 13.6 M21 9.5 L21 13.5", ""], "estrella": ["M11 3 C12 8 14 10 19 11 C14 12 12 14 11 19 C10 14 8 12 3 11 C8 10 10 8 11 3 Z", "M11 3 C12 8 14 10 19 11 C14 12 12 14 11 19 C10 14 8 12 3 11 C8 10 10 8 11 3 Z M19 16 L19 21 M16.5 18.5 L21.5 18.5", ""], "rayo": ["M13 2.5 L5 13.5 L11 13.5 L10 21.5 L19 10 L13 10 Z", "M13 2.5 L5 13.5 L11 13.5 L10 21.5 L19 10 L13 10 Z", ""], "info": ["O 12 12 9", "O 12 12 9 M12 11 L12 16.5", "O 12 7.8 1.3"], "campana": ["M6 17 L6 10 C6 6.5 8.5 4.5 12 4.5 C15.5 4.5 18 6.5 18 10 L18 17 Z", "M6 17 L6 10 C6 6.5 8.5 4.5 12 4.5 C15.5 4.5 18 6.5 18 10 L18 17 M4 17 L20 17 M10 20.5 C11 21.5 13 21.5 14 20.5 M12 2.5 L12 4.5", ""], "encuesta": ["M5 12 L9 12 L9 20 L5 20 Z M10 4 L14 4 L14 20 L10 20 Z M15 9 L19 9 L19 20 L15 20 Z", "M5 12 L9 12 L9 20 L5 20 Z M10 4 L14 4 L14 20 L10 20 Z M15 9 L19 9 L19 20 L15 20 Z", ""], "juego": ["M7 7 L17 7 C21 7 22.5 18 19.5 18.5 C17.5 19 16.5 15.5 15 15.5 L9 15.5 C7.500 15.5 6.5 19 4.5 18.5 C1.5 18 3 7 7 7 Z", "M7 7 L17 7 C21 7 22.5 18 19.5 18.5 C17.5 19 16.5 15.5 15 15.5 L9 15.5 C7.5 15.5 6.5 19 4.5 18.5 C1.5 18 3 7 7 7 Z M8 9.5 L8 13.5 M6 11.5 L10 11.5", "O 15.5 10.5 1.2 O 17.5 12.8 1.2"], "hoja": ["M5 19 C4 9 10 5 20 4 C20 14 15 20 5 19 Z", "M5 19 C4 9 10 5 20 4 C20 14 15 20 5 19 Z M5 19 L13.5 10.5", ""], "cerrar": ["O 12 13 8", "M8 6.5 C5.5 8 4 10.3 4 13 C4 17.4 7.6 21 12 21 C16.4 21 20 17.4 20 13 C20 10.3 18.5 8 16 6.5 M12 3 L12 12", ""], "descarga": ["M4 15 L20 15 L20 20 L4 20 Z", "M12 3.5 L12 14 M7.5 10 L12 14.5 L16.5 10 M4 15 L4 20 L20 20 L20 15", ""], "regalo": ["M5 11 L19 11 L19 20 L5 20 Z", "M5 11 L19 11 L19 20 L5 20 Z M3.5 7.5 L20.5 7.5 L20.5 11 L3.5 11 Z M12 7.5 L12 20 M12 7.5 C9 7.5 7 6 7.5 4.5 C8.5 2.5 11.5 4 12 7.5 C12.5 4 15.5 2.5 16.5 4.5 C17 6 15 7.5 12 7.5", ""], "cohete": ["M12 3 C16 5.5 17 10 15.5 16 L8.5 16 C7 10 8 5.5 12 3 Z", "M12 3 C16 5.5 17 10 15.5 16 L8.5 16 C7 10 8 5.5 12 3 Z M8.3 12 L5 15 L5 18.5 L8.7 16 M15.7 12 L19 15 L19 18.5 L15.3 16 M12 18.5 L12 21.5", "O 12 9.5 1.8"], "corazon": ["M12 20 C5 15.5 3 12 3 9 C3 6 5.2 4.5 7.5 4.5 C9.5 4.5 11 5.5 12 7.5 C13 5.5 14.5 4.5 16.5 4.5 C18.8 4.5 21 6 21 9 C21 12 19 15.5 12 20 Z", "M12 20 C5 15.5 3 12 3 9 C3 6 5.2 4.5 7.5 4.5 C9.5 4.5 11 5.5 12 7.5 C13 5.5 14.5 4.5 16.5 4.5 C18.8 4.5 21 6 21 9 C21 12 19 15.5 12 20 Z", ""], "alerta": ["M12 3.5 L21.5 20 L2.5 20 Z", "M12 3.5 L21.5 20 L2.5 20 Z M12 9.5 L12 14", "O 12 17 1.2"], "herramienta": ["O 15.5 8.5 5", "M14 3.700 C10.5 4.5 9.5 8 10.7 10.7 L3.8 17.6 C2.8 19 5 21.2 6.4 20.2 L13.3 13.3 C16 14.5 19.5 13.500 20.3 10 L16.8 12 L13 11 L12 7.2 Z", ""], "trofeo": ["M7 4 L17 4 L17 9 C17 12.5 14.8 14.5 12 14.5 C9.2 14.5 7 12.5 7 9 Z", "M7 4 L17 4 L17 9 C17 12.5 14.8 14.5 12 14.5 C9.2 14.5 7 12.5 7 9 Z M7 6 L3.5 6 C3.5 9.5 5 11 7.5 11 M17 6 L20.5 6 C20.5 9.5 19 11 16.5 11 M12 14.5 L12 18 M8 20.5 L16 20.5 M9.5 18 L14.5 18", ""], "camara": ["M3 8 L15 8 L15 17 L3 17 Z", "M3 8 L15 8 L15 17 L3 17 Z M15 11 L21 8 L21 17 L15 14", "O 6.5 11.5 1.3"], "ticket": ["M3 7 L21 7 L21 10 C18.5 10 18.5 14 21 14 L21 17 L3 17 L3 14 C5.5 14 5.5 10 3 10 Z", "M3 7 L21 7 L21 10 C18.5 10 18.5 14 21 14 L21 17 L3 17 L3 14 C5.5 14 5.5 10 3 10 Z M14.5 9 L14.5 10.5 M14.5 13.5 L14.5 15", ""], "escudo": ["M12 3 L19.5 6 L19.5 11.5 C19.5 16.5 16 19.5 12 21 C8 19.5 4.5 16.5 4.5 11.5 L4.5 6 Z", "M12 3 L19.5 6 L19.5 11.5 C19.5 16.5 16 19.5 12 21 C8 19.5 4.5 16.5 4.5 11.5 L4.5 6 Z M8.5 11.8 L11 14.3 L15.8 9.5", ""], "reloj": ["O 12 12 9", "O 12 12 9 M12 7 L12 12 L15.5 14", ""], "bombilla": ["M12 3 C8 3 5.5 6 5.5 9.3 C5.5 12.5 8.5 13.5 9 16.5 L15 16.5 C15.5 13.5 18.5 12.5 18.5 9.3 C18.5 6 16 3 12 3 Z", "M12 3 C8 3 5.5 6 5.5 9.3 C5.5 12.5 8.5 13.5 9 16.5 L15 16.5 C15.5 13.5 18.5 12.5 18.5 9.3 C18.5 6 16 3 12 3 Z M9.5 19 L14.5 19 M10.5 21.2 L13.5 21.2", ""], "fuego": ["M12 3 C13 7 18.5 9 18.5 14.5 C18.5 18.5 15.5 21 12 21 C8.5 21 5.5 18.5 5.5 14.5 C5.5 11.5 7.5 10 8.5 8 C9 10 10 11 11 11 C12.5 9 11 6 12 3 Z", "M12 3 C13 7 18.5 9 18.5 14.5 C18.5 18.5 15.5 21 12 21 C8.5 21 5.5 18.5 5.5 14.5 C5.5 11.5 7.5 10 8.5 8 C9 10 10 11 11 11 C12.5 9 11 6 12 3 Z M12 21 C10 21 9 19.5 9 18 C9 16 11 15 12 13.5 C13 15 15 16 15 18 C15 19.5 14 21 12 21", ""]};
 const $=id=>document.getElementById(id);
 const TXT=['nota','firma','titulo','mensaje','etiqueta','boton','boton2','boton3','boton4','omitir_texto','pregunta'],LISTS=['puntos','opciones'];
-const PLAIN=['tipo','estilo','repetir','desde','hasta','version_min','version_max','idiomas','imagen','video','enlace','enlace2','enlace3','enlace4','envio','envio_url','color2','cabecera','alineacion','esquinas','titulo_tam','botones_estilo','emoji','animacion_tipo','codigo','cuenta_atras','diseno','icono_forma','puntos_estilo','fondo','mensaje_tam','firma_estilo','firma_pos'];
+const PLAIN=['icono_tam','titulo_color','etiqueta_estilo','mensaje_alinear','mensaje_caja','imagen_pos','imagen_tam','espaciado','tipo','estilo','repetir','desde','hasta','version_min','version_max','idiomas','imagen','video','enlace','enlace2','enlace3','enlace4','envio','envio_url','color2','cabecera','alineacion','esquinas','titulo_tam','botones_estilo','emoji','animacion_tipo','codigo','cuenta_atras','diseno','icono_forma','puntos_estilo','fondo','mensaje_tam','firma_estilo','firma_pos'];
 const NAMES={nota:'Nota destacada',firma:'Firma',titulo:'Título',mensaje:'Mensaje',etiqueta:'Etiqueta',boton:'Botón principal',boton2:'Segundo botón',boton3:'Tercer botón',boton4:'Cuarto botón',omitir_texto:'Omitir',pregunta:'Pregunta',puntos:'Lista ✓',opciones:'Opciones'};
 const TAGS={es:{novedad:'Novedad',importante:'Importante',encuesta:'Encuesta',cierre:'Aviso de cierre',send:'Enviar respuesta',skip:'Omitir',idea:'Escribe aquí qué te gustaría ver'},en:{novedad:'News',importante:'Important',encuesta:'Survey',cierre:'Closing notice',send:'Send answer',skip:'Skip',idea:'Write what you would like to see'},pt:{novedad:'Novidade',importante:'Importante',encuesta:'Enquete',cierre:'Aviso de encerramento',send:'Enviar resposta',skip:'Pular',idea:'Escreva o que você quer ver'}};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
@@ -434,11 +446,11 @@ function headerArt(d,c1,c2,W,k){
 }
 function headerBg(a,c1,c2){
   if(a.cabecera==='sin')return '';
-  const solid=a.cabecera==='solido',classic=a.fondo==='normal',soft=a.fondo==='suave';
+  const solid=a.cabecera==='solido',classic=a.fondo==='normal',soft=a.fondo==='suave',card=!a.fondo||soft;
   const tint=p=>`color-mix(in srgb,${c1} calc(${p}%*var(--k)),var(--s1))`;
-  const top=tint(solid?(soft?18:36):classic?42:soft?13:30);
-  const bottom=solid?top:classic?`color-mix(in srgb,${c2} calc(10%*var(--k)),var(--s1))`:'var(--s1)';
-  return headerArt(a.diseno||'',c1,c2,Math.round($('phead').clientWidth||320),soft?.55:1)+`linear-gradient(${classic?155:180}deg,${top},${bottom})`;
+  const top=tint(solid?(soft?18:36):classic?42:soft?14:card?34:30);
+  const bottom=solid?top:classic?`color-mix(in srgb,${c2} calc(10%*var(--k)),var(--s1))`:card?`color-mix(in srgb,${c2} calc(${soft?8:17}%*var(--k)),var(--s1))`:'var(--s1)';
+  return headerArt(a.diseno||'',c1,c2,Math.round($('phead').clientWidth||320),soft?.55:1)+`linear-gradient(${classic||card?155:180}deg,${top},${bottom})`;
 }
 function buttonFor(a,icon,text,main,onclick){
   const st=a.botones_estilo||'',cls=['pb'];
@@ -457,7 +469,7 @@ function preview(){
   for(const b of $('colors').querySelectorAll('.sw'))b.setAttribute('aria-pressed',b.dataset.v===color);
   $('color').value=c1;
   const ph=$('phone'),r=({rectas:4,suaves:16})[a.esquinas]??32;
-  ph.className='phone '+a.estilo+(a.alineacion==='centro'?' center':'')+(a.icono_forma?' '+a.icono_forma:'')+(a.multiple?' multi':'');
+  ph.className='phone '+a.estilo+(a.alineacion==='centro'?' center':'')+(a.icono_forma?' '+a.icono_forma:'')+(a.multiple?' multi':'')+(a.icono_tam==='grande'?' ig':a.icono_tam==='chico'?' ic':'');
   paintVars(ph,a);
   ph.style.setProperty('--br',(({rectas:4,suaves:11})[a.esquinas]??20)+'px');
   ph.style.setProperty('--ink',$('screen').classList.contains('light')?mixHex(c1,'#000000',.45):mixHex(c1,'#ffffff',.30));
@@ -465,25 +477,29 @@ function preview(){
 
   const dismiss=()=>{$('prev').hidden=true;$('phone').append(el('button',{type:'button',className:'closed',textContent:'Ver otra vez',onclick(){this.remove();$('prev').hidden=false;replay()}}))};
   const h=$('phead');h.replaceChildren();
+  const card=a.cabecera!=='sin'&&(!a.fondo||a.fondo==='suave');h.classList.toggle('card',card);$('pbody').classList.toggle('incard',card);
+  $('phone').dataset.esp=a.espaciado||'';
   const whole=a.fondo==='completo',art=headerBg(a,c1,c2);h.style.background=whole?'':art;$('prev').style.background=whole?art:'';
   if(a.estilo==='hoja')h.append(el('div',{className:'grip'}));
   const plate=el('div',{className:'plate'},a.emoji?el('span',{textContent:a.emoji,style:'font-size:24px'}):svg(iconFor(a),'',34));
-  const tags=el('div',{className:'tags'},el('span',{className:'ptag',textContent:t(a.etiqueta)||T[a.tipo]}));
+  const tags=el('div',{className:'tags'},el('span',{className:'ptag '+(a.etiqueta_estilo||''),textContent:t(a.etiqueta)||T[a.tipo]}));
   if(a.mostrar_fecha!==false)tags.append(el('small',{textContent:a.fecha}));
   const top=el('div',{className:'ptop'},el('div',{className:'halo'},plate),tags);
   if(a.omitible)top.append(el('div',{className:'x',textContent:'✕',onclick:dismiss}));
-  const title=el('div',{className:'ptit',textContent:t(a.titulo)||'Tu título'});
+  const title=el('div',{className:'ptit'+(a.titulo_color==='color'?' col':''),textContent:t(a.titulo)||'Tu título'});
   title.style.fontSize=({grande:'29px',enorme:'34px'})[a.titulo_tam]||'25px';
   h.append(top,title);
 
   const b=$('pbody');b.replaceChildren();
-  const img=(src,cls)=>{const i=el('img',{src:local.get(src)||src,alt:''}),box=el('div',{className:cls||''},i);
-    i.onload=()=>{i.style.width=`min(100%,${220*i.naturalWidth/i.naturalHeight}px)`};
+  const img=(src,cls)=>{const i=el('img',{src:local.get(src)||src,alt:'',className:({grande:'tg',chica:'tc'})[a.imagen_tam]||''}),box=el('div',{className:cls||''},i);
+    i.onload=()=>{i.style.width=`min(100%,${({grande:300,chica:140}[a.imagen_tam]||220)*i.naturalWidth/i.naturalHeight}px)`};
     i.onerror=()=>{box.className='imgerr';box.textContent='Error: no se pudo cargar la imagen. Revisa el enlace o súbela otra vez.'};b.append(box)};
-  if(/^https:\/\//.test(a.imagen||''))img(a.imagen);
+  const low=a.imagen_pos==='abajo',pic=()=>{if(/^https:\/\//.test(a.imagen||''))img(a.imagen)};
+  if(!low)pic();
   if(a.video){const y=ytid(a.video);if(y&&!a.imagen)img(`https://img.youtube.com/vi/${y}/mqdefault.jpg`,'video');
     else b.append(el('div',{style:'margin-top:12px'},buttonFor(a,'▶','Ver video',false,()=>window.open(a.video,'_blank','noopener'))))}
-  if(a.mensaje)b.append(el('div',{className:'msg',textContent:t(a.mensaje),style:({pequeno:'font-size:14px',grande:'font-size:18px'})[a.mensaje_tam]||''}));
+  if(a.mensaje)b.append(el('div',{className:'msg'+(a.mensaje_caja==='si'?' caja':''),textContent:t(a.mensaje),style:(({pequeno:'font-size:14px;',grande:'font-size:18px;'})[a.mensaje_tam]||'')+(a.mensaje_alinear?'text-align:'+(a.mensaje_alinear==='centro'?'center':'left'):'')}));
+  if(low)pic();
   if((a.puntos||[]).length)b.append(el('div',{className:'card'},...a.puntos.map((p,i)=>el('div',{className:'pt'},el('span',{className:'mk',textContent:a.puntos_estilo==='numeros'?i+1:a.puntos_estilo==='estrellas'?'★':'✓'}),el('span',{textContent:t(p)})))));
   if(a.nota)b.append(el('div',{className:'note'},el('span',{textContent:'💡'}),el('span',{textContent:t(a.nota)})));
   if(a.cuenta_atras&&new Date(a.cuenta_atras)<=Date.now())b.append(el('div',{className:'cd',style:'display:block'},el('div',{style:'font-weight:800;font-size:17px;padding:8px',textContent:'¡Ya llegó el momento!'})));
@@ -717,12 +733,12 @@ const PRESETS={Original:{},Aurora:{color:'#22c9a8',color2:'#8b7cff',diseno:'onda
   Fiesta:{color:'#ff8fc7',color2:'#ffd45c',alineacion:'centro',titulo_tam:'grande',animacion_tipo:'rebote',efecto:'confeti',confeti:true,icono_forma:'circulo'},
   Océano:{color:'#3ba7ff',color2:'#22c9a8',botones_estilo:'tonal',diseno:'ondas',icono_forma:'circulo'},Fuego:{color:'#ff7a45',color2:'#ff5d6c',titulo_tam:'grande',animacion_tipo:'zoom',diseno:'rayas'},
   Oro:{color:'#ffd45c',color2:'#ffb020',diseno:'puntos',puntos_estilo:'estrellas',alineacion:'centro'},Cielo:{color:'#3ba7ff',color2:'#22c9a8',fondo:'completo',diseno:'destellos'},Calma:{color:'#8b7cff',fondo:'suave',diseno:'aura',botones_estilo:'tonal'},Sobrio:{color:'#a7a1bd',color2:'#a7a1bd',diseno:'liso',botones_estilo:'plano',esquinas:'suaves',puntos_estilo:'numeros'}};
-const LOOK_KEYS=['color','color2','botones_estilo','esquinas','alineacion','titulo_tam','animacion_tipo','confeti','efecto','cabecera','diseno','icono_forma','puntos_estilo','fondo','mensaje_tam','firma_estilo','firma_pos'];
+const LOOK_KEYS=['icono_tam','titulo_color','etiqueta_estilo','mensaje_alinear','mensaje_caja','imagen_pos','imagen_tam','espaciado','color','color2','botones_estilo','esquinas','alineacion','titulo_tam','animacion_tipo','confeti','efecto','cabecera','diseno','icono_forma','puntos_estilo','fondo','mensaje_tam','firma_estilo','firma_pos'];
 function applyLook(p){const a=read();for(const k of LOOK_KEYS)delete a[k];fill(Object.assign(a,p));changed();replay()}
 for(const [n,p] of Object.entries(PRESETS)){const i=el('i'),[c1,c2]=colors(Object.assign({tipo:'novedad'},p));i.style.background=`linear-gradient(135deg,${c1},${c2})`;
   $('presets').append(el('button',{type:'button',onclick(){applyLook(p)}},i,n))}
 $('surprise').onclick=()=>{const any=x=>x[Math.floor(Math.random()*x.length)],base=any(Object.values(PRESETS).slice(1));
-  applyLook(Object.assign({},base,{fondo:any(['','normal','suave','completo']),diseno:any(['','aura','ondas','puntos','rayas','destellos']),icono_forma:any(['','circulo','anillo']),puntos_estilo:any(['','numeros','estrellas'])}))};
+  applyLook(Object.assign({},base,{fondo:any(['','normal','fundido','suave','completo']),etiqueta_estilo:any(['','solida','borde','texto']),titulo_color:any(['','color']),mensaje_caja:any(['','si']),diseno:any(['','aura','ondas','puntos','rayas','destellos']),icono_forma:any(['','circulo','anillo']),puntos_estilo:any(['','numeros','estrellas'])}))};
 const ACCENTS={violeta:'#7c5cff',oceano:'#1b7fe0',menta:'#0f9d76',coral:'#e8484f',rosa:'#d93a8c'};
 function accent(n){document.documentElement.dataset.accent=n;store.set('rl_accent',n);for(const b of $('accents').children)b.setAttribute('aria-pressed',b.dataset.v===n)}
 for(const [n,c] of Object.entries(ACCENTS)){const b=el('button',{type:'button',className:'sw',title:n,onclick(){accent(n)}});b.dataset.v=n;b.style.background=c;b.setAttribute('aria-label','Panel color '+n);$('accents').append(b)}

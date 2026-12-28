@@ -31,7 +31,9 @@ public class Anuncios {
                 video = "",
                 color2 = "", cabecera = "", alineacion = "", esquinas = "", tituloTam = "", botonesEstilo = "", emoji = "",
                 animacionTipo = "", codigo = "", diseno = "", iconoForma = "", puntosEstilo = "", nota = "", firma = "", cuentaAtras = "", omitirTexto = "", pregunta = "", fecha = "",
-                fondo = "", firmaEstilo = "", firmaPos = "", mensajeTam = "";
+                fondo = "", firmaEstilo = "", firmaPos = "", mensajeTam = "",
+                iconoTam = "", tituloColor = "", etiquetaEstilo = "", mensajeAlinear = "", mensajeCaja = "",
+                imagenPos = "", imagenTam = "", espaciado = "";
         public boolean omitible = true, animacion = true, mostrarFecha = true, multiple, comentario, confeti, compartir;
         public String efecto = "";
         public int prioridad, espera;
@@ -148,6 +150,14 @@ public class Anuncios {
             a.firmaEstilo = o.optString("firma_estilo", "");
             a.firmaPos = o.optString("firma_pos", "");
             a.mensajeTam = o.optString("mensaje_tam", "");
+            a.iconoTam = o.optString("icono_tam", "");
+            a.tituloColor = o.optString("titulo_color", "");
+            a.etiquetaEstilo = o.optString("etiqueta_estilo", "");
+            a.mensajeAlinear = o.optString("mensaje_alinear", "");
+            a.mensajeCaja = o.optString("mensaje_caja", "");
+            a.imagenPos = o.optString("imagen_pos", "");
+            a.imagenTam = o.optString("imagen_tam", "");
+            a.espaciado = o.optString("espaciado", "");
             a.iconoForma = o.optString("icono_forma", "");
             a.puntosEstilo = o.optString("puntos_estilo", "");
             a.nota = txt(o.opt("nota"), lang);

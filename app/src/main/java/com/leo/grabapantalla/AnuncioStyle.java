@@ -13,6 +13,7 @@ import android.graphics.Path;
 import android.graphics.PixelFormat;
 import android.graphics.RadialGradient;
 import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -63,6 +64,8 @@ class AnuncioStyle {
         private final String design;
         private final int top, bottom, c1, c2;
         private final boolean classic;
+        private final float round;                 // esquinas de la tarjeta (0 = de lado a lado)
+        private final RectF rect = new RectF();
         private final float d, k;
         private Shader base, waves;
         private final Shader[] glow = new Shader[4];
@@ -78,9 +81,11 @@ class AnuncioStyle {
             this.d = density;
             classic = fondo.equals("normal");
             boolean soft = fondo.equals("suave");
+            boolean card = fondo.length() == 0 || soft;   // tarjeta redondeada, sin desvanecido
+            round = card ? 24 * density : 0;
             k = soft ? 0.55f : 1f;
-            top = tint(surface, c1, solid ? (soft ? 0.18f : 0.36f) : classic ? 0.42f : soft ? 0.13f : 0.30f);
-            bottom = solid ? top : classic ? tint(surface, c2, 0.10f) : surface;
+            top = tint(surface, c1, solid ? (soft ? 0.18f : 0.36f) : classic ? 0.42f : soft ? 0.14f : card ? 0.34f : 0.30f);
+            bottom = solid ? top : classic ? tint(surface, c2, 0.10f) : card ? tint(surface, c2, soft ? 0.08f : 0.17f) : surface;
         }
 
         private int ink(int color, int a) { return alpha(color, Math.round(a * k)); }
@@ -92,7 +97,7 @@ class AnuncioStyle {
         @Override protected void onBoundsChange(Rect b) {
             float w = b.width(), h = b.height();
             if (w <= 0 || h <= 0) return;
-            base = new LinearGradient(0, 0, classic ? w * 0.6f : 0, h, top, bottom, Shader.TileMode.CLAMP);
+            base = new LinearGradient(0, 0, classic || round > 0 ? w * 0.6f : 0, h, top, bottom, Shader.TileMode.CLAMP);
             if (design.length() == 0) {
                 for (int i = 0; i < BUBBLES.length; i++) {   // luz arriba a la izquierda: da volumen
                     int[] q = BUBBLES[i];
@@ -124,7 +129,13 @@ class AnuncioStyle {
             p.setStyle(Paint.Style.FILL);
             p.setColor(0xFF000000);
             p.setShader(base);
-            c.drawRect(b, p);
+            if (round > 0) {
+                rect.set(0, 0, w, h);
+                c.drawRoundRect(rect, round, round, p);
+                path.reset();
+                path.addRoundRect(rect, round, round, Path.Direction.CW);
+                c.clipPath(path);
+            } else c.drawRect(b, p);
             p.setShader(null);
             if (design.length() == 0) {
                 for (int i = 0; i < BUBBLES.length; i++) {
@@ -186,6 +197,14 @@ class AnuncioStyle {
                 }
             }
             c.restore();
+            if (round > 0) {   // borde fino que separa la tarjeta del resto
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(d);
+                p.setColor(alpha(c1, 0x38));
+                rect.set(d / 2, d / 2, w - d / 2, h - d / 2);
+                c.drawRoundRect(rect, round, round, p);
+                p.setStyle(Paint.Style.FILL);
+            }
         }
 
         @Override public void setAlpha(int a) { p.setAlpha(a); }

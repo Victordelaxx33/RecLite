@@ -376,18 +376,24 @@ class AnuncioUi {
         // ----- cabecera -----
         final LinearLayout page = m.column();
         LinearLayout head = m.column();
-        head.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(18));
         final AnuncioStyle.Header art = a.cabecera.equals("sin") ? null
                 : new AnuncioStyle.Header(a.diseno, a.fondo, Theme.SURF, col[0], col[1], a.cabecera.equals("solido"),
                         m.getResources().getDisplayMetrics().density);
         final boolean whole = a.fondo.equals("completo");   // el color baja por todo el contenido
+        // fondo "" y "suave": la cabecera es una tarjeta redondeada con margen
+        final boolean card = art != null && (a.fondo.length() == 0 || a.fondo.equals("suave"));
+        if (card) head.setPadding(m.dp(14), m.dp(2), m.dp(14), m.dp(16));
+        else head.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(18));
         if (art != null && !whole) head.setBackground(art);
+        final float air = a.espaciado.equals("compacto") ? 0.6f : a.espaciado.equals("amplio") ? 1.5f : 1f;
         if (a.estilo.equals("hoja")) {   // asa de la hoja
             View grip = new View(m);
             grip.setBackground(m.shape(AnuncioStyle.alpha(Theme.TXT, 0x40), 3));
             LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(m.dp(38), m.dp(5));
             hp.gravity = Gravity.CENTER_HORIZONTAL;
-            head.addView(grip, hp);
+            hp.topMargin = m.dp(card ? 8 : 0);
+            if (card) page.addView(grip, hp);
+            else head.addView(grip, hp);
         }
 
         LinearLayout tags = m.column();
@@ -395,24 +401,33 @@ class AnuncioUi {
         TextView tag = raw(kind.toUpperCase(L.locale()), 11, AnuncioStyle.ink(ac), 1);
         tag.setLetterSpacing(0.09f);
         tag.setPadding(m.dp(11), m.dp(5), m.dp(11), m.dp(5));
-        tag.setBackground(m.shape(AnuncioStyle.alpha(ac, 0x2B), 12));
+        if (a.etiquetaEstilo.equals("solida")) {
+            tag.setTextColor(on(ac));
+            tag.setBackground(m.shape(ac, 12));
+        } else if (a.etiquetaEstilo.equals("borde")) {
+            GradientDrawable tg = m.shape(0, 12);
+            tg.setStroke(m.dp(1), ac);
+            tag.setBackground(tg);
+        } else if (a.etiquetaEstilo.equals("texto")) tag.setPadding(0, m.dp(2), 0, m.dp(2));
+        else tag.setBackground(m.shape(AnuncioStyle.alpha(ac, 0x2B), 12));
         tags.addView(tag, new LinearLayout.LayoutParams(MainActivity.WRAP, MainActivity.WRAP));
         if (a.mostrarFecha && a.fecha.length() > 0) tags.addView(raw(a.fecha, 12, Theme.TXT2, 0), m.lp(MainActivity.WRAP, MainActivity.WRAP, 5));
 
         final FrameLayout x = closeButton(dismiss);
         if (!a.omitible) x.setVisibility(View.GONE);
 
+        final int icon = a.iconoTam.equals("grande") ? 72 : a.iconoTam.equals("chico") ? 44 : 56;
         if (center) {
             FrameLayout top = new FrameLayout(m);
-            FrameLayout h = halo(a, 62);
-            top.addView(h, new FrameLayout.LayoutParams(m.dp(76), m.dp(76), Gravity.CENTER_HORIZONTAL));
+            FrameLayout h = halo(a, icon + 6);
+            top.addView(h, new FrameLayout.LayoutParams(m.dp(icon + 20), m.dp(icon + 20), Gravity.CENTER_HORIZONTAL));
             top.addView(x, new FrameLayout.LayoutParams(m.dp(34), m.dp(34), Gravity.END | Gravity.TOP));
             head.addView(top, m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
             tags.setGravity(Gravity.CENTER_HORIZONTAL);
             head.addView(tags, m.lp(MainActivity.MATCH, MainActivity.WRAP, 10));
         } else {
             LinearLayout top = m.hbox();
-            top.addView(halo(a, 56));
+            top.addView(halo(a, icon));
             LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1);
             gp.leftMargin = m.dp(12);
             top.addView(tags, gp);
@@ -421,18 +436,26 @@ class AnuncioUi {
             top.addView(x, xp);
             head.addView(top, m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
         }
-        TextView title = raw(a.titulo, a.tituloTam.equals("enorme") ? 34 : a.tituloTam.equals("grande") ? 29 : 25, Theme.TXT, 1);
+        TextView title = raw(a.titulo, a.tituloTam.equals("enorme") ? 34 : a.tituloTam.equals("grande") ? 29 : 25,
+                a.tituloColor.equals("color") ? AnuncioStyle.ink(ac) : Theme.TXT, 1);
         title.setTypeface(Fonts.bold);
         title.setLineSpacing(0, 1.04f);
         if (center) title.setGravity(Gravity.CENTER_HORIZONTAL);
-        head.addView(title, m.lp(MainActivity.MATCH, MainActivity.WRAP, 16));
-        page.addView(head, new LinearLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
+        head.addView(title, m.lp(MainActivity.MATCH, MainActivity.WRAP, Math.round(14 * air)));
+        LinearLayout.LayoutParams headP = new LinearLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP);
+        if (card) headP.setMargins(m.dp(10), m.dp(a.estilo.equals("hoja") ? 8 : 10), m.dp(10), 0);
+        page.addView(head, headP);
 
         // ----- contenido (se desliza si es largo); los botones quedan siempre a la vista -----
         final LinearLayout body = m.column();
-        body.setPadding(m.dp(20), m.dp(2), m.dp(20), m.dp(6));
-        if (a.imagen.toLowerCase().startsWith("https://")) {
-            body.addView(imageBox(a.imagen), m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
+        body.setPadding(m.dp(card ? 24 : 20), m.dp(2), m.dp(card ? 24 : 20), m.dp(6));
+        final boolean hasImage = a.imagen.toLowerCase().startsWith("https://");
+        final int imageMax = a.imagenTam.equals("grande") ? 300 : a.imagenTam.equals("chica") ? 140 : 220;
+        final boolean imageBelow = a.imagenPos.equals("abajo");
+        if (hasImage && !imageBelow) {
+            View pic = imageBox(a.imagen);
+            pic.setTag(imageMax);
+            body.addView(pic, m.lp(MainActivity.MATCH, MainActivity.WRAP, Math.round(12 * air)));
         }
         final String yt = Anuncios.youtube(a.video);
         if (a.video.toLowerCase().startsWith("https://")) {
@@ -455,10 +478,20 @@ class AnuncioUi {
             TextView msg = raw(a.mensaje, a.mensajeTam.equals("grande") ? 18 : a.mensajeTam.equals("pequeno") ? 14 : 16,
                     Theme.mix(Theme.TXT, Theme.TXT2, 0.35f), 0);
             msg.setLineSpacing(0, 1.32f);
-            if (center) msg.setGravity(Gravity.CENTER_HORIZONTAL);
-            body.addView(msg, m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
+            boolean middle = a.mensajeAlinear.equals("centro") || (center && !a.mensajeAlinear.equals("izquierda"));
+            if (middle) msg.setGravity(Gravity.CENTER_HORIZONTAL);
+            if (a.mensajeCaja.equals("si")) {
+                msg.setPadding(m.dp(14), m.dp(12), m.dp(14), m.dp(12));
+                msg.setBackground(m.cardBg(Theme.SURF2, 20));
+            }
+            body.addView(msg, m.lp(MainActivity.MATCH, MainActivity.WRAP, Math.round(12 * air)));
         }
-        if (a.puntos.size() > 0) body.addView(points(a), m.lp(MainActivity.MATCH, MainActivity.WRAP, 14));
+        if (hasImage && imageBelow) {
+            View pic = imageBox(a.imagen);
+            pic.setTag(imageMax);
+            body.addView(pic, m.lp(MainActivity.MATCH, MainActivity.WRAP, Math.round(12 * air)));
+        }
+        if (a.puntos.size() > 0) body.addView(points(a), m.lp(MainActivity.MATCH, MainActivity.WRAP, Math.round(14 * air)));
         if (a.nota.length() > 0) {
             LinearLayout note = m.hbox();
             note.setPadding(m.dp(14), m.dp(12), m.dp(14), m.dp(12));
@@ -471,7 +504,7 @@ class AnuncioUi {
             LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(0, MainActivity.WRAP, 1);
             np.leftMargin = m.dp(10);
             note.addView(nt, np);
-            body.addView(note, m.lp(MainActivity.MATCH, MainActivity.WRAP, 14));
+            body.addView(note, m.lp(MainActivity.MATCH, MainActivity.WRAP, Math.round(14 * air)));
         }
 
         if (a.cuentaAtras.length() > 0) {
@@ -728,7 +761,8 @@ class AnuncioUi {
 
     /** Pone la imagen o el GIF centrado, con las esquinas redondeadas y sin nada detras. */
     private void showMedia(FrameLayout box, View media, int width, int height) {
-        MediaBox frame = new MediaBox(m, width, height, m.dp(220));
+        int max = box.getTag() instanceof Integer ? (Integer) box.getTag() : 220;
+        MediaBox frame = new MediaBox(m, width, height, m.dp(max));
         frame.setBackground(m.shape(0, 18));
         if (Build.VERSION.SDK_INT >= 21) frame.setClipToOutline(true);
         frame.addView(media, new FrameLayout.LayoutParams(MainActivity.MATCH, MainActivity.MATCH));

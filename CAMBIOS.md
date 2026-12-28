@@ -385,6 +385,13 @@ Solo cambios técnicos, nada visual. No se compiló ni se midió en un teléfono
 
 Solo cambios técnicos; no se cambió nada visual. Se comprobó que el código parsea (javac, comparando contra el original); **no** se pudo compilar ni probar en un teléfono, y la RAM **no** se pudo medir: compila, prueba y mide (`docs_ia/07_MEDIR_RAM.md`) antes de publicar. Informe completo en `docs_ia/05_INFORME_AUDITORIA.md`.
 
+## Anuncios en tarjeta, más personalización y logo en el tutorial (27/12/2026)
+
+- Tutorial, primer paso: el mismo logo de la esquina de la pantalla principal, con la onda detrás.
+- Anuncios: la cabecera es una tarjeta redondeada sin desvanecido ("Clásico", "Fundido", "Suave" y "En todo el anuncio" siguen como opciones).
+- Opciones nuevas en la app y el panel: tamaño del ícono, color del título, estilo de etiqueta, alineación y tarjeta del mensaje, posición y tamaño de la imagen, espaciado.
+- Sin compilar ni probar en un teléfono (aquí no hay SDK de Android).
+
 ## RAM
 - **Media / Shots:** las caches de miniaturas ahora se limitan por **bytes** (2,5 MB y 4 MB), no por cantidad.
 - **MainActivity:** al ocultarse la app se suelta TODA la pantalla (antes solo la Biblioteca) y se arregló una fuga: las tarjetas seguían retenidas en `cardMap`. Al volver se reconstruye en el mismo punto de la lista.
