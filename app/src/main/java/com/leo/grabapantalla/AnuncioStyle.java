@@ -13,7 +13,6 @@ import android.graphics.Path;
 import android.graphics.PixelFormat;
 import android.graphics.RadialGradient;
 import android.graphics.Rect;
-import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -64,8 +63,7 @@ class AnuncioStyle {
         private final String design;
         private final int top, bottom, c1, c2;
         private final boolean classic;
-        private final float round;                 // esquinas de la tarjeta (0 = de lado a lado)
-        private final RectF rect = new RectF();
+        private final boolean original;          // el dibujo del archivo original
         private final float d, k;
         private Shader base, waves;
         private final Shader[] glow = new Shader[4];
@@ -81,11 +79,10 @@ class AnuncioStyle {
             this.d = density;
             classic = fondo.equals("normal");
             boolean soft = fondo.equals("suave");
-            boolean card = fondo.length() == 0 || soft;   // tarjeta redondeada, sin desvanecido
-            round = card ? 24 * density : 0;
+            original = fondo.length() == 0 || classic || soft;
             k = soft ? 0.55f : 1f;
-            top = tint(surface, c1, solid ? (soft ? 0.18f : 0.36f) : classic ? 0.42f : soft ? 0.14f : card ? 0.34f : 0.30f);
-            bottom = solid ? top : classic ? tint(surface, c2, 0.10f) : card ? tint(surface, c2, soft ? 0.08f : 0.17f) : surface;
+            top = tint(surface, c1, soft ? (solid ? 0.20f : 0.22f) : original ? 0.42f : solid ? 0.36f : 0.30f);
+            bottom = solid ? top : soft ? tint(surface, c2, 0.06f) : original ? tint(surface, c2, 0.10f) : surface;
         }
 
         private int ink(int color, int a) { return alpha(color, Math.round(a * k)); }
@@ -97,8 +94,14 @@ class AnuncioStyle {
         @Override protected void onBoundsChange(Rect b) {
             float w = b.width(), h = b.height();
             if (w <= 0 || h <= 0) return;
-            base = new LinearGradient(0, 0, classic || round > 0 ? w * 0.6f : 0, h, top, bottom, Shader.TileMode.CLAMP);
-            if (design.length() == 0) {
+            base = new LinearGradient(0, 0, original ? w * 0.6f : 0, h, top, bottom, Shader.TileMode.CLAMP);
+            if (original) {
+                // el dibujo original no necesita brillos
+                if (design.equals("aura")) {
+                    glow[0] = radial(w * 0.92f, 0, w * 0.62f, c2, 90, 0);
+                    glow[1] = radial(0, 0, w * 0.55f, c1, 60, 0);
+                }
+            } else if (design.length() == 0) {
                 for (int i = 0; i < BUBBLES.length; i++) {   // luz arriba a la izquierda: da volumen
                     int[] q = BUBBLES[i];
                     float r = q[2] * d;
@@ -119,6 +122,43 @@ class AnuncioStyle {
             p.setShader(null);
         }
 
+        /** Los cuatro dibujos tal como estaban en el archivo original. */
+        private void drawOriginal(Canvas c, float w, float h) {
+            if (design.equals("ondas")) {
+                for (int i = 0; i < 3; i++) {
+                    float y = h * (0.52f + i * 0.17f);
+                    path.reset();
+                    path.moveTo(0, y);
+                    path.cubicTo(w * 0.28f, y - 34 * d, w * 0.62f, y + 34 * d, w, y - 12 * d);
+                    path.lineTo(w, h);
+                    path.lineTo(0, h);
+                    path.close();
+                    p.setColor(ink(i == 1 ? c2 : c1, 22));
+                    c.drawPath(path, p);
+                }
+            } else if (design.equals("puntos")) {
+                float step = 16 * d;
+                for (float x = w * 0.42f; x < w; x += step) {
+                    p.setColor(ink(c2, (int) (90 * (x - w * 0.42f) / (w * 0.58f))));
+                    for (float y = step / 2; y < h; y += step) c.drawCircle(x, y, 2.2f * d, p);
+                }
+            } else if (design.equals("rayas")) {
+                p.setStrokeWidth(14 * d);
+                p.setStyle(Paint.Style.STROKE);
+                p.setColor(ink(c2, 26));
+                for (float x = w * 0.45f; x < w + h; x += 34 * d) c.drawLine(x, -10 * d, x - h, h + 10 * d, p);
+            } else {
+                p.setColor(ink(c2, 38));
+                c.drawCircle(w * 0.93f, h * 0.10f, 74 * d, p);
+                p.setColor(ink(c1, 30));
+                c.drawCircle(w * 0.70f, h * 0.02f, 40 * d, p);
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(2 * d);
+                p.setColor(ink(c2, 60));
+                c.drawCircle(w * 0.93f, h * 0.10f, 96 * d, p);
+            }
+        }
+
         @Override public void draw(Canvas c) {
             Rect b = getBounds();
             if (base == null) onBoundsChange(b);
@@ -129,15 +169,11 @@ class AnuncioStyle {
             p.setStyle(Paint.Style.FILL);
             p.setColor(0xFF000000);
             p.setShader(base);
-            if (round > 0) {
-                rect.set(0, 0, w, h);
-                c.drawRoundRect(rect, round, round, p);
-                path.reset();
-                path.addRoundRect(rect, round, round, Path.Direction.CW);
-                c.clipPath(path);
-            } else c.drawRect(b, p);
+            c.drawRect(b, p);
             p.setShader(null);
-            if (design.length() == 0) {
+            if (original && (design.length() == 0 || design.equals("ondas") || design.equals("puntos") || design.equals("rayas"))) {
+                drawOriginal(c, w, h);
+            } else if (design.length() == 0) {
                 for (int i = 0; i < BUBBLES.length; i++) {
                     int[] q = BUBBLES[i];
                     shaded(c, glow[i], w - q[0] * d, q[1] * d, q[2] * d);
@@ -197,14 +233,6 @@ class AnuncioStyle {
                 }
             }
             c.restore();
-            if (round > 0) {   // borde fino que separa la tarjeta del resto
-                p.setStyle(Paint.Style.STROKE);
-                p.setStrokeWidth(d);
-                p.setColor(alpha(c1, 0x38));
-                rect.set(d / 2, d / 2, w - d / 2, h - d / 2);
-                c.drawRoundRect(rect, round, round, p);
-                p.setStyle(Paint.Style.FILL);
-            }
         }
 
         @Override public void setAlpha(int a) { p.setAlpha(a); }

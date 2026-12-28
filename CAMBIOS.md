@@ -385,6 +385,13 @@ Solo cambios técnicos, nada visual. No se compiló ni se midió en un teléfono
 
 Solo cambios técnicos; no se cambió nada visual. Se comprobó que el código parsea (javac, comparando contra el original); **no** se pudo compilar ni probar en un teléfono, y la RAM **no** se pudo medir: compila, prueba y mide (`docs_ia/07_MEDIR_RAM.md`) antes de publicar. Informe completo en `docs_ia/05_INFORME_AUDITORIA.md`.
 
+## Vuelta al estilo original con borde en la etiqueta (27/12/2026)
+
+- Se quitó la cabecera en tarjeta. Fondo por defecto: el del archivo original.
+- "Novedad" y las demás etiquetas: borde suave del mismo color.
+- Título repartido en líneas parejas. Opciones nuevas: borde del anuncio, borde de la imagen y color de la firma.
+- Sin compilar ni probar en un teléfono.
+
 ## Anuncios en tarjeta, más personalización y logo en el tutorial (27/12/2026)
 
 - Tutorial, primer paso: el mismo logo de la esquina de la pantalla principal, con la onda detrás.

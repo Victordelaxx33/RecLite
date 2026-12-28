@@ -33,7 +33,8 @@ public class Anuncios {
                 animacionTipo = "", codigo = "", diseno = "", iconoForma = "", puntosEstilo = "", nota = "", firma = "", cuentaAtras = "", omitirTexto = "", pregunta = "", fecha = "",
                 fondo = "", firmaEstilo = "", firmaPos = "", mensajeTam = "",
                 iconoTam = "", tituloColor = "", etiquetaEstilo = "", mensajeAlinear = "", mensajeCaja = "",
-                imagenPos = "", imagenTam = "", espaciado = "";
+                imagenPos = "", imagenTam = "", espaciado = "",
+                bordeVentana = "", bordeImagen = "", firmaColor = "";
         public boolean omitible = true, animacion = true, mostrarFecha = true, multiple, comentario, confeti, compartir;
         public String efecto = "";
         public int prioridad, espera;
@@ -158,6 +159,9 @@ public class Anuncios {
             a.imagenPos = o.optString("imagen_pos", "");
             a.imagenTam = o.optString("imagen_tam", "");
             a.espaciado = o.optString("espaciado", "");
+            a.bordeVentana = o.optString("borde_ventana", "");
+            a.bordeImagen = o.optString("borde_imagen", "");
+            a.firmaColor = o.optString("firma_color", "");
             a.iconoForma = o.optString("icono_forma", "");
             a.puntosEstilo = o.optString("puntos_estilo", "");
             a.nota = txt(o.opt("nota"), lang);

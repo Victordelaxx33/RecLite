@@ -357,6 +357,8 @@ class AnuncioUi {
         return box;
     }
 
+    private int imageStroke;   // color del borde de la imagen (0 = sin borde)
+
     // ---------- ventana de un anuncio ----------
 
     void show(final Anuncios.A a) {
@@ -369,6 +371,11 @@ class AnuncioUi {
         final int[] col = AnuncioStyle.colors(a);
         final int ac = col[0];
         final LinearLayout box = surface(a.estilo, radius(a));
+        imageStroke = a.bordeImagen.equals("si") ? AnuncioStyle.alpha(ac, 0x99) : 0;
+        if (a.bordeVentana.equals("si")) {   // borde suave del color del anuncio
+            ((GradientDrawable) box.getBackground()).setStroke(m.dp(2), AnuncioStyle.alpha(ac, 0x80));
+            box.setPadding(m.dp(2), m.dp(2), m.dp(2), 0);
+        }
         final View.OnClickListener dismiss = new View.OnClickListener() {
             public void onClick(View v) { if (dlg != null) dlg.dismiss(); }
         };
@@ -380,10 +387,7 @@ class AnuncioUi {
                 : new AnuncioStyle.Header(a.diseno, a.fondo, Theme.SURF, col[0], col[1], a.cabecera.equals("solido"),
                         m.getResources().getDisplayMetrics().density);
         final boolean whole = a.fondo.equals("completo");   // el color baja por todo el contenido
-        // fondo "" y "suave": la cabecera es una tarjeta redondeada con margen
-        final boolean card = art != null && (a.fondo.length() == 0 || a.fondo.equals("suave"));
-        if (card) head.setPadding(m.dp(14), m.dp(2), m.dp(14), m.dp(16));
-        else head.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(18));
+        head.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(18));
         if (art != null && !whole) head.setBackground(art);
         final float air = a.espaciado.equals("compacto") ? 0.6f : a.espaciado.equals("amplio") ? 1.5f : 1f;
         if (a.estilo.equals("hoja")) {   // asa de la hoja
@@ -391,9 +395,7 @@ class AnuncioUi {
             grip.setBackground(m.shape(AnuncioStyle.alpha(Theme.TXT, 0x40), 3));
             LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(m.dp(38), m.dp(5));
             hp.gravity = Gravity.CENTER_HORIZONTAL;
-            hp.topMargin = m.dp(card ? 8 : 0);
-            if (card) page.addView(grip, hp);
-            else head.addView(grip, hp);
+            head.addView(grip, hp);
         }
 
         LinearLayout tags = m.column();
@@ -409,7 +411,11 @@ class AnuncioUi {
             tg.setStroke(m.dp(1), ac);
             tag.setBackground(tg);
         } else if (a.etiquetaEstilo.equals("texto")) tag.setPadding(0, m.dp(2), 0, m.dp(2));
-        else tag.setBackground(m.shape(AnuncioStyle.alpha(ac, 0x2B), 12));
+        else {   // relleno suave; el borde del mismo color se quita con "sinborde"
+            GradientDrawable tg = m.shape(AnuncioStyle.tint(Theme.SURF, ac, 0.24f), 12);
+            if (!a.etiquetaEstilo.equals("sinborde")) tg.setStroke(m.dp(1), AnuncioStyle.alpha(ac, 0x99));
+            tag.setBackground(tg);
+        }
         tags.addView(tag, new LinearLayout.LayoutParams(MainActivity.WRAP, MainActivity.WRAP));
         if (a.mostrarFecha && a.fecha.length() > 0) tags.addView(raw(a.fecha, 12, Theme.TXT2, 0), m.lp(MainActivity.WRAP, MainActivity.WRAP, 5));
 
@@ -439,16 +445,16 @@ class AnuncioUi {
         TextView title = raw(a.titulo, a.tituloTam.equals("enorme") ? 34 : a.tituloTam.equals("grande") ? 29 : 25,
                 a.tituloColor.equals("color") ? AnuncioStyle.ink(ac) : Theme.TXT, 1);
         title.setTypeface(Fonts.bold);
-        title.setLineSpacing(0, 1.04f);
+        title.setLineSpacing(0, 1.02f);
+        // reparte el titulo en lineas parejas para que no quede un emoji o una palabra sola abajo
+        if (Build.VERSION.SDK_INT >= 23) title.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
         if (center) title.setGravity(Gravity.CENTER_HORIZONTAL);
         head.addView(title, m.lp(MainActivity.MATCH, MainActivity.WRAP, Math.round(14 * air)));
-        LinearLayout.LayoutParams headP = new LinearLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP);
-        if (card) headP.setMargins(m.dp(10), m.dp(a.estilo.equals("hoja") ? 8 : 10), m.dp(10), 0);
-        page.addView(head, headP);
+        page.addView(head, new LinearLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
 
         // ----- contenido (se desliza si es largo); los botones quedan siempre a la vista -----
         final LinearLayout body = m.column();
-        body.setPadding(m.dp(card ? 24 : 20), m.dp(2), m.dp(card ? 24 : 20), m.dp(6));
+        body.setPadding(m.dp(20), m.dp(2), m.dp(20), m.dp(6));
         final boolean hasImage = a.imagen.toLowerCase().startsWith("https://");
         final int imageMax = a.imagenTam.equals("grande") ? 300 : a.imagenTam.equals("chica") ? 140 : 220;
         final boolean imageBelow = a.imagenPos.equals("abajo");
@@ -658,7 +664,13 @@ class AnuncioUi {
         TextView name = raw(a.firma, plain ? 13 : 12, plain ? AnuncioStyle.ink(AnuncioStyle.colors(a)[0]) : Theme.TXT2, 1);
         if (!plain) {
             name.setPadding(m.dp(12), m.dp(4), m.dp(12), m.dp(5));
-            name.setBackground(m.cardBg(Theme.SURF2, 16));
+            GradientDrawable pill = m.cardBg(Theme.SURF2, 16);
+            if (a.firmaColor.equals("color")) {
+                int c = AnuncioStyle.colors(a)[0];
+                name.setTextColor(AnuncioStyle.ink(c));
+                pill.setStroke(m.dp(1), AnuncioStyle.alpha(c, 0x80));
+            }
+            name.setBackground(pill);
         }
         return name;
     }
@@ -764,6 +776,11 @@ class AnuncioUi {
         int max = box.getTag() instanceof Integer ? (Integer) box.getTag() : 220;
         MediaBox frame = new MediaBox(m, width, height, m.dp(max));
         frame.setBackground(m.shape(0, 18));
+        if (imageStroke != 0) {
+            GradientDrawable line = m.shape(0, 18);
+            line.setStroke(m.dp(2), imageStroke);
+            frame.setForeground(line);
+        }
         if (Build.VERSION.SDK_INT >= 21) frame.setClipToOutline(true);
         frame.addView(media, new FrameLayout.LayoutParams(MainActivity.MATCH, MainActivity.MATCH));
         box.addView(frame, new FrameLayout.LayoutParams(MainActivity.WRAP, MainActivity.WRAP, Gravity.CENTER_HORIZONTAL));
