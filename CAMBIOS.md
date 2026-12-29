@@ -1,3 +1,13 @@
+# Panel de anuncios: cambios que no se guardaban
+
+- Al volver a abrir un anuncio, "Centro" o "Normal" pasaban a ser la primera opcion (Izquierda, Pequeña, Poco).
+- Salir con la flecha o con "atras" del telefono perdia los cambios: ahora se guardan (falta publicar).
+- Al cambiar un texto en español se quita la traduccion de plantilla que quedaba en ingles y portugues.
+- Las traducciones de la lista y las opciones ya no se corren si queda una linea vacia.
+- La pestaña de diseño elegida y los contadores ya no salen cortados.
+
+---
+
 # RecLite 3.2 (tamaños y errores del panel)
 
 Pedido del dueño. No se compiló el APK ni se probó en un teléfono. El panel se probó en un navegador.
