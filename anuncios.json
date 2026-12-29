@@ -60,6 +60,7 @@
       "animacion_tipo": "rebote",
       "diseno": "liso",
       "mensaje_tam": "pequeno",
+      "firma_pos": "izquierda",
       "efecto": "corazones",
       "icono": "corazon",
       "color": "#ff8fc7",
