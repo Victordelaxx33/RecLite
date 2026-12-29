@@ -1,23 +1,47 @@
 {
   "anuncios": [
     {
-      "id": "amy7ye9m2sy0",
+      "id": "amy8z8wn3rod",
       "activo": true,
-      "fecha": "28/12/2026",
+      "fecha": "29/12/2026",
       "prioridad": 0,
       "omitible": true,
       "animacion": true,
+      "multiple": false,
+      "comentario": true,
       "velo": "suave",
       "icono_tam": "chico",
       "imagen_tam": "chica",
       "espaciado": "compacto",
-      "tipo": "novedad",
+      "tipo": "encuesta",
       "estilo": "hoja",
       "repetir": "una_vez",
-      "video": "https://vt.tiktok.com/ZStjT4Sky/",
+      "envio": "correo",
+      "botones_estilo": "tonal",
+      "diseno": "aura",
+      "fondo": "suave",
       "mensaje_tam": "pequeno",
       "firma_pos": "izquierda",
-      "titulo": "Bdvdvd"
+      "color": "#c76bff",
+      "firma": "victor.delaxx33",
+      "titulo": {
+        "es": "¿Qué quieres en RecLite?",
+        "en": "What do you want in RecLite?",
+        "pt": "O que você quer no RecLite?"
+      },
+      "opciones": [
+        {
+          "es": "Optomización",
+          "en": "Video editor",
+          "pt": "Editor de vídeo"
+        },
+        {
+          "es": "Más tema",
+          "en": "More themes",
+          "pt": "Mais temas"
+        },
+        "Editor de vídeo 👀"
+      ]
     },
     {
       "id": "amy5yg8o6azw",
