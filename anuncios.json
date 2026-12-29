@@ -29,6 +29,7 @@
       "velo": "fuerte",
       "firma_color": "color",
       "icono_tam": "chico",
+      "imagen_tam": "chica",
       "espaciado": "compacto",
       "tipo": "novedad",
       "estilo": "centro",
@@ -37,11 +38,12 @@
       "animacion_tipo": "rebote",
       "diseno": "liso",
       "mensaje_tam": "pequeno",
+      "firma_pos": "izquierda",
       "efecto": "corazones",
       "icono": "corazon",
       "color": "#ff8fc7",
       "firma": "Víctor.delaxx33",
-      "titulo": "Muchas gracias por las 2.8k de descargas ❤️",
+      "titulo": "Muchas gracias por las 3.2k de descargas ❤️",
       "etiqueta": "Apoyo"
     }
   ]
