@@ -1,6 +1,25 @@
 {
   "anuncios": [
     {
+      "id": "amy7ye9m2sy0",
+      "activo": true,
+      "fecha": "28/12/2026",
+      "prioridad": 0,
+      "omitible": true,
+      "animacion": true,
+      "velo": "suave",
+      "icono_tam": "chico",
+      "imagen_tam": "chica",
+      "espaciado": "compacto",
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "video": "https://vt.tiktok.com/ZStjT4Sky/",
+      "mensaje_tam": "pequeno",
+      "firma_pos": "izquierda",
+      "titulo": "Bdvdvd"
+    },
+    {
       "id": "amy5yg8o6azw",
       "activo": true,
       "fecha": "27/12/2026",
