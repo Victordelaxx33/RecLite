@@ -1,6 +1,38 @@
 {
   "anuncios": [
     {
+      "id": "amy90ujzct6x",
+      "activo": true,
+      "fecha": "29/12/2026",
+      "prioridad": 0,
+      "omitible": true,
+      "animacion": true,
+      "velo": "suave",
+      "icono_tam": "chico",
+      "imagen_tam": "chica",
+      "espaciado": "compacto",
+      "tipo": "novedad",
+      "estilo": "hoja",
+      "repetir": "una_vez",
+      "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/img-my90npeu.jpg",
+      "enlace": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/img-my5ybahx.webp",
+      "botones_estilo": "tonal",
+      "cuenta_atras": "2026-12-30T14:05",
+      "diseno": "aura",
+      "fondo": "suave",
+      "mensaje_tam": "pequeno",
+      "firma_pos": "izquierda",
+      "icono": "regalo",
+      "color": "#ff0000",
+      "titulo": {
+        "es": "SORTEO 🔥👀",
+        "en": "Your code",
+        "pt": "Seu código"
+      },
+      "mensaje": "🎉 SORTEO 🎉\n\n📅 Se lanzará el 10 de enero.\n\n👉 Para participar, solo tienes que darle al botón de Participar y escribir tu nombre de usuario de TikTok.\n\n🎡 El día del sorteo, tu nombre estará en una ruleta. Si cae en ti… ¡eres el ganador! 🏆✨",
+      "boton": "Participar"
+    },
+    {
       "id": "amy8z8wn3rod",
       "activo": true,
       "fecha": "29/12/2026",
