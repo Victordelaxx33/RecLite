@@ -445,7 +445,7 @@ class AnuncioUi {
             top.addView(x, xp);
             head.addView(top, m.lp(MainActivity.MATCH, MainActivity.WRAP, 12));
         }
-        TextView title = raw(a.titulo, a.tituloTam.equals("enorme") ? 34 : a.tituloTam.equals("grande") ? 29 : 25,
+        TextView title = raw(a.titulo, a.tituloTam.equals("enorme") ? 30 : a.tituloTam.equals("grande") ? 26 : 23,
                 a.tituloColor.equals("color") ? AnuncioStyle.ink(ac) : Theme.TXT, 1);
         title.setTypeface(Fonts.bold);
         title.setLineSpacing(0, 1.02f);
@@ -459,7 +459,7 @@ class AnuncioUi {
         final LinearLayout body = m.column();
         body.setPadding(m.dp(20), m.dp(2), m.dp(20), m.dp(6));
         final boolean hasImage = a.imagen.toLowerCase().startsWith("https://");
-        final int imageMax = a.imagenTam.equals("grande") ? 300 : a.imagenTam.equals("chica") ? 140 : 220;
+        final int imageMax = a.imagenTam.equals("grande") ? 250 : a.imagenTam.equals("chica") ? 165 : 195;
         final boolean imageBelow = a.imagenPos.equals("abajo");
         if (hasImage && !imageBelow) {
             View pic = imageBox(a.imagen);
@@ -473,7 +473,9 @@ class AnuncioUi {
             };
             if ((yt.length() > 0 || Anuncios.tiktok(a.video)) && a.imagen.length() == 0) {
                 FrameLayout cover = new FrameLayout(m);
-                cover.addView(imageBox(yt.length() > 0 ? Anuncios.thumbnail(yt) : "tiktok:" + a.video), new FrameLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
+                View shot = imageBox(yt.length() > 0 ? Anuncios.thumbnail(yt) : "tiktok:" + a.video);
+                shot.setTag(imageMax);
+                cover.addView(shot, new FrameLayout.LayoutParams(MainActivity.MATCH, MainActivity.WRAP));
                 cover.addView(m.circle(IconView.PLAY, 58, 28, AnuncioStyle.alpha(ac, 0xF0), on(ac)), new FrameLayout.LayoutParams(m.dp(58), m.dp(58), Gravity.CENTER));
                 cover.setMinimumHeight(m.dp(72));
                 cover.setOnClickListener(watch);
@@ -484,7 +486,7 @@ class AnuncioUi {
             }
         }
         if (a.mensaje.length() > 0) {
-            TextView msg = raw(a.mensaje, a.mensajeTam.equals("grande") ? 18 : a.mensajeTam.equals("pequeno") ? 14 : 16,
+            TextView msg = raw(a.mensaje, a.mensajeTam.equals("grande") ? 17 : a.mensajeTam.equals("pequeno") ? 14 : 15,
                     Theme.mix(Theme.TXT, Theme.TXT2, 0.35f), 0);
             msg.setLineSpacing(0, 1.32f);
             boolean middle = a.mensajeAlinear.equals("centro") || (center && !a.mensajeAlinear.equals("izquierda"));
@@ -779,8 +781,9 @@ class AnuncioUi {
 
     /** Pone la imagen o el GIF centrado, con las esquinas redondeadas y sin nada detras. */
     private void showMedia(FrameLayout box, View media, int width, int height) {
-        int max = box.getTag() instanceof Integer ? (Integer) box.getTag() : 220;
-        MediaBox frame = new MediaBox(m, width, height, m.dp(max));
+        int max = box.getTag() instanceof Integer ? (Integer) box.getTag() : 195;
+        float part = max >= 250 ? 1f : max <= 165 ? 0.66f : 0.84f;   // ancho segun el tamano elegido
+        MediaBox frame = new MediaBox(m, width, height, m.dp(max), part);
         frame.setBackground(m.shape(0, 18));
         if (imageStroke != 0) {
             GradientDrawable line = m.shape(0, 18);

@@ -12,15 +12,17 @@ import android.widget.FrameLayout;
 class MediaBox extends FrameLayout {
     private final float ratio;   // ancho / alto
     private final int maxH;
+    private final float part;     // parte del ancho que puede ocupar
 
-    MediaBox(Context c, int width, int height, int maxHeightPx) {
+    MediaBox(Context c, int width, int height, int maxHeightPx, float widthPart) {
         super(c);
         ratio = width > 0 && height > 0 ? width / (float) height : 16f / 9f;
         maxH = maxHeightPx;
+        part = widthPart;
     }
 
     @Override protected void onMeasure(int w, int h) {
-        int width = MeasureSpec.getSize(w);
+        int width = Math.round(MeasureSpec.getSize(w) * part);
         int height = Math.round(width / ratio);
         if (height > maxH) {
             height = maxH;

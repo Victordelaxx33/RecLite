@@ -1,3 +1,13 @@
+# RecLite 3.2 (tamaños y errores del panel)
+
+Pedido del dueño. No se compiló el APK ni se probó en un teléfono. El panel se probó en un navegador.
+
+- Imagen y GIF: pequeño 165, normal 195, grande 250 de alto como máximo, y 66 %, 84 % y 100 % del ancho. También aplica a la portada de TikTok y YouTube.
+- Letras: título 23, 26 y 30; mensaje 14, 15 y 17.
+- Panel: la vista previa se mueve hasta lo que se está cambiando; el GIF no vuelve a empezar al escribir; "oscurecer lo de atrás" se ve mientras se edita; escala sin `zoom`; el aviso ya no tapa el título.
+
+---
+
 # RecLite 3.2 (anuncios nuevos, fondos y panel)
 
 Pedido del dueño. No se compiló el APK ni se probó en un teléfono. El panel se probó en un navegador.
