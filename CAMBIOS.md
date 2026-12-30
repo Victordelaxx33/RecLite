@@ -1,3 +1,10 @@
+# Panel de anuncios: no veia lo nuevo de GitHub
+
+Con cambios sin publicar, el panel no leia GitHub y al publicar borraba lo nuevo. Ahora junta las dos listas
+(al abrir y al publicar) y vuelve a leer GitHub al regresar a la pagina.
+
+---
+
 # Panel de anuncios: cambios que no se guardaban
 
 - Al volver a abrir un anuncio, "Centro" o "Normal" pasaban a ser la primera opcion (Izquierda, Pequeña, Poco).

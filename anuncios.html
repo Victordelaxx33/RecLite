@@ -350,7 +350,7 @@ const PLAIN=['icono_ver','fondo_ventana','boton_flecha','lista_caja','velo','bor
 const NAMES={nota:'Nota destacada',firma:'Firma',titulo:'Título',mensaje:'Mensaje',etiqueta:'Etiqueta',boton:'Botón principal',boton2:'Segundo botón',boton3:'Tercer botón',boton4:'Cuarto botón',omitir_texto:'Omitir',pregunta:'Pregunta',puntos:'Lista',opciones:'Opciones'};
 const TAGS={es:{novedad:'Novedad',importante:'Importante',encuesta:'Encuesta',cierre:'Aviso de cierre',send:'Enviar respuesta',skip:'Omitir',idea:'Escribe aquí qué te gustaría ver'},en:{novedad:'News',importante:'Important',encuesta:'Survey',cierre:'Closing notice',send:'Send answer',skip:'Skip',idea:'Write what you would like to see'},pt:{novedad:'Novidade',importante:'Importante',encuesta:'Enquete',cierre:'Aviso de encerramento',send:'Enviar resposta',skip:'Pular',idea:'Escreva o que você quer ver'}};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
-let items=[],editing=null,icon='',color='',lang='es',loaded=false,dirty=false,sha=null,filter='Todos';
+let base=[],items=[],editing=null,icon='',color='',lang='es',loaded=false,dirty=false,sha=null,filter='Todos';
 
 function el(tag,props,...kids){const e=document.createElement(tag);Object.assign(e,props||{});e.append(...kids);return e}
 function svg(name,col,size=28){const d=ICONS[name]||ICONS.megafono,path=s=>s.replace(/O ([\d.]+) ([\d.]+) ([\d.]+)/g,(m,x,y,r)=>`M${x-(-r)} ${y} A${r} ${r} 0 1 1 ${x-r} ${y} A${r} ${r} 0 1 1 ${x-(-r)} ${y} Z`);
@@ -641,7 +641,7 @@ function render(){
   }
   $('out').value=JSON.stringify({anuncios:items},null,2)+'\n';
   $('state').textContent=dirty?'Hay cambios sin publicar':loaded?'Igual que en GitHub':'Sin conexión con GitHub';
-  store.set('rl_pending',dirty?JSON.stringify({items,sha}):null);
+  store.set('rl_pending',dirty?JSON.stringify({items,sha,base}):null);
 }
 
 /* ---------- GitHub ---------- */
@@ -651,13 +651,27 @@ async function api(opts){
   const h={Accept:'application/vnd.github+json'},t=$('token').value.trim();if(t)h.Authorization='Bearer '+t;
   return fetch(API,Object.assign({headers:h,cache:'no-store'},opts));
 }
+/* junta mi lista sin publicar con lo que hay ahora en GitHub, sin pisar lo nuevo de ninguno de los dos.
+   antes = lo que habia en GitHub cuando empece a cambiar */
+function merge(before,mine,theirs){
+  const map=l=>new Map(l.map(a=>[a.id,a])),B=map(before||[]),M=map(mine),T=map(theirs),same=(x,y)=>JSON.stringify(x)===JSON.stringify(y),out=[];
+  for(const a of mine){const o=B.get(a.id),r=T.get(a.id),changed=!o||!same(o,a);
+    if(r)out.push(changed?a:r);else if(changed)out.push(a)}
+  for(const r of theirs)if(!M.has(r.id)){const o=B.get(r.id);if(!o||!same(o,r))out.push(r)}
+  return out;
+}
+const copy=l=>JSON.parse(JSON.stringify(l));
+async function remote(){
+  const r=await api();
+  if(r.ok){const j=await r.json();return{list:JSON.parse(unb64(j.content)).anuncios||[],sha:j.sha}}
+  if(r.status===404)return{list:[],sha:null};
+  const f=await fetch('https://raw.githubusercontent.com/'+REPO+'/HEAD/anuncios.json?t='+Date.now(),{cache:'no-store'});if(!f.ok)throw 0;
+  return{list:(await f.json()).anuncios||[],sha:null};
+}
 async function load(){
   if(dirty&&!confirm('Se perderán los cambios que no has publicado. ¿Cargar?'))return;
   try{
-    let r=await api();
-    if(r.ok){const j=await r.json();items=JSON.parse(unb64(j.content)).anuncios||[];sha=j.sha}
-    else if(r.status===404){items=[];sha=null}
-    else{r=await fetch('https://raw.githubusercontent.com/'+REPO+'/HEAD/anuncios.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;items=(await r.json()).anuncios||[];sha=null}
+    const now=await remote();items=now.list;base=copy(items);sha=now.sha;
     loaded=true;dirty=false;render();
   }catch(e){say('No pude leer anuncios.json de GitHub. Revisa la conexión, el token o el archivo.');render()}
 }
@@ -673,11 +687,13 @@ async function publish(){
   $('publish').disabled=true;
   try{
     const cur=await api();if(!cur.ok&&cur.status!==404)throw cur.status;
-    const now=cur.ok?(await cur.json()).sha:null;
-    if(now!==sha&&!confirm(sha?'El archivo cambió en GitHub desde que lo cargaste. ¿Reemplazarlo con tu lista?':'No pude comparar con GitHub. ¿Reemplazar anuncios.json con tu lista?'))return;
+    const j=cur.ok?await cur.json():null,now=j?j.sha:null;
+    if(now&&now!==sha){const theirs=JSON.parse(unb64(j.content)).anuncios||[];items=merge(base,items,theirs);base=copy(theirs);sha=now;render();say('Había cambios nuevos en GitHub y los junté con los tuyos.')}
+    else if(!now&&sha&&!confirm('No pude comparar con GitHub. ¿Reemplazar anuncios.json con tu lista?'))return;
+    if(items.length>40&&!confirm('Son '+items.length+' anuncios y la app solo lee los primeros 40. ¿Publicar igual?'))return;
     const r=await api({method:'PUT',body:JSON.stringify({message:'Anuncios: actualizar desde el panel',content:b64($('out').value),sha:now||undefined})});
     if(!r.ok)throw r.status;
-    sha=(await r.json()).content.sha;dirty=false;render();say('Publicado. La app puede tardar unos minutos en verlo.');
+    sha=(await r.json()).content.sha;base=copy(items);dirty=false;render();say('Publicado. La app puede tardar unos minutos en verlo.');
   }catch(e){say(e===401?'El token no es válido o caducó.':e===403||e===404?'El token no tiene permiso de escritura en RecLite.':'No se pudo publicar. Inténtalo otra vez.')}
   finally{$('publish').disabled=false}
 }
@@ -948,12 +964,16 @@ addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
   const l=store.get('rl_lang'),tab=store.get('rl_tab');
   history.replaceState(null,'');fill({});go('t-list');
   let pending=null,draft=null;try{pending=JSON.parse(store.get('rl_pending'));draft=JSON.parse(store.get('rl_draft'))}catch(e){}
-  if(pending){items=pending.items;sha=pending.sha;loaded=true;dirty=true;render();say('Recuperé tus cambios sin publicar.')}else await load();
+  if(pending){items=pending.items;sha=pending.sha;base=pending.base||[];loaded=true;dirty=true;
+    try{const now=await remote();if(now.sha!==sha||!now.sha){items=merge(base,items,now.list);base=copy(now.list);sha=now.sha}}catch(e){}
+    render();say('Recuperé tus cambios sin publicar.')}else await load();
   if(draft&&draft.a){editing=items.find(x=>x.id===draft.id)||null;fill(editing||{});openSnap=snap();fill(draft.a)}
   baseline();
   if(TAGS[l])$('plang').children[['es','en','pt'].indexOf(l)].click();
   if(tab&&$(tab)){go(tab);preview();fit()}
   votes();
+  /* al volver a la pagina, trae lo nuevo de GitHub */
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!dirty&&$('t-edit').hidden)load()});
 })();
 </script>
 </body>
