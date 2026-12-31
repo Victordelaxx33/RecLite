@@ -10,7 +10,7 @@
       "fondo_ventana": "tinte",
       "tipo": "novedad",
       "estilo": "centro",
-      "repetir": "diario",
+      "repetir": "siempre",
       "desde": "2026-12-31",
       "hasta": "2027-01-02",
       "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/img-mybq30df.webp",
