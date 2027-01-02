@@ -186,6 +186,10 @@ details.more summary{gap:10px}details.more summary .i{color:var(--pri)}
 #dlg{position:fixed;inset:0;z-index:40;background:rgb(0 0 0/.6);display:grid;place-items:center;padding:20px}#dlg[hidden]{display:none}
 .dbox{width:100%;max-width:400px;max-height:80vh;display:flex;flex-direction:column;gap:12px;background:var(--bg);color:var(--txt);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
 .dbox>b{font-size:18px}#dbody{overflow:auto;overflow-wrap:anywhere;font-weight:600;line-height:1.5}#dbody p{margin:0 0 6px}.drow{display:flex;gap:8px}.drow button{flex:1;min-height:46px}.drow button.danger{background:#c6283d;color:#fff}
+#live{display:flex;align-items:center;gap:12px;background:var(--s1);border-radius:18px;padding:12px;margin:12px 0}#live i{width:12px;height:12px;border-radius:50%;flex:none;background:#8a8794}
+#live.ok i{background:#37c98b}#live.wait i{background:#f0b232}#live.no i{background:#ff6b7a}#live div{flex:1;min-width:0}#live b{display:block}#live small{display:block;line-height:1.4}#live button{flex:none;min-height:40px}
+.wrapq{flex-wrap:wrap}.wrapq button{min-height:38px;flex:none}
+#prev .ptag,#prev .ptit,#prev .msg,#prev .sign,#prev .plate,#prev .note,#prev .card,#prev #pbody img,#prev .coupon,#prev .cd{cursor:pointer}
 </style>
 </head>
 <body>
@@ -194,6 +198,7 @@ details.more summary{gap:10px}details.more summary .i{color:var(--pri)}
 <main>
 <div id="t-list" class="tab">
 <button class="pri create" id="create"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Crear anuncio</button><button id="publishhome" hidden>Publicar los cambios</button>
+<div id="live" role="status"><i></i><div><b></b><small></small></div><button type="button" id="check">Comprobar</button></div>
 <div class="stats" id="stats"></div>
 <section><h2>Empezar con una plantilla</h2><div class="tpl" id="templates"></div><div class="row chips" id="mine"></div></section>
 <section><h2>Tus anuncios</h2><input id="search" type="search" placeholder="Buscar" aria-label="Buscar"><div class="scrollx chips" id="filters" style="margin-top:8px"></div><div id="list"></div>
@@ -213,9 +218,9 @@ details.more summary{gap:10px}details.more summary .i{color:var(--pri)}
 <label for="titulo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M12 6v13"/></svg>Título <span id="c_titulo"></span></label><input id="titulo" maxlength="80" placeholder="Escribe el título">
 <label for="mensaje"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Mensaje <span id="c_mensaje"></span></label><textarea id="mensaje" placeholder="¿Qué quieres contar?"></textarea>
 <label for="firma"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c4-8 7-10 7-6s-3 8 0 7 3-4 5-4 0 4 6 2"/></svg>Firma</label><input id="firma" placeholder="Victor">
-<details class="more" id="moretext"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Lista, nota y etiqueta</summary><div><label for="puntos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Lista, una cosa por línea</label><textarea id="puntos"></textarea>
+<details class="more" id="moretext"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Lista y nota</summary><div><label for="puntos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Lista, una cosa por línea</label><textarea id="puntos"></textarea>
 <label for="nota"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11"/></svg>Nota destacada</label><input id="nota" placeholder="Solo por esta semana">
-<div class="two"><div><label for="etiqueta">Etiqueta</label><input id="etiqueta" placeholder="NUEVO"></div><div><label for="omitir_texto">Botón «Omitir»</label><input id="omitir_texto" placeholder="Omitir"></div></div>
+<div class="two"><div><label for="omitir_texto">Botón «Omitir»</label><input id="omitir_texto" placeholder="Omitir"></div></div>
 </div></details>
 <div id="pollbox">
 <label for="pregunta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Pregunta de la encuesta</label><input id="pregunta" placeholder="¿Qué quieres que agregue?">
@@ -249,7 +254,7 @@ details.more summary{gap:10px}details.more summary .i{color:var(--pri)}
 <div class="group"><label for="botones_estilo">Estilo de los botones</label><select id="botones_estilo" data-ui=""><option value="">Degradado</option><option value="plano">Plano</option><option value="tonal">Suave</option><option value="borde">Con borde</option></select></div>
 
 <div class="group"><label for="boton_flecha">Flecha del botón</label><select id="boton_flecha" data-ui=""><option value="">Con flecha</option><option value="no">Sin flecha</option></select></div>
-</section><section><div class="scrollx chips subs" id="subs"><button type="button" data-s="Listos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Listos</button><button type="button" data-s="Color"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11"/></svg>Color</button><button type="button" data-s="Fondo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/></svg>Fondo</button><button type="button" data-s="Ícono"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 6 6.300.600-4.800 4.300 1.400 6.300L12 17l-5.600 3.200 1.400-6.300L3 9.600 9.300 9z"/></svg>Ícono</button><button type="button" data-s="Textos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6V4h16v2M12 4v16M9 20h6"/></svg>Textos</button><button type="button" data-s="Firma"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c4-8 7-10 7-6s-3 8 0 7 3-4 5-4 0 4 6 2"/></svg>Firma</button><button type="button" data-s="Ventana"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16"/></svg>Ventana</button></div>
+</section><section><div class="scrollx chips subs" id="subs"><button type="button" data-s="Listos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Listos</button><button type="button" data-s="Etiqueta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h8l8 8-8 8-8-8zM8.5 8.500h.01"/></svg>Etiqueta</button><button type="button" data-s="Color"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11"/></svg>Color</button><button type="button" data-s="Fondo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/></svg>Fondo</button><button type="button" data-s="Ícono"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 6 6.300.600-4.800 4.300 1.400 6.300L12 17l-5.600 3.200 1.400-6.300L3 9.600 9.300 9z"/></svg>Ícono</button><button type="button" data-s="Textos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6V4h16v2M12 4v16M9 20h6"/></svg>Textos</button><button type="button" data-s="Firma"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c4-8 7-10 7-6s-3 8 0 7 3-4 5-4 0 4 6 2"/></svg>Firma</button><button type="button" data-s="Ventana"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16"/></svg>Ventana</button></div>
 <div class="sub" data-s="Listos"><label>Diseños listos</label><div class="opts tiles" id="presets"></div><div class="row"><button type="button" id="surprise">Combinación al azar</button></div>
 <label>Copiar el diseño de otro anuncio</label><div class="opts" id="copylook"></div></div>
 <div class="sub" data-s="Color"><label>Color principal</label><div class="row" id="colors" style="margin-top:0"><input type="color" id="color" aria-label="Color propio"></div>
@@ -276,7 +281,7 @@ details.more summary{gap:10px}details.more summary .i{color:var(--pri)}
 
 <div class="group"><label for="titulo_color">Color del título</label><select id="titulo_color" data-ui=""><option value="">Normal</option><option value="color">Del anuncio</option></select></div>
 
-<div class="group"><label for="etiqueta_estilo">Etiqueta</label><select id="etiqueta_estilo" data-ui=""><option value="">Suave con borde</option><option value="sinborde">Sin borde</option><option value="solida">Rellena</option><option value="borde">Solo borde</option><option value="texto">Solo texto</option></select></div>
+
 
 <div class="group"><label for="mensaje_tam">Tamaño del mensaje</label><select id="mensaje_tam" data-ui=""><option value="pequeno">Pequeño</option><option value="">Normal</option><option value="grande">Grande</option></select></div>
 
@@ -292,6 +297,9 @@ details.more summary{gap:10px}details.more summary .i{color:var(--pri)}
 
 <label class="check"><input type="checkbox" id="mostrar_fecha"><span class="grow" style="color:inherit;font-size:15px">Mostrar la fecha</span></label>
 </div>
+<div class="sub" data-s="Etiqueta"><div class="group"><label for="etiqueta">Texto de la etiqueta</label><input id="etiqueta" placeholder="Vacío: dice el tipo de anuncio"><div class="row wrapq" id="tagwords"></div></div>
+<div class="group"><label for="etiqueta_estilo">Estilo</label><select id="etiqueta_estilo" data-ui=""><option value="">Suave con borde</option><option value="sinborde">Sin borde</option><option value="solida">Rellena</option><option value="borde">Solo borde</option><option value="texto">Solo texto</option></select></div>
+<div class="row"><button type="button" id="tagcolor">Cambiar el color</button></div><small>La etiqueta usa el color del anuncio.</small></div>
 <div class="sub" data-s="Firma"><div class="group"><label for="firma_estilo">Estilo</label><select id="firma_estilo" data-ui=""><option value="">Píldora</option><option value="texto">Solo texto</option></select></div>
 
 <div class="group"><label for="firma_pos">Posición</label><select id="firma_pos" data-ui=""><option value="izquierda">Izquierda</option><option value="">Centro</option><option value="derecha">Derecha</option></select></div>
@@ -321,7 +329,7 @@ details.more summary{gap:10px}details.more summary .i{color:var(--pri)}
 
 <label>Fechas rápidas</label><div class="row chips" id="quickdates" style="margin-top:0"></div>
 <div class="two"><div><label for="desde">Desde</label><input id="desde" type="date"></div><div><label for="hasta">Hasta</label><input id="hasta" type="date"></div>
-</div>
+</div><div class="row wrapq" id="dur"></div>
 <div class="group"><label for="idiomas">Solo para estos idiomas</label><select id="idiomas" data-ui=""><option value="">Todos</option><option value="es">Español</option><option value="en">Inglés</option><option value="pt">Portugués</option><option value="es,pt">Español y portugués</option></select></div>
 
 <details class="more" id="moresend"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>Versiones, prioridad y espera</summary><div><div class="two"><div><label for="version_min">Versión mínima</label><input id="version_min" placeholder="3.2" inputmode="decimal"></div><div><label for="version_max">Versión máxima</label><input id="version_max" inputmode="decimal"></div>
@@ -639,7 +647,33 @@ function status(a){
 }
 function commit(undoText){dirty=true;render();if(undoText)say(undoText.text,undoText.undo)}
 function change(fn,text){const before=JSON.stringify(items),was=dirty;fn();commit({text,undo(){items=JSON.parse(before);dirty=was;render()}})}
+let liveList=null,liveAt=0;
+const sameList=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+/* lee el mismo archivo que lee la app, para saber si ya le llego */
+async function checkLive(){
+  try{const r=await fetch('https://raw.githubusercontent.com/'+REPO+'/HEAD/anuncios.json',{cache:'no-store'});
+    liveList=r.ok?(await r.json()).anuncios||[]:r.status===404?[]:null}catch(e){liveList=null}
+  liveAt=Date.now();render();
+}
+function drawLive(){
+  const box=$('live'),set=(c,t,d)=>{box.className=c;box.querySelector('b').textContent=t;box.querySelector('small').textContent=d};
+  if(!loaded)return set('no','Sin conexión con GitHub','No puedo saber qué está viendo la app.');
+  if(dirty)return set('wait','Falta publicar','La app sigue con la versión anterior.');
+  if(!liveList)return set('',liveAt?'No pude comprobar':'Comprobando…',liveAt?'Toca «Comprobar» otra vez.':'');
+  if(sameList(liveList,base))return set('ok','Ya está activo',(base.length?base.length+(base.length===1?' anuncio':' anuncios'):'Ningún anuncio')+' en el archivo que lee la app. Se ve al tocar el megáfono, o sola en unos 10 min.');
+  const l=lastPub(),min=l?Math.max(1,Math.ceil(5-(Date.now()-l.t)/60000)):0;
+  set('wait','Llegando a la app',min?'Aproximadamente '+min+' min. La página lo revisa sola.':'Puede tardar unos minutos. La página lo revisa sola.');
+}
+function liveBadge(a,st){
+  if(!loaded)return null;
+  const b=base.find(x=>x.id===a.id);
+  if(!b||!sameList(b,a))return['Sin publicar','warn'];
+  if(st!=='Activo'||!liveList)return null;
+  const v=liveList.find(x=>x.id===a.id);
+  return v&&sameList(v,a)?['En la app','ok']:['Llegando','warn'];
+}
 function render(){
+  drawLive();
   const q=$('search').value.toLowerCase(),l=$('list');l.replaceChildren();
   const order=[...items].sort((x,y)=>(y.prioridad||0)-(x.prioridad||0));
   const shown=order.filter(a=>(get(a.titulo,'es')+' '+get(a.mensaje,'es')).toLowerCase().includes(q)&&(filter==='Todos'||status(a)[0]===filter));
@@ -652,6 +686,8 @@ function render(){
     const [st,cls]=status(a),plate=el('div',{className:'plate'},svg(iconFor(a)));paintVars(plate,a);
     const meta=el('small',{},el('span',{className:'badge '+cls,textContent:st}),el('span',{className:'badge',textContent:TAGS.es[a.tipo]||a.tipo}));
     if(a.omitible===false)meta.append(el('span',{className:'badge warn',textContent:'Bloquea'}));
+    const lv=liveBadge(a,st);if(lv)meta.append(el('span',{className:'badge '+lv[1],textContent:lv[0]}));
+    if(st==='Activo'&&a.hasta){const d=Math.round((Date.parse(a.hasta)-Date.parse(today()))/864e5);if(d<=14)meta.append(el('span',{className:'badge',textContent:d<1?'Termina hoy':d===1?'Termina mañana':'Termina en '+d+' días'}))}
     const btn=(text,onclick,className='',ic)=>{const b=el('button',{type:'button',onclick,className,title:text},ui(ic));if(!['Subir','Bajar'].includes(text))b.append(text);b.setAttribute('aria-label',text);return b};
     const move=dir=>{const i=order.indexOf(a),j=i+dir;if(j<0||j>=order.length)return;change(()=>{[order[i],order[j]]=[order[j],order[i]];order.forEach((x,k)=>x.prioridad=order.length-k);items=order},'Orden cambiado.')};
     let pic=plate;if(/^https:/.test(a.imagen||'')){pic=el('img',{className:'thumb',src:local.get(a.imagen)||a.imagen,alt:''});pic.onerror=()=>pic.replaceWith(plate)}
@@ -698,7 +734,7 @@ async function load(){
   if(dirty&&!confirm('Se perderán los cambios que no has publicado. ¿Cargar?'))return;
   try{
     const now=await remote();items=now.list;base=copy(items);sha=now.sha;
-    loaded=true;dirty=false;render();
+    loaded=true;dirty=false;render();checkLive();
   }catch(e){say('No pude leer anuncios.json de GitHub. Revisa la conexión, el token o el archivo.');render()}
 }
 const blockers=()=>items.filter(a=>a.activo!==false&&a.omitible===false);
@@ -736,11 +772,11 @@ async function publish(confirmed){
     const prevOld=(lastPub()||{old:[]}).old.filter(x=>x!==done.next);
     sha=done.next;base=copy(items);dirty=false;
     store.set('rl_last',JSON.stringify({t:Date.now(),sha,list:items,old:[...prevOld,done.prev].filter(Boolean).slice(-8)}));
-    render();$('msg').style.display='none';
+    render();checkLive();$('msg').style.display='none';
     const hidden=items.filter(a=>status(a)[0]!=='Activo').map(a=>nameOf(a)+' no se ve: '+status(a)[0].toLowerCase()+'.');
     const newer=items.filter(a=>a.version_min).length;
     await ask('Publicado',['GitHub confirmó el cambio. Ahora hay '+items.length+(items.length===1?' anuncio.':' anuncios.'),...hidden.slice(0,6),
-      newer?newer+' solo se ven en apps desde la versión indicada.':'','En la app puede tardar unos minutos: toca el megáfono.'],'Listo',{cancel:''});
+      newer?newer+' solo se ven en apps desde la versión indicada.':'','Suele tardar unos 5 minutos. Arriba de la lista verás cuando diga «Ya está activo».'],'Listo',{cancel:''});
     return true;
   }catch(e){$('msg').style.display='none';
     await ask('No se publicó',[e===401?'El token no es válido o caducó.':e===403||e===404?'El token no tiene permiso de escritura en RecLite.':e===409||e===422?'GitHub cambió varias veces seguidas. Espera un minuto e inténtalo otra vez.':'No hay conexión o GitHub no respondió.','Tus cambios siguen guardados aquí. La app no ha cambiado.'],'Entendido',{cancel:''});
@@ -897,6 +933,21 @@ $('search').oninput=render;
 $('undo').onclick=()=>travel(past,future);$('redo').onclick=()=>travel(future,past);
 $('recheck').onclick=()=>health(true);
 $('delall').onclick=()=>remove([...items]);
+$('check').onclick=async()=>{liveList=null;liveAt=0;drawLive();await checkLive()};
+/* tocar una parte de la vista previa lleva a su ajuste */
+function jump(id){const e=$(id);if(!e)return;showStep(panes.indexOf(e.closest('#form>section')));
+  const sb=e.closest('.sub');if(sb)showSub(sb.dataset.s);const d=e.closest('details');if(d)d.open=true;
+  setTimeout(()=>{const t=e.closest('.group')||e,p=$('panel');p.scrollTop+=t.getBoundingClientRect().top-p.getBoundingClientRect().top-40},80)}
+const TAPS=[['.ptag','etiqueta'],['.ptit','titulo'],['.msg','mensaje'],['.sign','firma_estilo'],['.plate','icono_tam'],['.note','nota'],['.card','puntos'],['#pbody img','imagen'],['.coupon','codigo'],['.cd','cuenta_atras']];
+$('prev').addEventListener('click',e=>{if($('t-edit').classList.contains('full')||e.target.closest('button,a,input,textarea'))return;
+  const hit=TAPS.find(([q])=>e.target.closest(q));if(hit){e.stopPropagation();jump(hit[1])}},true);
+for(const[es,en,pt]of[['','',''],['NUEVO','NEW','NOVO'],['OFERTA','OFFER','OFERTA'],['AVISO','NOTICE','AVISO'],['SORTEO','GIVEAWAY','SORTEIO'],['APOYO','SUPPORT','APOIO'],['GRACIAS','THANKS','OBRIGADO']]){
+  for(const w of[es,en,pt])if(w)STOCK.add(w);
+  $('tagwords').append(el('button',{type:'button',textContent:es||'Automática',onclick(){$('etiqueta').value=es;$('etiqueta_en').value=en;$('etiqueta_pt').value=pt;changed();spot('etiqueta')}}))}
+$('tagcolor').onclick=()=>showSub('Color');
+for(const[n,days]of[['Solo hoy',1],['3 días',3],['1 semana',7],['Sin límite',0]])
+  $('dur').append(el('button',{type:'button',textContent:n,onclick(){let h='';if(days){const d=new Date(today()+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days-1);h=d.toISOString().slice(0,10)}
+    $('desde').value='';$('hasta').value=h;changed();say(h?'Se verá hasta el '+h.split('-').reverse().join('/')+'.':'Sin fecha de fin.')}}));
 $('toppub').onclick=()=>$('publishhome').onclick();
 const imageFrom=list=>[...list||[]].find(f=>f.type.startsWith('image/'));
 $('drop').onclick=()=>$('imgfile').click();
@@ -1023,7 +1074,8 @@ addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
   baseline();
   if(TAGS[l])$('plang').children[['es','en','pt'].indexOf(l)].click();
   if(tab&&$(tab)){go(tab);preview();fit()}
-  votes();
+  votes();checkLive();
+  setInterval(()=>{if(!document.hidden&&!dirty&&loaded&&!$('t-list').hidden&&(!liveList||!sameList(liveList,base)))checkLive();else if(!$('t-list').hidden)drawLive()},30000);
   /* al volver a la pagina, trae lo nuevo de GitHub */
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!dirty&&$('t-edit').hidden)load()});
 })();

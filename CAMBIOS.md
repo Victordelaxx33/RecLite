@@ -1,3 +1,12 @@
+# Panel de anuncios: estado en la app y etiqueta
+
+- Aviso "Ya esta activo / Llegando / Falta publicar" que compara con el archivo que lee la app, y marca por anuncio.
+- Pestaña "Etiqueta" en Diseño: texto, palabras rapidas, estilo y color.
+- Tocar una parte de la vista previa abre su ajuste.
+- Duracion rapida en Envio y "Termina en N dias" en la lista.
+
+---
+
 # Panel de anuncios: borrar, publicar y firma sin pildora
 
 - "Borrar" pide confirmacion y quita el anuncio tambien de GitHub. Nuevo boton "Borrar todos".
