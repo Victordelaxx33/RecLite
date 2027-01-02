@@ -1,31 +1,3 @@
 {
-  "anuncios": [
-    {
-      "id": "amybqxjp9s2u",
-      "activo": true,
-      "fecha": "31/12/2026",
-      "prioridad": 0,
-      "omitible": true,
-      "animacion": true,
-      "fondo_ventana": "tinte",
-      "borde_ventana": "si",
-      "tipo": "novedad",
-      "estilo": "centro",
-      "repetir": "siempre",
-      "desde": "2026-12-31",
-      "hasta": "2027-01-02",
-      "imagen": "https://raw.githubusercontent.com/Victordelaxx33/RecLite/main/capturas_anuncios/img-mybq30df.webp",
-      "alineacion": "centro",
-      "diseno": "destellos",
-      "fondo": "fundido",
-      "efecto": "confeti",
-      "confeti": true,
-      "espera": 5,
-      "icono": "regalo",
-      "color": "#ff0000",
-      "firma": "Víctor.delaxx33",
-      "titulo": "FELIZ AÑO NUEVO 🎆",
-      "etiqueta": "FELIZ AÑO"
-    }
-  ]
+  "anuncios": []
 }
