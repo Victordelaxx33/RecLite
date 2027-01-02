@@ -1,3 +1,12 @@
+# Panel de anuncios: borrar, publicar y firma sin pildora
+
+- "Borrar" pide confirmacion y quita el anuncio tambien de GitHub. Nuevo boton "Borrar todos".
+- "Publicar" muestra que va a cambiar y al final confirma si GitHub lo recibio, o por que no.
+- Reintenta si GitHub cambio mientras tanto e ignora la copia vieja que a veces devuelve tras publicar.
+- Firma "Solo texto": ya no dibuja borde de pildora y se oculta la opcion de color.
+
+---
+
 # Panel de anuncios: no veia lo nuevo de GitHub
 
 Con cambios sin publicar, el panel no leia GitHub y al publicar borraba lo nuevo. Ahora junta las dos listas

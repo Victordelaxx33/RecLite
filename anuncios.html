@@ -126,7 +126,7 @@ input[type=color]{width:42px;height:42px;padding:3px;border-radius:50%}
 .q{font-size:17px;font-weight:800;margin-top:18px}
 .opt{display:flex;gap:12px;align-items:center;background:var(--s2);border:2px solid var(--s2);border-radius:18px;padding:10px 12px;margin-top:8px;cursor:pointer}.opt i{width:24px;height:24px;border-radius:50%;border:2px solid var(--txt2);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;flex:none;color:transparent}.multi .opt i{border-radius:7px}
 .opt.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) calc(20%*var(--k)),var(--s2))}.opt.sel i{background:var(--ac);border-color:var(--ac);color:var(--on)}
-.sign{text-align:center;margin-top:16px;font-size:12px;font-weight:800;color:var(--txt2)}.sign span{display:inline-block;padding:4px 12px 5px;border-radius:16px;background:var(--s2)}.sign.izquierda{text-align:left}.sign.derecha{text-align:right}.sign.plain{font-size:13px;color:var(--ink)}.sign.plain span{background:none;padding:0}
+.sign{text-align:center;margin-top:16px;font-size:12px;font-weight:800;color:var(--txt2)}.sign span{display:inline-block;padding:4px 12px 5px;border-radius:16px;background:var(--s2)}.sign.izquierda{text-align:left}.sign.derecha{text-align:right}.sign.plain{font-size:13px;color:var(--ink)}.sign.plain span{background:none;padding:0;box-shadow:none;border-radius:0}
 #pfoot{padding:10px 20px 16px;flex:none}
 .pb{display:flex;align-items:center;gap:8px;min-height:54px;padding:6px 14px 6px 9px;border-radius:var(--br);background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--on);font-weight:800;cursor:pointer;margin-top:8px;border:2px solid transparent}.pb:first-child{margin-top:0}
 .pb i{width:34px;height:34px;border-radius:calc(var(--br) - 6px);background:color-mix(in srgb,var(--on) 17%,transparent);display:flex;align-items:center;justify-content:center;font-style:normal;flex:none}
@@ -183,6 +183,9 @@ details.more summary{gap:10px}details.more summary .i{color:var(--pri)}
 .full .screen .phone.hoja{padding-top:28px}.full .screen .phone.centro{padding:28px 12px 0}
 #stage{overflow-x:hidden}.screen{transform-origin:top left;width:340px}
 @media(max-width:345px){#stats{gap:6px;font-size:12px}#stats b{font-size:14px}}
+#dlg{position:fixed;inset:0;z-index:40;background:rgb(0 0 0/.6);display:grid;place-items:center;padding:20px}#dlg[hidden]{display:none}
+.dbox{width:100%;max-width:400px;max-height:80vh;display:flex;flex-direction:column;gap:12px;background:var(--bg);color:var(--txt);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+.dbox>b{font-size:18px}#dbody{overflow:auto;overflow-wrap:anywhere;font-weight:600;line-height:1.5}#dbody p{margin:0 0 6px}.drow{display:flex;gap:8px}.drow button{flex:1;min-height:46px}.drow button.danger{background:#c6283d;color:#fff}
 </style>
 </head>
 <body>
@@ -194,7 +197,7 @@ details.more summary{gap:10px}details.more summary .i{color:var(--pri)}
 <div class="stats" id="stats"></div>
 <section><h2>Empezar con una plantilla</h2><div class="tpl" id="templates"></div><div class="row chips" id="mine"></div></section>
 <section><h2>Tus anuncios</h2><input id="search" type="search" placeholder="Buscar" aria-label="Buscar"><div class="scrollx chips" id="filters" style="margin-top:8px"></div><div id="list"></div>
-<div class="row"><button id="reload">Cargar de GitHub</button><button id="import">Importar archivo</button><button id="pauseall" class="danger">Pausar todos</button></div><input id="file" type="file" accept=".json,application/json" hidden></section>
+<div class="row"><button id="reload">Cargar de GitHub</button><button id="import">Importar archivo</button><button id="pauseall" class="danger">Pausar todos</button><button id="delall" class="danger">Borrar todos</button></div><input id="file" type="file" accept=".json,application/json" hidden></section>
 <details class="more"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>Revisión de problemas</summary><div><div id="health"></div><div class="row"><button id="recheck">Revisar otra vez</button></div></div></details>
 <details class="more"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11"/></svg>Color de este panel</summary><div><div class="row" id="accents" style="margin:0"></div></div></details>
 </div>
@@ -338,6 +341,7 @@ details.more summary{gap:10px}details.more summary .i{color:var(--pri)}
 
 <div id="t-votes" class="tab" hidden><section><h2>Contar votos</h2><small>Pega el texto de los correos de la encuesta. Se cuentan las líneas «Voto:» y «Comentario:». Nada se envía.</small><textarea id="mails" style="min-height:160px;margin-top:10px" placeholder="Voto: Más temas&#10;Comentario: ..."></textarea><div id="result"></div></section></div>
 </main>
+<div id="dlg" hidden><div class="dbox" role="alertdialog" aria-modal="true" aria-labelledby="dtitle"><b id="dtitle"></b><div id="dbody"></div><div class="drow"><button id="dno" type="button">Cancelar</button><button id="dyes" type="button" class="pri">Aceptar</button></div></div></div>
 <div id="msg" role="status"><span></span><button hidden>Deshacer</button></div>
 <script>
 const REPO='Victordelaxx33/RecLite', API='https://api.github.com/repos/'+REPO+'/contents/anuncios.json';
@@ -357,6 +361,24 @@ function svg(name,col,size=28){const d=ICONS[name]||ICONS.megafono,path=s=>s.rep
   const s=el('span');s.innerHTML=`<svg viewBox="0 0 24 24" width="${size}" height="${size}" style="color:${col||'currentColor'};display:block"><path d="${path(d[0])}" fill="currentColor" opacity=".27"/><path d="${path(d[2])}" fill="currentColor"/><path d="${path(d[1])}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;return s}
 let timer;
 function say(t,undo){const m=$('msg'),b=m.lastElementChild;m.firstElementChild.textContent=t;b.hidden=!undo;b.onclick=()=>{m.style.display='none';undo()};m.style.display='flex';clearTimeout(timer);timer=setTimeout(()=>m.style.display='none',undo?7000:4000)}
+function ask(title,lines,ok='Aceptar',{cancel='Cancelar',danger=false}={}){
+  return new Promise(done=>{const d=$('dlg'),y=$('dyes'),n=$('dno');
+    $('dtitle').textContent=title;$('dbody').replaceChildren(...lines.filter(Boolean).map(t=>el('p',{textContent:t})));
+    y.textContent=ok;y.className=danger?'danger':'pri';n.textContent=cancel||'';n.hidden=!cancel;d.hidden=false;
+    const end=v=>{d.hidden=true;done(v)};y.onclick=()=>end(true);n.onclick=()=>end(false)});
+}
+const nameOf=a=>'«'+(get(a.titulo,'es')||'sin título')+'»';
+/* que cambia respecto a lo que hay en GitHub */
+function changes(){const B=new Map(base.map(a=>[a.id,a])),M=new Set(items.map(a=>a.id));
+  return[...items.filter(a=>!B.has(a.id)).map(a=>'Nuevo: '+nameOf(a)),...items.filter(a=>B.has(a.id)&&JSON.stringify(B.get(a.id))!==JSON.stringify(a)).map(a=>'Cambiado: '+nameOf(a)),...base.filter(a=>!M.has(a.id)).map(a=>'Borrado: '+nameOf(a))]}
+/* borrar = quitarlo tambien de la app */
+async function remove(list){
+  if(!list.length)return say('No hay anuncios que borrar.');
+  const can=loaded&&$('token').value.trim(),one=list.length===1;
+  if(!await ask(one?'¿Borrar este anuncio?':'¿Borrar los '+list.length+' anuncios?',[one?nameOf(list[0]):'',can?'Se quita de GitHub y de la app.':'Sin token solo se quita aquí: seguirá en la app hasta que publiques.'],'Borrar',{danger:true}))return;
+  const ids=new Set(list.map(a=>a.id));items=items.filter(a=>!ids.has(a.id));dirty=true;render();
+  if(can)await publish(true);else say('Borrado aquí. Falta publicar.');
+}
 function go(id){const inEd=!!(history.state&&history.state.ed);
   if(id==='t-edit'){if(!inEd)history.pushState({ed:1},'')}else if(inEd)history.back();
   store.set('rl_tab',id);document.body.classList.toggle('editing',id==='t-edit');for(const t of document.querySelectorAll('.tab'))t.hidden=t.id!==id;for(const b of document.querySelectorAll('.nav button'))b.setAttribute('aria-selected',b.dataset.tab===id);scrollTo(0,0)}
@@ -508,6 +530,7 @@ const emojiFor=u=>{const l=u.toLowerCase();return ytid(u)?'play':/^tg:|\/\/t\.me
 function dateLeft(a){const ms=Math.max(0,new Date(a.cuenta_atras)-Date.now()),s=Math.floor(ms/1000);return[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0'))}
 const pics=new Map();
 function preview(){
+  $('firma_color').closest('.group').hidden=$('firma_estilo').value==='texto';
   const a=read(),t=v=>get(v,lang)||get(v,'es'),T=TAGS[lang],[c1,c2]=colors(a);
   if(ytid(a.imagen)){a.video=a.video||a.imagen;delete a.imagen}
   $('prev').hidden=false;for(const x of $('phone').querySelectorAll('.closed'))x.remove();
@@ -562,7 +585,7 @@ function preview(){
   if(a.pregunta)b.append(el('div',{className:'q',textContent:t(a.pregunta)}));
   for(const o of a.opciones||[])b.append(el('div',{className:'opt',onclick(){const was=this.classList.contains('sel');if(!a.multiple)for(const x of b.querySelectorAll('.opt.sel'))x.classList.remove('sel');this.classList.toggle('sel',!was)}},el('i',{},ui('check')),el('span',{textContent:t(o)})));
   if(a.comentario)b.append(el('div',{className:'po',textContent:T.idea,style:'color:var(--txt2);min-height:58px'}));
-  if(a.firma)b.append(el('div',{className:'sign '+(a.firma_pos||'')+(a.firma_estilo==='texto'?' plain':'')+(a.firma_color==='color'?' col':'')},el('span',{textContent:t(a.firma)})));
+  if(a.firma)b.append(el('div',{className:'sign '+(a.firma_pos||'')+(a.firma_estilo==='texto'?' plain':'')+(a.firma_color==='color'&&a.firma_estilo!=='texto'?' col':'')},el('span',{textContent:t(a.firma)})));
 
   const f=$('pfoot');f.replaceChildren();
   const poll=a.tipo==='encuesta'&&((a.opciones||[]).length||a.comentario);
@@ -637,7 +660,7 @@ function render(){
         btn(a.activo===false?'Activar':'Pausar',()=>change(()=>a.activo=a.activo===false,'Listo. Falta publicar.'),'',a.activo===false?'play':'pause'),
         btn('Duplicar',()=>open_(Object.assign(JSON.parse(JSON.stringify(a)),{id:newId(),fecha:'',activo:true}),true),'','copy'),
         btn('Subir',()=>move(-1),'','up'),btn('Bajar',()=>move(1),'','down'),
-        btn('Borrar',()=>change(()=>items.splice(items.indexOf(a),1),'Anuncio borrado.'),'danger','trash'))));
+        btn('Borrar',()=>remove([a]),'danger','trash'))));
   }
   $('out').value=JSON.stringify({anuncios:items},null,2)+'\n';
   $('state').textContent=dirty?'Hay cambios sin publicar':loaded?'Igual que en GitHub':'Sin conexión con GitHub';
@@ -661,9 +684,12 @@ function merge(before,mine,theirs){
   return out;
 }
 const copy=l=>JSON.parse(JSON.stringify(l));
+const lastPub=()=>{try{const l=JSON.parse(store.get('rl_last'));return l&&Date.now()-l.t<600000?l:null}catch(e){return null}};
+/* justo despues de publicar GitHub puede devolver la version anterior: se ignora para que no «vuelva» lo borrado */
+function fresh(list,sh){const l=lastPub();return l&&l.old.includes(sh)?{list:copy(l.list),sha:l.sha}:{list,sha:sh}}
 async function remote(){
   const r=await api();
-  if(r.ok){const j=await r.json();return{list:JSON.parse(unb64(j.content)).anuncios||[],sha:j.sha}}
+  if(r.ok){const j=await r.json();return fresh(JSON.parse(unb64(j.content)).anuncios||[],j.sha)}
   if(r.status===404)return{list:[],sha:null};
   const f=await fetch('https://raw.githubusercontent.com/'+REPO+'/HEAD/anuncios.json?t='+Date.now(),{cache:'no-store'});if(!f.ok)throw 0;
   return{list:(await f.json()).anuncios||[],sha:null};
@@ -677,25 +703,50 @@ async function load(){
 }
 const blockers=()=>items.filter(a=>a.activo!==false&&a.omitible===false);
 const safe=()=>!blockers().length||prompt('Hay un anuncio que BLOQUEA la app a todos:\n«'+get(blockers()[0].titulo,'es')+'»\nEscribe BLOQUEAR para continuar.')==='BLOQUEAR';
-async function publish(){
-  const t=$('token').value.trim();if(!t)return say('Pega tu token primero.');
-  if(!loaded)return say('Primero carga los anuncios de GitHub, para no borrar los que ya hay.');
-  if(!safe())return;
-  say('Revisando imágenes…');
-  const broken=await brokenImages();
-  if(broken.length&&!confirm('OJO: estas imágenes NO existen o no cargan:\n'+broken.map(a=>'• '+get(a.titulo,'es')).join('\n')+'\n\nLos usuarios verán un error. ¿Publicar de todos modos?'))return;
-  $('publish').disabled=true;
+let publishing=false;
+async function publish(confirmed){
+  if(publishing)return say('Ya se está publicando…');
+  const t=$('token').value.trim();
+  if(!t){go('t-pub');$('token').focus();await ask('Falta tu token',['No se publicó nada. Pégalo en esta pantalla y toca «Publicar».'],'Entendido',{cancel:''});return false}
+  if(!loaded){await ask('No se publicó',['Primero toca «Cargar de GitHub», para no borrar los anuncios que ya hay.'],'Entendido',{cancel:''});return false}
+  if(!safe())return false;
+  publishing=true;const btns=[$('publish'),$('publishhome'),$('toppub'),$('savepub')];btns.forEach(x=>x.disabled=true);
   try{
-    const cur=await api();if(!cur.ok&&cur.status!==404)throw cur.status;
-    const j=cur.ok?await cur.json():null,now=j?j.sha:null;
-    if(now&&now!==sha){const theirs=JSON.parse(unb64(j.content)).anuncios||[];items=merge(base,items,theirs);base=copy(theirs);sha=now;render();say('Había cambios nuevos en GitHub y los junté con los tuyos.')}
-    else if(!now&&sha&&!confirm('No pude comparar con GitHub. ¿Reemplazar anuncios.json con tu lista?'))return;
-    if(items.length>40&&!confirm('Son '+items.length+' anuncios y la app solo lee los primeros 40. ¿Publicar igual?'))return;
-    const r=await api({method:'PUT',body:JSON.stringify({message:'Anuncios: actualizar desde el panel',content:b64($('out').value),sha:now||undefined})});
-    if(!r.ok)throw r.status;
-    sha=(await r.json()).content.sha;base=copy(items);dirty=false;render();say('Publicado. La app puede tardar unos minutos en verlo.');
-  }catch(e){say(e===401?'El token no es válido o caducó.':e===403||e===404?'El token no tiene permiso de escritura en RecLite.':'No se pudo publicar. Inténtalo otra vez.')}
-  finally{$('publish').disabled=false}
+    if(confirmed!==true){
+      const c=changes();
+      if(!await ask('¿Publicar en la app?',[...(c.length?c.slice(0,12):['No hay cambios: se vuelve a subir la misma lista.']),c.length>12?'…y '+(c.length-12)+' más.':'','Quedarán '+items.length+' anuncios en GitHub.'],'Publicar'))return false;
+      say('Revisando imágenes…');
+      const broken=await brokenImages();
+      if(broken.length&&!await ask('Hay imágenes que no cargan',[...broken.map(nameOf),'Los usuarios verán un error.'],'Publicar igual',{danger:true}))return false;
+    }
+    if(items.length>40&&!await ask('Demasiados anuncios',['Son '+items.length+' y la app solo lee los primeros 40.'],'Publicar igual'))return false;
+    say('Publicando…');
+    let done=null;
+    for(let intento=0;intento<4&&!done;intento++){
+      if(intento)await new Promise(r=>setTimeout(r,1200*intento));
+      const cur=await api();if(!cur.ok&&cur.status!==404)throw cur.status;
+      let now=null;
+      if(cur.ok){const j=await cur.json(),g=fresh(JSON.parse(unb64(j.content)).anuncios||[],j.sha);now=g.sha;
+        if(now!==sha){items=merge(base,items,g.list);base=copy(g.list);sha=now;render()}}
+      const r=await api({method:'PUT',body:JSON.stringify({message:'Anuncios: actualizar desde el panel',content:b64($('out').value),sha:now||undefined})});
+      if(r.ok)done={next:(await r.json()).content.sha,prev:now};
+      else if(r.status!==409&&r.status!==422)throw r.status;
+      else if(intento===3)throw r.status;
+    }
+    const prevOld=(lastPub()||{old:[]}).old.filter(x=>x!==done.next);
+    sha=done.next;base=copy(items);dirty=false;
+    store.set('rl_last',JSON.stringify({t:Date.now(),sha,list:items,old:[...prevOld,done.prev].filter(Boolean).slice(-8)}));
+    render();$('msg').style.display='none';
+    const hidden=items.filter(a=>status(a)[0]!=='Activo').map(a=>nameOf(a)+' no se ve: '+status(a)[0].toLowerCase()+'.');
+    const newer=items.filter(a=>a.version_min).length;
+    await ask('Publicado',['GitHub confirmó el cambio. Ahora hay '+items.length+(items.length===1?' anuncio.':' anuncios.'),...hidden.slice(0,6),
+      newer?newer+' solo se ven en apps desde la versión indicada.':'','En la app puede tardar unos minutos: toca el megáfono.'],'Listo',{cancel:''});
+    return true;
+  }catch(e){$('msg').style.display='none';
+    await ask('No se publicó',[e===401?'El token no es válido o caducó.':e===403||e===404?'El token no tiene permiso de escritura en RecLite.':e===409||e===422?'GitHub cambió varias veces seguidas. Espera un minuto e inténtalo otra vez.':'No hay conexión o GitHub no respondió.','Tus cambios siguen guardados aquí. La app no ha cambiado.'],'Entendido',{cancel:''});
+    if(e===401){go('t-pub');$('token').focus()}
+    return false;
+  }finally{publishing=false;btns.forEach(x=>x.disabled=false)}
 }
 
 /* ---------- imagenes ---------- */
@@ -845,6 +896,7 @@ $('mails').addEventListener('input',()=>store.set('rl_mails',$('mails').value||n
 $('search').oninput=render;
 $('undo').onclick=()=>travel(past,future);$('redo').onclick=()=>travel(future,past);
 $('recheck').onclick=()=>health(true);
+$('delall').onclick=()=>remove([...items]);
 $('toppub').onclick=()=>$('publishhome').onclick();
 const imageFrom=list=>[...list||[]].find(f=>f.type.startsWith('image/'));
 $('drop').onclick=()=>$('imgfile').click();
@@ -931,7 +983,7 @@ $('manage').onclick=async()=>{
     box.prepend(el('small',{textContent:'Toca una imagen para BORRARLA.',style:'grid-column:1/-1'}));
   }catch(e){box.textContent='Error: no pude leer la carpeta.'}
 };
-for(const n of ['Todos','Activo','Pausado','Programado','Vencido']){const b=el('button',{type:'button',textContent:n==='Todos'?n:n+'s',onclick(){filter=n;for(const x of $('filters').children)x.setAttribute('aria-pressed',x===b);render()}});b.setAttribute('aria-pressed',n==='Todos');$('filters').append(b)}$('mails').oninput=votes;$('reload').onclick=load;$('publish').onclick=publish;
+for(const n of ['Todos','Activo','Pausado','Programado','Vencido']){const b=el('button',{type:'button',textContent:n==='Todos'?n:n+'s',onclick(){filter=n;for(const x of $('filters').children)x.setAttribute('aria-pressed',x===b);render()}});b.setAttribute('aria-pressed',n==='Todos');$('filters').append(b)}$('mails').oninput=votes;$('reload').onclick=load;$('publish').onclick=()=>publish();
 $('save').onclick=()=>{
   const a=read(),bad=warnings(a).filter(w=>w[1]&&!w[0].startsWith('Bloquea'));
   if(bad.length){say(bad[0][0]);return false}
